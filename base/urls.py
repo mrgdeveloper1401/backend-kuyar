@@ -1,0 +1,62 @@
+# base/urls.py
+import orjson
+from decouple import config
+from django.contrib import admin
+from django.http import HttpRequest
+from django.urls import path
+from ninja import NinjaAPI
+from ninja.parser import Parser
+from ninja.renderers import BaseRenderer
+from ninja.throttling import AuthRateThrottle, AnonRateThrottle
+from ninja.types import DictStrAny
+
+from base.handler import register_exception_handlers
+from api.v1.user.auth.api import auth_router
+from base.settings import TESTING, DEBUG
+
+
+# parser
+class ORJSONParser(Parser):
+    def parse_body(self, request: HttpRequest) -> DictStrAny:
+        return orjson.loads(request.body)
+
+
+# render
+class ORJSONRenderer(BaseRenderer):
+    media_type = "application/json"
+
+    def render(self, request: HttpRequest, data, *, response_status):
+        return orjson.dumps(data)
+
+
+# ninja api class
+api = NinjaAPI(
+    version="1.0",
+    title="Ninja API",
+    description="Ninja API",
+    docs_url="/docs",
+    openapi_url="/openapi.json",
+    parser=ORJSONParser(),
+    renderer=ORJSONRenderer(),
+    throttle=[
+        AuthRateThrottle("100/m"),
+        AnonRateThrottle("40/m"),
+    ],
+)
+
+
+# initializing handler
+register_exception_handlers(api)
+
+# ninja api router
+api.add_router("/auth/", auth_router)  # auth router
+
+# all project url path
+urlpatterns = [path("admin/", admin.site.urls), path("v1/", api.urls)]
+
+# debug toolbar url
+USE_DEBUG_TOOLBAR = config("USE_DEBUG_TOOLBAR", cast=bool, default=True)
+if DEBUG and USE_DEBUG_TOOLBAR and not TESTING:
+    from debug_toolbar.toolbar import debug_toolbar_urls
+
+    urlpatterns += debug_toolbar_urls()

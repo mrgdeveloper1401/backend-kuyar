@@ -1,0 +1,122 @@
+# api/v1/user/user/route.py
+from django.http import HttpRequest
+from ninja.throttling import AnonRateThrottle, AuthRateThrottle
+
+from ninja import Router, Status
+
+from api.v1.user.auth.schema import (
+    TokenResponseSchema,
+    UserCreateSchema,
+    LoginSchema,
+    RequestOtpPhoneResponse,
+    RequestOtpPhone,
+    VerifyOtpPhone,
+    VerifyResetPasswordSchema,
+    RegisterOtpPhoneSchema,
+    MessageSchema,
+    ResetPasswordSchema,
+)
+from api.v1.user.auth.services import (
+    user_register,
+    user_login,
+    request_otp,
+    verify_otp,
+    verify_reset_password_service,
+    register_otp_phone_service,
+    verify_register_otp_phone_service,
+    reset_password_service,
+)
+from api.v1.utils.authentication import AuthBearer
+from api.v1.utils.token import build_token_response
+
+auth_router = Router(tags=["auth"])
+
+
+@auth_router.post(
+    "/user_create/",
+    response={201: TokenResponseSchema},
+    throttle=AnonRateThrottle("10/h"),
+)
+def user_create(request, data: UserCreateSchema):
+    user = user_register(
+        phone=data.phone,
+        password=data.password,
+        username=data.username,
+        email=data.email,
+    )
+    return Status(201, build_token_response(user))
+
+
+@auth_router.post(
+    "/login/",
+    response={200: TokenResponseSchema},
+    throttle=AnonRateThrottle("10/h"),
+)
+def login_user(request, data: LoginSchema):
+    user = user_login(phone=data.phone, password=data.password)
+    return Status(200, build_token_response(user))
+
+
+@auth_router.post(
+    "/request_otp_phone/",
+    response={200: RequestOtpPhoneResponse},
+    throttle=AnonRateThrottle("10/h"),
+)
+def request_otp_phone(request, data: RequestOtpPhone):
+    otp_time = request_otp(otp_type=data.otp_type, phone=data.phone)
+    return Status(200, {"otp_time": otp_time, "message": "درخواست ارسال شد"})
+
+
+@auth_router.post(
+    "/verify_otp_phone/",
+    response={200: TokenResponseSchema},
+    throttle=AnonRateThrottle("10/h"),
+)
+def verify_otp_phone(request, data: VerifyOtpPhone):
+    user = verify_otp(data.code, data.phone)
+    return Status(200, build_token_response(user))
+
+
+@auth_router.post(
+    "/verify_reset_password/",
+    response={200: TokenResponseSchema},
+    throttle=AnonRateThrottle("10/h"),
+)
+def verify_reset_password(request, data: VerifyResetPasswordSchema):
+    user = verify_reset_password_service(
+        data.password, data.confirm_password, data.code, data.phone
+    )
+    return Status(200, build_token_response(user))
+
+
+@auth_router.post(
+    "/register-otp-phone/",
+    response=RequestOtpPhoneResponse,
+    throttle=AnonRateThrottle("10/h"),
+)
+def register_otp_phone(request, data: RegisterOtpPhoneSchema):
+    otp_time = register_otp_phone_service(data.phone)
+    return Status(200, {"otp_time": otp_time, "message": "درخواست ارسال شد"})
+
+
+@auth_router.post(
+    "/verify-otp-phone-register/",
+    response=TokenResponseSchema,
+    throttle=AnonRateThrottle("10/h"),
+)
+def verify_otp_register(request, data: VerifyOtpPhone):
+    user = verify_register_otp_phone_service(data.phone, data.code)
+    return Status(200, build_token_response(user))
+
+
+@auth_router.post(
+    "/reset-password/",
+    response=MessageSchema,
+    throttle=AuthRateThrottle("10/h"),
+    auth=AuthBearer(),
+)
+def reset_password(request: HttpRequest, data: ResetPasswordSchema):
+    result = reset_password_service(
+        data.old_password, data.new_password, data.confirm_password, request.user.id
+    )
+    return Status(200, {"message": result})

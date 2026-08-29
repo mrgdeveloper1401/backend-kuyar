@@ -1,0 +1,295 @@
+import os
+import sys
+from datetime import timedelta
+from pathlib import Path
+
+from decouple import config, Csv
+from kombu import Queue
+
+# Build paths inside the project like this: BASE_DIR / 'subdir'.
+BASE_DIR = Path(__file__).resolve().parent.parent
+
+
+# Quick-start development settings - unsuitable for production
+# See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
+
+# SECURITY WARNING: keep the secret key used in production secret!
+SECRET_KEY = config(
+    "SECRET_KEY",
+    default="django-insecure-%tscy8m5gc+1p_ur4&&f93m-_4y%qs$#d0%_6-r",
+)
+
+# SECURITY WARNING: don't run with debug turned on in production!
+DEBUG = config("DEBUG", cast=bool, default=True)
+
+ALLOWED_HOSTS = config("ALLOWED_HOSTS", cast=Csv(), default="*")
+
+# Application definition
+INSTALLED_APPS = [
+    "django.contrib.admin",
+    "django.contrib.auth",
+    "django.contrib.contenttypes",
+    "django.contrib.sessions",
+    "django.contrib.messages",
+    "django.contrib.staticfiles",
+    "django.contrib.postgres",
+    # third party app
+    "apps.auth_app",
+    "apps.core_app",
+    "apps.notification_app",
+    "apps.building_app",
+    "apps.services_app",
+    'apps.parking_app',
+    "apps.marketplace_app",
+    "apps.feed_app",
+    "apps.chat_app",
+    "apps.payment_app",
+    # third party package
+    "rest_framework_simplejwt",
+]
+
+MIDDLEWARE = [
+    "django.middleware.security.SecurityMiddleware",
+    "django.contrib.sessions.middleware.SessionMiddleware",
+    "django.middleware.common.CommonMiddleware",
+    "django.middleware.csrf.CsrfViewMiddleware",
+    "django.contrib.auth.middleware.AuthenticationMiddleware",
+    "django.contrib.messages.middleware.MessageMiddleware",
+    "django.middleware.clickjacking.XFrameOptionsMiddleware",
+]
+
+ROOT_URLCONF = "base.urls"
+
+TEMPLATES = [
+    {
+        "BACKEND": "django.template.backends.django.DjangoTemplates",
+        "DIRS": [],
+        "APP_DIRS": True,
+        "OPTIONS": {
+            "context_processors": [
+                "django.template.context_processors.request",
+                "django.contrib.auth.context_processors.auth",
+                "django.contrib.messages.context_processors.messages",
+            ],
+        },
+    },
+]
+
+# WSGI_APPLICATION = "base.wsgi.application"
+ASGI_APPLICATION = "base.asgi.application"
+
+# Database
+# https://docs.djangoproject.com/en/6.1/ref/settings/#databases
+DATABASES = {
+    "default": {
+        "ENGINE": "django.db.backends.postgresql",
+        "NAME": config("DB_NAME", default="nextdoor"),
+        "USER": config("DB_USER", default="postgres"),
+        "PASSWORD": config("DB_PASSWORD", default="postgres"),
+        "HOST": config("DB_HOST", default="localhost"),
+        "PORT": config("DB_PORT", default=5435, cast=int),
+        "OPTIONS": {
+            'pool': config("DB_POOL", cast=bool, default=True)
+        },
+    }
+}
+
+
+# Password validation
+# https://docs.djangoproject.com/en/6.1/ref/settings/#auth-password-validators
+
+AUTH_PASSWORD_VALIDATORS = [
+    {
+        "NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator",
+    },
+    {
+        "NAME": "django.contrib.auth.password_validation.MinimumLengthValidator",
+    },
+    {
+        "NAME": "django.contrib.auth.password_validation.CommonPasswordValidator",
+    },
+    {
+        "NAME": "django.contrib.auth.password_validation.NumericPasswordValidator",
+    },
+]
+
+
+# Internationalization
+# https://docs.djangoproject.com/en/6.1/topics/i18n/
+
+LANGUAGE_CODE = config("LANGUAGE_CODE", default="en-us")
+
+TIME_ZONE = config("TIME_ZONE", default="Asia/Tehran")
+
+USE_I18N = config("USE_I18N", cast=bool, default=True)
+
+USE_TZ = config("USE_TZ", cast=bool, default=True)
+
+
+# Static files (CSS, JavaScript, Images)
+# https://docs.djangoproject.com/en/6.1/howto/static-files/
+
+STATIC_URL = "static/"
+
+# Email
+# https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
+
+MAILERS = {
+    "default": {
+        "BACKEND": "django.core.mail.backends.console.EmailBackend",
+    },
+}
+
+
+# custom user model
+AUTH_USER_MODEL = "auth_app.User"
+
+# reset framework
+REST_FRAMEWORK = {
+    "DEFAULT_AUTHENTICATION_CLASSES": (
+        "rest_framework_simplejwt.authentication.JWTAuthentication",
+    ),
+}
+
+# jwt
+ACCESS_TOKEN_LIFETIME = config("ACCESS_TOKEN_LIFETIME", cast=int, default=60)
+REFRESH_TOKEN_LIFETIME = config("REFRESH_TOKEN_LIFETIME", cast=int, default=365)
+SIMPLE_JWT = {
+    "ACCESS_TOKEN_LIFETIME": timedelta(minutes=ACCESS_TOKEN_LIFETIME),
+    "REFRESH_TOKEN_LIFETIME": timedelta(days=REFRESH_TOKEN_LIFETIME),
+}
+
+# celery config
+# Redis به عنوان بروکر
+CELERY_BROKER_URL = config("REDIS_URL", default="redis://localhost:6381/2")
+CELERY_RESULT_BACKEND = config("RESULT_REDIS_URL", default="redis://localhost:6381/3")
+CELERY_TASK_SERIALIZER = "json"
+CELERY_RESULT_SERIALIZER = "json"
+CELERY_ACCEPT_CONTENT = ["json"]
+CELERY_TIMEZONE = "Asia/Tehran"
+CELERY_ENABLE_UTC = True
+CELERY_TASK_ACKS_LATE = False  # تسک وقتی از صف حذف می‌شود که واقعاً اجرا شده باشد.
+if CELERY_TASK_ACKS_LATE:
+    # اگر worker هنگام اجرای تسک از بین برود، تسک دوباره به صف برگردد.
+    CELERY_TASK_REJECT_ON_WORKER_LOST = True
+
+# قبل از kill شدن، یک exception می‌دهد
+CELERY_TASK_SOFT_TIME_LIMIT = config(
+    "CELERY_TASK_SOFT_TIME_LIMIT", cast=int, default=30
+)
+# بعد از این زمان، تسک به زور قطع می‌شود
+CELERY_TASK_TIME_LIMIT = config("CELERY_TASK_TIME_LIMIT", cast=int, default=45)
+# اگر نتیجه تسک لازم نیست، ذخیره نشود
+# بهتر است به‌صورت پیش‌فرض نتیجه را ذخیره نکنی و فقط برای تسک‌های خاص override کنی:
+CELERY_TASK_IGNORE_RESULT = config("CELERY_TASK_IGNORE_RESULT", cast=bool, default=True)
+CELERY_WORKER_PREFETCH_MULTIPLIER = config(
+    "CELERY_WORKER_PREFETCH_MULTIPLIER", cast=int, default=1
+)
+CELERY_WORKER_CONCURRENCY = config("CELERY_WORKER_CONCURRENCY", cast=int, default=8)
+
+# تعداد دفعاتی است که Celery هنگام قطع بودن یا در دسترس نبودن Broker (اینجا Redis) برای اتصال مجدد تلاش می‌کند.
+CELERY_BROKER_CONNECTION_MAX_RETRIES = config(
+    "CELERY_BROKER_MAX_RETRIES", cast=int, default=5
+)
+CELERY_BROKER_CONNECTION_RETRY_ON_STARTUP = (
+    True  # اگر Redis بالا نباشه، موقع استارت خطاهای زودهنگام کمتر می‌گیری
+)
+
+# نظمیات سلری بیت
+USE_CELERY_BEAT = config("USE_CELERY_BEAT", cast=bool, default=True)
+if USE_CELERY_BEAT:
+    INSTALLED_APPS.append("django_celery_beat")
+    CELERY_BEAT_SCHEDULER = "django_celery_beat.schedulers:DatabaseScheduler"
+
+# وضعیت تسک های سلری برای مانیتورینگ
+CELERY_TASK_TRACK_STARTED = True  # باعث می‌شود وقتی worker واقعاً شروع به اجرای تسک کرد، وضعیت آن به STARTED تغییر کند.
+CELERY_WORKER_SEND_TASK_EVENTS = (
+    False  # باعث می‌شود worker رویدادهای مربوط به اجرای تسک را منتشر کند.
+)
+CELERY_TASK_SEND_SENT_EVENT = True  # وقتی برنامه Django یک تسک را به broker ارسال می‌کند، event مربوط به ارسال شدن آن را نیز منتشر می‌کند:
+
+# صف های سلری
+CELERY_TASK_QUEUES = (Queue("otp"), Queue("notification"))
+
+# تنظمیات کشینگ درون جنگو
+# cache session engine
+SESSION_ENGINE = "django.contrib.sessions.backends.cache"
+SESSION_CACHE_ALIAS = config("SESSION_CACHE_ALIAS", cast=str, default="default")
+CACHES = {
+    "default": {
+        "BACKEND": "django_redis.cache.RedisCache",
+        "LOCATION": config(
+            "CACHE_REDIS_LOCATION", cast=str, default="redis://localhost:6381/1"
+        ),
+        "OPTIONS": {
+            "SERIALIZER": config(
+                "REDIS_DEFAULT_SERIALIZER",
+                cast=str,
+                default="django_redis.serializers.msgpack.MSGPackSerializer",
+            ),
+            "SOCKET_CONNECT_TIMEOUT": config(
+                "SOCKET_DEFAULT_CONNECT_TIMEOUT", default=10, cast=int
+            ),
+            "SOCKET_TIMEOUT": config("SOCKET_DEFAULT_TIMEOUT", default=15, cast=int),
+            "TIMEOUT": config(
+                "CACHE_DEFAULT_TIMEOUT", cast=int, default=1209600
+            ),  # fot two week
+            "CLIENT_CLASS": "django_redis.client.DefaultClient",
+            "CONNECTION_POOL_KWARGS": {
+                "max_connections": config(
+                    "REDIS_MAX_CONNECTION", cast=int, default=20
+                ),  # Total: 5 workers × 20 = 100 connections maximum
+                "retry_on_timeout": config(
+                    "REDIS_DEFAULT_POOL_RETRY_TIMEOUT", default=True, cast=bool
+                ),
+                "health_check_interval": config(
+                    "REDIS_DEFAULT_HEALTH_CHECK_INTERVAL", default=True, cast=bool
+                ),
+                "socket_keepalive": config(
+                    "REDIS_DEFAULT_SOCKET_KEEPALIVE", default=True, cast=bool
+                ),
+            },
+        },
+    },
+    "axes": {
+        "BACKEND": "django_redis.cache.RedisCache",
+        "LOCATION": config(
+            "AXES_CACHE_REDIS_LOCATION", cast=str, default="redis://localhost:6381/2"
+        ),
+    }
+}
+
+# testing
+TESTING = "test" in sys.argv or "PYTEST_VERSION" in os.environ
+
+# debug toolbar
+USE_DEBUG_TOOLBAR = config("USE_DEBUG_TOOLBAR", cast=bool, default=True)
+if DEBUG and USE_DEBUG_TOOLBAR and not TESTING:
+    INSTALLED_APPS.append("debug_toolbar")
+    MIDDLEWARE.insert(0, "debug_toolbar.middleware.DebugToolbarMiddleware")
+    INTERNAL_IPS = [
+        # ...
+        "127.0.0.1",
+        # ...
+    ]
+    DEBUG_TOOLBAR_CONFIG = {
+        # Toolbar options
+        'SHOW_COLLAPSED': True,
+        # Panel options
+        'SQL_WARNING_THRESHOLD': 100,  # milliseconds,
+        "RESULTS_CACHE_SIZE": 100,
+    }
+
+# use asgi server daphne
+USE_DAPHNE = config("USE_DAPHNE", cast=bool, default=True)
+if USE_DAPHNE:
+    INSTALLED_APPS.insert(0, "daphne")
+
+USE_CHANNELS = config("USE_CHANNELS", cast=bool, default=True)
+if USE_CHANNELS:
+    INSTALLED_APPS.append("channels")
+
+# dj extensions
+USE_DJANGO_EXTENSIONS = config("USE_DJANGO_EXTENSIONS", cast=bool, default=True)
+if USE_DJANGO_EXTENSIONS:
+    INSTALLED_APPS.append("django_extensions")
