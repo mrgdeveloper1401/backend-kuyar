@@ -5,79 +5,193 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     initial = True
 
-    dependencies = [
-    ]
+    dependencies = []
 
     operations = [
         migrations.CreateModel(
-            name='Building',
+            name="Building",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('is_active', models.BooleanField(default=True)),
-                ('is_deleted', models.BooleanField(default=False, editable=False)),
-                ('deleted_at', models.DateTimeField(editable=False, null=True)),
-                ('created_at', models.DateTimeField(auto_now_add=True)),
-                ('updated_at', models.DateTimeField(auto_now=True)),
-                ('name', models.CharField(max_length=150, verbose_name='نام ساختمان/مجتمع')),
-                ('creator_user_id', models.BigIntegerField(db_index=True, help_text='شناسه کاربر ایجادکننده')),
-                ('city_id', models.IntegerField(db_index=True)),
-                ('neighborhood_id', models.IntegerField(db_index=True, help_text='شناسه محله')),
-                ('address', models.CharField(max_length=255)),
-                ('postal_code', models.CharField(blank=True, max_length=20, null=True)),
-                ('latitude', models.DecimalField(blank=True, decimal_places=15, max_digits=18, null=True)),
-                ('longitude', models.DecimalField(blank=True, decimal_places=15, max_digits=18, null=True)),
-                ('total_floors', models.PositiveSmallIntegerField(default=1)),
-                ('total_units', models.PositiveSmallIntegerField(default=1)),
-                ('rules_text', models.TextField(blank=True, null=True, verbose_name='قوانین ساختمان')),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                ("is_active", models.BooleanField(default=True)),
+                ("is_deleted", models.BooleanField(default=False, editable=False)),
+                ("deleted_at", models.DateTimeField(editable=False, null=True)),
+                ("created_at", models.DateTimeField(auto_now_add=True)),
+                ("updated_at", models.DateTimeField(auto_now=True)),
+                (
+                    "name",
+                    models.CharField(max_length=150, verbose_name="نام ساختمان/مجتمع"),
+                ),
+                (
+                    "creator_user_id",
+                    models.BigIntegerField(
+                        db_index=True, help_text="شناسه کاربر ایجادکننده"
+                    ),
+                ),
+                ("city_id", models.IntegerField(db_index=True)),
+                (
+                    "neighborhood_id",
+                    models.IntegerField(db_index=True, help_text="شناسه محله"),
+                ),
+                ("address", models.CharField(max_length=255)),
+                ("postal_code", models.CharField(blank=True, max_length=20, null=True)),
+                (
+                    "latitude",
+                    models.DecimalField(
+                        blank=True, decimal_places=15, max_digits=18, null=True
+                    ),
+                ),
+                (
+                    "longitude",
+                    models.DecimalField(
+                        blank=True, decimal_places=15, max_digits=18, null=True
+                    ),
+                ),
+                ("total_floors", models.PositiveSmallIntegerField(default=1)),
+                ("total_units", models.PositiveSmallIntegerField(default=1)),
+                (
+                    "rules_text",
+                    models.TextField(
+                        blank=True, null=True, verbose_name="قوانین ساختمان"
+                    ),
+                ),
             ],
             options={
-                'verbose_name': 'ساختمان',
-                'verbose_name_plural': 'ساختمان ها',
-                'db_table': 'building',
+                "verbose_name": "ساختمان",
+                "verbose_name_plural": "ساختمان ها",
+                "db_table": "building",
             },
         ),
         migrations.CreateModel(
-            name='BuildingUnit',
+            name="BuildingUnit",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('is_active', models.BooleanField(default=True)),
-                ('is_deleted', models.BooleanField(default=False, editable=False)),
-                ('deleted_at', models.DateTimeField(editable=False, null=True)),
-                ('created_at', models.DateTimeField(auto_now_add=True)),
-                ('updated_at', models.DateTimeField(auto_now=True)),
-                ('unit_number', models.CharField(max_length=20, verbose_name='شماره یا نام واحد')),
-                ('floor', models.SmallIntegerField(default=1)),
-                ('area_sqm', models.DecimalField(blank=True, decimal_places=2, max_digits=6, null=True, verbose_name='متراژ واحد')),
-                ('building', models.ForeignKey(on_delete=django.db.models.deletion.DO_NOTHING, related_name='units', to='building_app.building')),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                ("is_active", models.BooleanField(default=True)),
+                ("is_deleted", models.BooleanField(default=False, editable=False)),
+                ("deleted_at", models.DateTimeField(editable=False, null=True)),
+                ("created_at", models.DateTimeField(auto_now_add=True)),
+                ("updated_at", models.DateTimeField(auto_now=True)),
+                (
+                    "unit_number",
+                    models.CharField(max_length=20, verbose_name="شماره یا نام واحد"),
+                ),
+                ("floor", models.SmallIntegerField(default=1)),
+                (
+                    "area_sqm",
+                    models.DecimalField(
+                        blank=True,
+                        decimal_places=2,
+                        max_digits=6,
+                        null=True,
+                        verbose_name="متراژ واحد",
+                    ),
+                ),
+                (
+                    "building",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.DO_NOTHING,
+                        related_name="units",
+                        to="building_app.building",
+                    ),
+                ),
             ],
             options={
-                'db_table': 'building_unit',
-                'unique_together': {('building', 'unit_number')},
+                "db_table": "building_unit",
+                "unique_together": {("building", "unit_number")},
             },
         ),
         migrations.CreateModel(
-            name='BuildingMembership',
+            name="BuildingMembership",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('is_active', models.BooleanField(default=True)),
-                ('is_deleted', models.BooleanField(default=False, editable=False)),
-                ('deleted_at', models.DateTimeField(editable=False, null=True)),
-                ('created_at', models.DateTimeField(auto_now_add=True)),
-                ('updated_at', models.DateTimeField(auto_now=True)),
-                ('user_id', models.BigIntegerField(db_index=True, help_text='شناسه کاربر ساکن')),
-                ('role', models.CharField(choices=[('OWNER', 'مالک'), ('TENANT', 'مستاجر'), ('MANAGER', 'مدیر ساختمان')], default='TENANT', max_length=20)),
-                ('status', models.CharField(choices=[('PENDING', 'در انتظار تایید'), ('APPROVED', 'تایید شده'), ('REJECTED', 'رد شده'), ('LEFT', 'تخلیه کرده/خارج شده')], default='PENDING', max_length=20)),
-                ('approved_by_user_id', models.BigIntegerField(blank=True, null=True)),
-                ('approved_at', models.DateTimeField(blank=True, null=True)),
-                ('building', models.ForeignKey(on_delete=django.db.models.deletion.DO_NOTHING, related_name='memberships', to='building_app.building')),
-                ('unit', models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.DO_NOTHING, related_name='residents', to='building_app.buildingunit')),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                ("is_active", models.BooleanField(default=True)),
+                ("is_deleted", models.BooleanField(default=False, editable=False)),
+                ("deleted_at", models.DateTimeField(editable=False, null=True)),
+                ("created_at", models.DateTimeField(auto_now_add=True)),
+                ("updated_at", models.DateTimeField(auto_now=True)),
+                (
+                    "user_id",
+                    models.BigIntegerField(db_index=True, help_text="شناسه کاربر ساکن"),
+                ),
+                (
+                    "role",
+                    models.CharField(
+                        choices=[
+                            ("OWNER", "مالک"),
+                            ("TENANT", "مستاجر"),
+                            ("MANAGER", "مدیر ساختمان"),
+                        ],
+                        default="TENANT",
+                        max_length=20,
+                    ),
+                ),
+                (
+                    "status",
+                    models.CharField(
+                        choices=[
+                            ("PENDING", "در انتظار تایید"),
+                            ("APPROVED", "تایید شده"),
+                            ("REJECTED", "رد شده"),
+                            ("LEFT", "تخلیه کرده/خارج شده"),
+                        ],
+                        default="PENDING",
+                        max_length=20,
+                    ),
+                ),
+                ("approved_by_user_id", models.BigIntegerField(blank=True, null=True)),
+                ("approved_at", models.DateTimeField(blank=True, null=True)),
+                (
+                    "building",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.DO_NOTHING,
+                        related_name="memberships",
+                        to="building_app.building",
+                    ),
+                ),
+                (
+                    "unit",
+                    models.ForeignKey(
+                        blank=True,
+                        null=True,
+                        on_delete=django.db.models.deletion.DO_NOTHING,
+                        related_name="residents",
+                        to="building_app.buildingunit",
+                    ),
+                ),
             ],
             options={
-                'db_table': 'building_membership',
-                'indexes': [models.Index(fields=['user_id', 'building_id'], name='building_me_user_id_57ca29_idx')],
+                "db_table": "building_membership",
+                "indexes": [
+                    models.Index(
+                        fields=["user_id", "building_id"],
+                        name="building_me_user_id_57ca29_idx",
+                    )
+                ],
             },
         ),
     ]

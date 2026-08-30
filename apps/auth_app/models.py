@@ -6,9 +6,11 @@ from django.utils.translation import gettext_lazy as _
 
 from apps.core_app.models import SoftDeleteMixin, ActiveMixin, ModifyMixin
 
+
 class UserRoleChoices(models.TextChoices):
-    resident = 'Resident', _('ساکن/کاربر')
-    manager = 'manager', _("مدیر ساختمان")
+    resident = "Resident", _("ساکن/کاربر")
+    manager = "manager", _("مدیر ساختمان")
+
 
 class User(AbstractUser, ActiveMixin, ModifyMixin, SoftDeleteMixin):
     phone = models.CharField(max_length=11, unique=True)
@@ -16,7 +18,9 @@ class User(AbstractUser, ActiveMixin, ModifyMixin, SoftDeleteMixin):
         default=False, help_text=_("این فیلد برای تایید  شماره موبایل هست")
     )
     email = models.EmailField(_("email address"), blank=True, unique=True)
-    first_name = models.CharField(_("first name"), max_length=150, blank=True, null=True)
+    first_name = models.CharField(
+        _("first name"), max_length=150, blank=True, null=True
+    )
     last_name = models.CharField(_("last name"), max_length=150, blank=True, null=True)
 
     EMAIL_FIELD = "email"
@@ -26,7 +30,7 @@ class User(AbstractUser, ActiveMixin, ModifyMixin, SoftDeleteMixin):
         max_length=10,
         verbose_name=_("نقش های یوزر"),
         choices=UserRoleChoices.choices,
-        default=UserRoleChoices.resident
+        default=UserRoleChoices.resident,
     )
 
     class Meta:

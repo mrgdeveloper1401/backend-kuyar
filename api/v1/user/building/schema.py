@@ -1,0 +1,119 @@
+from datetime import datetime
+from decimal import Decimal
+from typing import List, Optional
+from ninja import Schema
+from pydantic import Field
+
+from apps.building_app.models import ResidentRoleChoices, ResidentStatusChoices
+
+
+# ---------------------------------------------------------
+# Unit Schemas
+# ---------------------------------------------------------
+class BuildingUnitIn(Schema):
+    unit_number: str = Field(..., max_length=20, description="شماره یا نام واحد")
+    floor: int = Field(default=1, description="طبقه")
+    area_sqm: Optional[Decimal] = Field(None, description="متراژ بر حسب متر مربع")
+
+
+class BuildingUnitOut(Schema):
+    id: int
+    building_id: int
+    unit_number: str
+    floor: int
+    area_sqm: Optional[Decimal] = None
+    created_at: datetime
+
+
+class BulkUnitCreateIn(Schema):
+    units: List[BuildingUnitIn]
+
+
+# ---------------------------------------------------------
+# Building Schemas
+# ---------------------------------------------------------
+class BuildingCreateIn(Schema):
+    name: str = Field(..., max_length=150)
+    city_id: int
+    neighborhood_id: int
+    address: str = Field(..., max_length=255)
+    postal_code: Optional[str] = Field(None, max_length=20)
+    latitude: Optional[Decimal] = None
+    longitude: Optional[Decimal] = None
+    total_floors: int = Field(default=1, ge=1)
+    total_units: int = Field(default=1, ge=1)
+    rules_text: Optional[str] = None
+
+
+class BuildingUpdateIn(Schema):
+    name: Optional[str] = Field(None, max_length=150)
+    address: Optional[str] = Field(None, max_length=255)
+    postal_code: Optional[str] = None
+    latitude: Optional[Decimal] = None
+    longitude: Optional[Decimal] = None
+    total_floors: Optional[int] = Field(None, ge=1)
+    total_units: Optional[int] = Field(None, ge=1)
+    rules_text: Optional[str] = None
+
+
+class BuildingListOut(Schema):
+    id: int
+    name: str
+    city_id: int
+    neighborhood_id: int
+    address: str
+    total_units: int
+    created_at: datetime
+
+
+class BuildingDetailOut(Schema):
+    id: int
+    name: str
+    creator_user_id: int
+    city_id: int
+    neighborhood_id: int
+    address: str
+    postal_code: Optional[str] = None
+    latitude: Optional[Decimal] = None
+    longitude: Optional[Decimal] = None
+    total_floors: int
+    total_units: int
+    rules_text: Optional[str] = None
+    created_at: datetime
+
+
+# ---------------------------------------------------------
+# Membership Schemas
+# ---------------------------------------------------------
+class JoinBuildingIn(Schema):
+    unit_id: Optional[int] = Field(None, description="شناسه واحد انتخابی")
+    role: ResidentRoleChoices = Field(default=ResidentRoleChoices.TENANT, description="نقش ساکن (مالک یا مستاجر)")
+
+
+class MembershipStatusUpdateIn(Schema):
+    status: ResidentStatusChoices = Field(..., description="APPROVED یا REJECTED")
+
+
+class BuildingMembershipOut(Schema):
+    id: int
+    building_id: int
+    unit_id: Optional[int] = None
+    unit_number: Optional[str] = None
+    user_id: int
+    role: str
+    status: str
+    approved_by_user_id: Optional[int] = None
+    approved_at: Optional[datetime] = None
+    created_at: datetime
+
+
+class UserBuildingMembershipOut(Schema):
+    membership_id: int
+    role: str
+    status: str
+    building: BuildingListOut
+    unit_number: Optional[str] = None
+
+
+class MessageOut(Schema):
+    message: str

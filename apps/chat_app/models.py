@@ -4,8 +4,8 @@ from apps.core_app.models import SoftDeleteMixin, ActiveMixin, ModifyMixin
 
 
 class ChatTypeChoices(models.TextChoices):
-    DIRECT = 'DIRECT', _('دونفره')
-    BUILDING_GROUP = 'BUILDING_GROUP', _('گروه ساختمان')
+    DIRECT = "DIRECT", _("دونفره")
+    BUILDING_GROUP = "BUILDING_GROUP", _("گروه ساختمان")
 
 
 class Conversation(ModifyMixin, ActiveMixin, SoftDeleteMixin):
@@ -19,7 +19,9 @@ class Conversation(ModifyMixin, ActiveMixin, SoftDeleteMixin):
 
 
 class ConversationParticipant(ModifyMixin):
-    conversation = models.ForeignKey(Conversation, on_delete=models.DO_NOTHING, related_name="participants")
+    conversation = models.ForeignKey(
+        Conversation, on_delete=models.DO_NOTHING, related_name="participants"
+    )
     user_id = models.BigIntegerField(db_index=True)
     last_read_message_id = models.BigIntegerField(null=True, blank=True)
     is_muted = models.BooleanField(default=False)
@@ -30,7 +32,9 @@ class ConversationParticipant(ModifyMixin):
 
 
 class Message(ModifyMixin, SoftDeleteMixin, ActiveMixin):
-    conversation = models.ForeignKey(Conversation, on_delete=models.DO_NOTHING, related_name="messages")
+    conversation = models.ForeignKey(
+        Conversation, on_delete=models.DO_NOTHING, related_name="messages"
+    )
     sender_user_id = models.BigIntegerField(db_index=True)
 
     content = models.TextField(blank=True, null=True)

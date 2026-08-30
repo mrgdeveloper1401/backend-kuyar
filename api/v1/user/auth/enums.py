@@ -7,6 +7,7 @@ class OtpType(Enum):
     RESET_PASSWORD = "reset_password"
     REGISTER = "register"
 
+
 class UserRole(Enum):
-    resident = 'Resident'
-    manager = 'Manager'
+    resident = "Resident"
+    manager = "Manager"

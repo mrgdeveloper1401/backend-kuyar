@@ -39,7 +39,7 @@ INSTALLED_APPS = [
     "apps.notification_app",
     "apps.building_app",
     "apps.services_app",
-    'apps.parking_app',
+    "apps.parking_app",
     "apps.marketplace_app",
     "apps.feed_app",
     "apps.chat_app",
@@ -88,9 +88,7 @@ DATABASES = {
         "PASSWORD": config("DB_PASSWORD", default="postgres"),
         "HOST": config("DB_HOST", default="localhost"),
         "PORT": config("DB_PORT", default=5435, cast=int),
-        "OPTIONS": {
-            'pool': config("DB_POOL", cast=bool, default=True)
-        },
+        "OPTIONS": {"pool": config("DB_POOL", cast=bool, default=True)},
     }
 }
 
@@ -256,7 +254,7 @@ CACHES = {
         "LOCATION": config(
             "AXES_CACHE_REDIS_LOCATION", cast=str, default="redis://localhost:6381/2"
         ),
-    }
+    },
 }
 
 # testing
@@ -274,9 +272,9 @@ if DEBUG and USE_DEBUG_TOOLBAR and not TESTING:
     ]
     DEBUG_TOOLBAR_CONFIG = {
         # Toolbar options
-        'SHOW_COLLAPSED': True,
+        "SHOW_COLLAPSED": True,
         # Panel options
-        'SQL_WARNING_THRESHOLD': 100,  # milliseconds,
+        "SQL_WARNING_THRESHOLD": 100,  # milliseconds,
         "RESULTS_CACHE_SIZE": 100,
     }
 

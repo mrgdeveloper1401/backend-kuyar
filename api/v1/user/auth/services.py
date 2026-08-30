@@ -21,7 +21,8 @@ from api.v1.user.auth.exceptions import (
     OtpCooldown,
     OtpInvalid,
     PasswordNotSame,
-    OldPasswordWrong, UserAlreadyExists,
+    OldPasswordWrong,
+    UserAlreadyExists,
 )
 from apps.auth_app.models import User
 
@@ -94,7 +95,11 @@ def request_otp(*, otp_type: OtpType, phone: str):
 
     cache.set(key, code, timeout=OTP_TTL)
 
-    task = send_otp_phone_task if otp_type is OtpType.LOGIN else send_otp_forget_password_task
+    task = (
+        send_otp_phone_task
+        if otp_type is OtpType.LOGIN
+        else send_otp_forget_password_task
+    )
     task.delay(phone=phone, code=code)
 
     return OTP_TTL
@@ -140,7 +145,7 @@ def verify_reset_password_service(
 
     get_user = user.first()
     get_user.set_password(password)
-    get_user.save(update_fields=['password', 'updated_at'])
+    get_user.save(update_fields=["password", "updated_at"])
 
     return get_user
 
@@ -152,8 +157,10 @@ def register_otp_phone_service(phone: str):
     user = User.objects.filter(phone=phone, is_active=True)
     if not user.exists():
         password = _generate_random_password()
-        email = f'{phone}@gmail.com'
-        User.objects.create_user(phone=phone, username=phone, password=password, email=email)
+        email = f"{phone}@gmail.com"
+        User.objects.create_user(
+            phone=phone, username=phone, password=password, email=email
+        )
 
     otp_type = OtpType.REGISTER
     code = generate_code()
@@ -193,7 +200,7 @@ def verify_register_otp_phone_service(phone: str, code: str):
 def reset_password_service(
     old_password: str, new_password: str, confirm_password: str, user_id: int
 ):
-    user = User.objects.filter(id=user_id).only('password', "updated_at")
+    user = User.objects.filter(id=user_id).only("password", "updated_at")
     if not user.exists():
         raise UserNotFound()
 
@@ -210,7 +217,7 @@ def reset_password_service(
 
     # set new password
     get_user.set_password(new_password)
-    get_user.save(update_fields=['password', 'updated_at'])
+    get_user.save(update_fields=["password", "updated_at"])
 
     result = "پسورد با موفقیت عوض شد"
     return result

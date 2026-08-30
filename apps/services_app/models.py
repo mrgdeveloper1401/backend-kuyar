@@ -32,9 +32,13 @@ class ServiceProvider(ModifyMixin, ActiveMixin, SoftDeleteMixin):
 
 
 class ServiceReview(ModifyMixin, ActiveMixin, SoftDeleteMixin):
-    provider = models.ForeignKey(ServiceProvider, on_delete=models.CASCADE, related_name="reviews")
+    provider = models.ForeignKey(
+        ServiceProvider, on_delete=models.CASCADE, related_name="reviews"
+    )
     reviewer_user_id = models.BigIntegerField(db_index=True)
-    rating = models.PositiveSmallIntegerField(validators=[MinValueValidator(1), MaxValueValidator(5)])
+    rating = models.PositiveSmallIntegerField(
+        validators=[MinValueValidator(1), MaxValueValidator(5)]
+    )
     comment = models.TextField(blank=True, null=True)
 
     class Meta:

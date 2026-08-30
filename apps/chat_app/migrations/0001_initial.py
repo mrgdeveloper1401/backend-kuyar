@@ -5,66 +5,119 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     initial = True
 
-    dependencies = [
-    ]
+    dependencies = []
 
     operations = [
         migrations.CreateModel(
-            name='Conversation',
+            name="Conversation",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('is_active', models.BooleanField(default=True)),
-                ('is_deleted', models.BooleanField(default=False, editable=False)),
-                ('deleted_at', models.DateTimeField(editable=False, null=True)),
-                ('created_at', models.DateTimeField(auto_now_add=True)),
-                ('updated_at', models.DateTimeField(auto_now=True)),
-                ('chat_type', models.CharField(choices=[('DIRECT', 'دونفره'), ('BUILDING_GROUP', 'گروه ساختمان')], max_length=20)),
-                ('title', models.CharField(blank=True, max_length=150, null=True)),
-                ('building_id', models.BigIntegerField(blank=True, db_index=True, null=True)),
-                ('last_message_at', models.DateTimeField(auto_now=True, db_index=True)),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                ("is_active", models.BooleanField(default=True)),
+                ("is_deleted", models.BooleanField(default=False, editable=False)),
+                ("deleted_at", models.DateTimeField(editable=False, null=True)),
+                ("created_at", models.DateTimeField(auto_now_add=True)),
+                ("updated_at", models.DateTimeField(auto_now=True)),
+                (
+                    "chat_type",
+                    models.CharField(
+                        choices=[
+                            ("DIRECT", "دونفره"),
+                            ("BUILDING_GROUP", "گروه ساختمان"),
+                        ],
+                        max_length=20,
+                    ),
+                ),
+                ("title", models.CharField(blank=True, max_length=150, null=True)),
+                (
+                    "building_id",
+                    models.BigIntegerField(blank=True, db_index=True, null=True),
+                ),
+                ("last_message_at", models.DateTimeField(auto_now=True, db_index=True)),
             ],
             options={
-                'db_table': 'chat_conversation',
+                "db_table": "chat_conversation",
             },
         ),
         migrations.CreateModel(
-            name='ConversationParticipant',
+            name="ConversationParticipant",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('created_at', models.DateTimeField(auto_now_add=True)),
-                ('updated_at', models.DateTimeField(auto_now=True)),
-                ('user_id', models.BigIntegerField(db_index=True)),
-                ('last_read_message_id', models.BigIntegerField(blank=True, null=True)),
-                ('is_muted', models.BooleanField(default=False)),
-                ('conversation', models.ForeignKey(on_delete=django.db.models.deletion.DO_NOTHING, related_name='participants', to='chat_app.conversation')),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                ("created_at", models.DateTimeField(auto_now_add=True)),
+                ("updated_at", models.DateTimeField(auto_now=True)),
+                ("user_id", models.BigIntegerField(db_index=True)),
+                ("last_read_message_id", models.BigIntegerField(blank=True, null=True)),
+                ("is_muted", models.BooleanField(default=False)),
+                (
+                    "conversation",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.DO_NOTHING,
+                        related_name="participants",
+                        to="chat_app.conversation",
+                    ),
+                ),
             ],
             options={
-                'db_table': 'chat_participant',
-                'unique_together': {('conversation', 'user_id')},
+                "db_table": "chat_participant",
+                "unique_together": {("conversation", "user_id")},
             },
         ),
         migrations.CreateModel(
-            name='Message',
+            name="Message",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('is_active', models.BooleanField(default=True)),
-                ('is_deleted', models.BooleanField(default=False, editable=False)),
-                ('deleted_at', models.DateTimeField(editable=False, null=True)),
-                ('created_at', models.DateTimeField(auto_now_add=True)),
-                ('updated_at', models.DateTimeField(auto_now=True)),
-                ('sender_user_id', models.BigIntegerField(db_index=True)),
-                ('content', models.TextField(blank=True, null=True)),
-                ('media_url', models.CharField(blank=True, max_length=500, null=True)),
-                ('media_type', models.CharField(blank=True, max_length=50, null=True)),
-                ('is_read', models.BooleanField(default=False)),
-                ('conversation', models.ForeignKey(on_delete=django.db.models.deletion.DO_NOTHING, related_name='messages', to='chat_app.conversation')),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                ("is_active", models.BooleanField(default=True)),
+                ("is_deleted", models.BooleanField(default=False, editable=False)),
+                ("deleted_at", models.DateTimeField(editable=False, null=True)),
+                ("created_at", models.DateTimeField(auto_now_add=True)),
+                ("updated_at", models.DateTimeField(auto_now=True)),
+                ("sender_user_id", models.BigIntegerField(db_index=True)),
+                ("content", models.TextField(blank=True, null=True)),
+                ("media_url", models.CharField(blank=True, max_length=500, null=True)),
+                ("media_type", models.CharField(blank=True, max_length=50, null=True)),
+                ("is_read", models.BooleanField(default=False)),
+                (
+                    "conversation",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.DO_NOTHING,
+                        related_name="messages",
+                        to="chat_app.conversation",
+                    ),
+                ),
             ],
             options={
-                'db_table': 'chat_message',
-                'indexes': [models.Index(fields=['conversation', '-created_at'], name='chat_messag_convers_d0740f_idx')],
+                "db_table": "chat_message",
+                "indexes": [
+                    models.Index(
+                        fields=["conversation", "-created_at"],
+                        name="chat_messag_convers_d0740f_idx",
+                    )
+                ],
             },
         ),
     ]

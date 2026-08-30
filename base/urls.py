@@ -10,6 +10,8 @@ from ninja.renderers import BaseRenderer
 from ninja.throttling import AuthRateThrottle, AnonRateThrottle
 from ninja.types import DictStrAny
 
+from api.v1.user.building.api import building_router
+from api.v1.utils.authentication import AuthBearer
 from base.handler import register_exception_handlers
 from api.v1.user.auth.api import auth_router
 from base.settings import TESTING, DEBUG
@@ -50,6 +52,7 @@ register_exception_handlers(api)
 
 # ninja api router
 api.add_router("/auth/", auth_router)  # auth router
+api.add_router('/building/', building_router, auth=AuthBearer())
 
 # all project url path
 urlpatterns = [path("admin/", admin.site.urls), path("v1/", api.urls)]
