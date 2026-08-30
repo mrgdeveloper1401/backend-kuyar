@@ -41,14 +41,18 @@ def list_buildings_selector(
     offset: int = 0,
 ) -> QuerySet[Building]:
     """واکشی و فیلتر لیست ساختمان‌ها."""
-    queryset = Building.objects.filter(is_active=True, )
+    queryset = Building.objects.filter(
+        is_active=True,
+    )
 
     if city_id:
         queryset = queryset.filter(city_id=city_id)
     if neighborhood_id:
         queryset = queryset.filter(neighborhood_id=neighborhood_id)
     if search:
-        queryset = queryset.filter(Q(name__icontains=search) | Q(address__icontains=search))
+        queryset = queryset.filter(
+            Q(name__icontains=search) | Q(address__icontains=search)
+        )
 
     return queryset.order_by("-id")[offset : offset + limit]
 
@@ -88,7 +92,9 @@ def list_building_members_selector(*, building_id: int) -> QuerySet[BuildingMemb
     )
 
 
-def list_join_requests_selector(*, building_id: int, user_id: int) -> QuerySet[BuildingMembership]:
+def list_join_requests_selector(
+    *, building_id: int, user_id: int
+) -> QuerySet[BuildingMembership]:
     """لیست درخواست‌های عضویت در انتظار تایید برای مدیر ساختمان."""
     building = get_building_by_id(building_id=building_id)
 

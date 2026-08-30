@@ -4,39 +4,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3ca307b8-8908-4450-95bb-11fd224714e9" name="Changes" comment="add all model schema and api auth_user">
+    <list default="true" id="3ca307b8-8908-4450-95bb-11fd224714e9" name="Changes" comment="add other model and add api building">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/v1/user/auth/enums.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/user/auth/enums.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/v1/user/auth/services.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/user/auth/services.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/v1/utils/token.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/utils/token.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/auth_app/admin.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/auth_app/admin.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/auth_app/migrations/0002_alter_user_email.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/auth_app/migrations/0002_alter_user_email.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/auth_app/migrations/0003_alter_user_email.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/auth_app/migrations/0003_alter_user_email.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/auth_app/migrations/0004_alter_user_first_name_alter_user_last_name.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/auth_app/migrations/0004_alter_user_first_name_alter_user_last_name.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/auth_app/migrations/0005_user_role.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/auth_app/migrations/0005_user_role.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/auth_app/models.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/auth_app/models.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/auth_app/tests/test_auth_api.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/auth_app/tests/test_auth_api.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/building_app/admin.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/building_app/admin.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/building_app/migrations/0001_initial.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/building_app/migrations/0001_initial.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/building_app/models.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/building_app/models.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/chat_app/migrations/0001_initial.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/chat_app/migrations/0001_initial.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/chat_app/models.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/chat_app/models.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/feed_app/migrations/0001_initial.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/feed_app/migrations/0001_initial.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/feed_app/models.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/feed_app/models.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/marketplace_app/migrations/0001_initial.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/marketplace_app/migrations/0001_initial.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/marketplace_app/models.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/marketplace_app/models.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/parking_app/migrations/0001_initial.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/parking_app/migrations/0001_initial.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/parking_app/models.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/parking_app/models.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/payment_app/migrations/0001_initial.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/payment_app/migrations/0001_initial.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/payment_app/models.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/payment_app/models.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/services_app/apps.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/services_app/apps.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/services_app/migrations/0001_initial.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/services_app/migrations/0001_initial.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/services_app/models.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/services_app/models.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/base/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/base/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/base/settings.py" beforeDir="false" afterPath="$PROJECT_DIR$/base/settings.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/apps/core_app/admin.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/core_app/admin.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/base/urls.py" beforeDir="false" afterPath="$PROJECT_DIR$/base/urls.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/base/utils/dj_celery.py" beforeDir="false" afterPath="$PROJECT_DIR$/base/utils/dj_celery.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/locustfile.py" beforeDir="false" afterPath="$PROJECT_DIR$/locustfile.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -62,23 +33,25 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;ASKED_MARK_IGNORED_FILES_AS_EXCLUDED&quot;: &quot;true&quot;,
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
-    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
-    &quot;last_opened_file_path&quot;: &quot;/home/mg/Desktop/django-projects/firozeh&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ASKED_MARK_IGNORED_FILES_AS_EXCLUDED": "true",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "git-widget-placeholder": "master",
+    "last_opened_file_path": "/home/mg/Desktop/django-projects/firozeh",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.jshint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.jshint": "",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm"
   }
-}</component>
+}]]></component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
@@ -102,7 +75,15 @@
       <option name="project" value="LOCAL" />
       <updated>1788036407581</updated>
     </task>
-    <option name="localTasksCounter" value="2" />
+    <task id="LOCAL-00002" summary="add other model and add api building">
+      <option name="closed" value="true" />
+      <created>1788122494532</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1788122494532</updated>
+    </task>
+    <option name="localTasksCounter" value="3" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -110,6 +91,7 @@
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="add all model schema and api auth_user" />
-    <option name="LAST_COMMIT_MESSAGE" value="add all model schema and api auth_user" />
+    <MESSAGE value="add other model and add api building" />
+    <option name="LAST_COMMIT_MESSAGE" value="add other model and add api building" />
   </component>
 </project>

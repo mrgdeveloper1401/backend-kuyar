@@ -87,7 +87,9 @@ class BuildingDetailOut(Schema):
 # ---------------------------------------------------------
 class JoinBuildingIn(Schema):
     unit_id: Optional[int] = Field(None, description="شناسه واحد انتخابی")
-    role: ResidentRoleChoices = Field(default=ResidentRoleChoices.TENANT, description="نقش ساکن (مالک یا مستاجر)")
+    role: ResidentRoleChoices = Field(
+        default=ResidentRoleChoices.TENANT, description="نقش ساکن (مالک یا مستاجر)"
+    )
 
 
 class MembershipStatusUpdateIn(Schema):

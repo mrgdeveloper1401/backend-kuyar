@@ -122,17 +122,19 @@ def request_join_building_service(
             raise HttpError(404, "واحد انتخاب‌شده یافت نشد.")
 
     existing_membership = BuildingMembership.objects.filter(
-        building=building,
-        user_id=user_id,
-        is_active=True
+        building=building, user_id=user_id, is_active=True
     ).first()
 
     if existing_membership:
         if existing_membership.status == ResidentStatusChoices.APPROVED:
             raise HttpError(400, "شما در حال حاضر عضو تاییدشده این ساختمان هستید.")
         if existing_membership.status == ResidentStatusChoices.PENDING:
-            raise HttpError(400, "درخواست عضویت شما قبلاً ثبت شده و در انتظار تایید است.")
-        if existing_membership.status in (ResidentStatusChoices.LEFT or ResidentStatusChoices.REJECTED):
+            raise HttpError(
+                400, "درخواست عضویت شما قبلاً ثبت شده و در انتظار تایید است."
+            )
+        if existing_membership.status in (
+            ResidentStatusChoices.LEFT or ResidentStatusChoices.REJECTED
+        ):
             existing_membership.role = role
             existing_membership.status = ResidentStatusChoices.PENDING
             existing_membership.approved_by_user_id = None
@@ -179,7 +181,7 @@ def review_join_request_service(
         membership.approved_by_user_id = manager_user_id
         membership.approved_at = timezone.now()
 
-    membership.save(updated_fields=["approved_by_user_id", "approved_at", 'updated_at'])
+    membership.save(updated_fields=["approved_by_user_id", "approved_at", "updated_at"])
     return membership
 
 
@@ -196,4 +198,4 @@ def leave_building_service(*, building_id: int, user_id: int) -> None:
         raise HttpError(404, "عضویت فعال در این ساختمان یافت نشد.")
 
     membership.status = ResidentStatusChoices.LEFT
-    membership.save(updated_fields=['updated_at', 'status'])
+    membership.save(updated_fields=["updated_at", "status"])

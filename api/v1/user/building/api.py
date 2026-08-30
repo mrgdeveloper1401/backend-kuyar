@@ -37,9 +37,9 @@ building_router = Router(tags=["Building"])
 
 
 def _extract_user_id(request) -> int | None:
-    if hasattr(request, 'user'):
+    if hasattr(request, "user"):
         return request.user.id
-    elif hasattr(request.auth, 'id'):
+    elif hasattr(request.auth, "id"):
         return request.auth.id
     else:
         return None
@@ -49,14 +49,19 @@ def _extract_user_id(request) -> int | None:
 # Building CRUD & Listing
 # =========================================================
 
-@building_router.post("/", response={201: BuildingDetailOut}, summary="ایجاد ساختمان جدید")
+
+@building_router.post(
+    "/", response={201: BuildingDetailOut}, summary="ایجاد ساختمان جدید"
+)
 def create_building(request, data: BuildingCreateIn):
     user_id = _extract_user_id(request)
     building = create_building_service(user_id=user_id, **data.dict())
     return Status(201, building)
 
 
-@building_router.get("/", response={200: List[BuildingListOut]}, summary="لیست و جستجوی ساختمان‌ها")
+@building_router.get(
+    "/", response={200: List[BuildingListOut]}, summary="لیست و جستجوی ساختمان‌ها"
+)
 def list_buildings(
     request,
     city_id: Optional[int] = Query(None),
@@ -75,7 +80,11 @@ def list_buildings(
     return Status(200, buildings)
 
 
-@building_router.get("/my-buildings/", response={200: List[UserBuildingMembershipOut]}, summary="ساختمان‌های من")
+@building_router.get(
+    "/my-buildings/",
+    response={200: List[UserBuildingMembershipOut]},
+    summary="ساختمان‌های من",
+)
 def get_my_buildings(request):
     user_id = _extract_user_id(request)
     memberships = get_user_building_memberships(user_id=user_id)
@@ -101,13 +110,19 @@ def get_my_buildings(request):
     return Status(200, result)
 
 
-@building_router.get("/{building_id}/", response={200: BuildingDetailOut}, summary="جزئیات ساختمان")
+@building_router.get(
+    "/{building_id}/", response={200: BuildingDetailOut}, summary="جزئیات ساختمان"
+)
 def get_building(request, building_id: int):
     building = get_building_by_id(building_id=building_id)
     return Status(200, building)
 
 
-@building_router.patch("/{building_id}/", response={200: BuildingDetailOut}, summary="ویرایش ساختمان (فقط مدیر)")
+@building_router.patch(
+    "/{building_id}/",
+    response={200: BuildingDetailOut},
+    summary="ویرایش ساختمان (فقط مدیر)",
+)
 def update_building(request, building_id: int, data: BuildingUpdateIn):
     user_id = _extract_user_id(request)
     updated_building = update_building_service(
@@ -122,7 +137,12 @@ def update_building(request, building_id: int, data: BuildingUpdateIn):
 # Units Management
 # =========================================================
 
-@building_router.post("/{building_id}/units/", response={201: List[BuildingUnitOut]}, summary="افزودن دسته‌جمعی واحدها (فقط مدیر)")
+
+@building_router.post(
+    "/{building_id}/units/",
+    response={201: List[BuildingUnitOut]},
+    summary="افزودن دسته‌جمعی واحدها (فقط مدیر)",
+)
 def create_units(request, building_id: int, data: BulkUnitCreateIn):
     user_id = _extract_user_id(request)
     created_units = bulk_create_units_service(
@@ -133,7 +153,11 @@ def create_units(request, building_id: int, data: BulkUnitCreateIn):
     return Status(201, created_units)
 
 
-@building_router.get("/{building_id}/units/", response={200: List[BuildingUnitOut]}, summary="لیست واحدهای ساختمان")
+@building_router.get(
+    "/{building_id}/units/",
+    response={200: List[BuildingUnitOut]},
+    summary="لیست واحدهای ساختمان",
+)
 def list_building_units(request, building_id: int):
     units = list_building_units_selector(building_id=building_id)
     return Status(200, units)
@@ -143,7 +167,12 @@ def list_building_units(request, building_id: int):
 # Memberships & Join Requests
 # =========================================================
 
-@building_router.post("/{building_id}/join/", response={201: MessageOut}, summary="درخواست عضویت در ساختمان")
+
+@building_router.post(
+    "/{building_id}/join/",
+    response={201: MessageOut},
+    summary="درخواست عضویت در ساختمان",
+)
 def request_join_building(request, building_id: int, data: JoinBuildingIn):
     user_id = _extract_user_id(request)
     request_join_building_service(
@@ -152,10 +181,16 @@ def request_join_building(request, building_id: int, data: JoinBuildingIn):
         unit_id=data.unit_id,
         role=data.role,
     )
-    return Status(201, {"message": "درخواست عضویت با موفقیت ثبت شد و در انتظار تایید مدیر است."})
+    return Status(
+        201, {"message": "درخواست عضویت با موفقیت ثبت شد و در انتظار تایید مدیر است."}
+    )
 
 
-@building_router.get("/{building_id}/members/", response={200: List[BuildingMembershipOut]}, summary="لیست ساکنین تاییدشده")
+@building_router.get(
+    "/{building_id}/members/",
+    response={200: List[BuildingMembershipOut]},
+    summary="لیست ساکنین تاییدشده",
+)
 def list_building_members(request, building_id: int):
     memberships = list_building_members_selector(building_id=building_id)
     result = [
@@ -176,7 +211,11 @@ def list_building_members(request, building_id: int):
     return Status(200, result)
 
 
-@building_router.get("/{building_id}/join-requests/", response={200: List[BuildingMembershipOut]}, summary="لیست درخواست‌های عضویت (فقط مدیر)")
+@building_router.get(
+    "/{building_id}/join-requests/",
+    response={200: List[BuildingMembershipOut]},
+    summary="لیست درخواست‌های عضویت (فقط مدیر)",
+)
 def list_join_requests(request, building_id: int):
     user_id = _extract_user_id(request)
     memberships = list_join_requests_selector(building_id=building_id, user_id=user_id)
@@ -198,8 +237,14 @@ def list_join_requests(request, building_id: int):
     return Status(200, result)
 
 
-@building_router.patch("/{building_id}/join-requests/{membership_id}/", response={200: MessageOut}, summary="تعیین وضعیت درخواست عضویت (فقط مدیر)")
-def review_join_request(request, building_id: int, membership_id: int, data: MembershipStatusUpdateIn):
+@building_router.patch(
+    "/{building_id}/join-requests/{membership_id}/",
+    response={200: MessageOut},
+    summary="تعیین وضعیت درخواست عضویت (فقط مدیر)",
+)
+def review_join_request(
+    request, building_id: int, membership_id: int, data: MembershipStatusUpdateIn
+):
     user_id = _extract_user_id(request)
     membership = review_join_request_service(
         building_id=building_id,
@@ -207,10 +252,19 @@ def review_join_request(request, building_id: int, membership_id: int, data: Mem
         manager_user_id=user_id,
         new_status=data.status,
     )
-    return Status(200, {"message": f"وضعیت عضویت با موفقیت به {membership.get_status_display()} تغییر یافت."})
+    return Status(
+        200,
+        {
+            "message": f"وضعیت عضویت با موفقیت به {membership.get_status_display()} تغییر یافت."
+        },
+    )
 
 
-@building_router.post("/{building_id}/leave/", response={200: MessageOut}, summary="خروج / لغو عضویت در ساختمان")
+@building_router.post(
+    "/{building_id}/leave/",
+    response={200: MessageOut},
+    summary="خروج / لغو عضویت در ساختمان",
+)
 def leave_building(request, building_id: int):
     user_id = _extract_user_id(request)
     leave_building_service(building_id=building_id, user_id=user_id)
