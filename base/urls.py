@@ -56,7 +56,7 @@ register_exception_handlers(api)
 api.add_router("/auth/", auth_router)  # auth router
 api.add_router("/building/", building_router, auth=AuthBearer())
 api.add_router("/state_city/", state_city_router)
-api.add_router('/notification/', notification_router, auth=AuthBearer())
+api.add_router("/notification/", notification_router, auth=AuthBearer())
 
 # all project url path
 urlpatterns = [path("admin/", admin.site.urls), path("v1/", api.urls)]

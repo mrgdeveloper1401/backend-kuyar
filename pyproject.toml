@@ -7,6 +7,7 @@ requires-python = ">=3.14"
 dependencies = [
     "celery>=5.6.3",
     "channels>=4.3.2",
+    "channels-redis>=4.3.0",
     "daphne>=4.2.3",
     "django>=6.1",
     "django-celery-beat>=2.1.0",
@@ -16,7 +17,7 @@ dependencies = [
     "djangorestframework>=3.18.0",
     "djangorestframework-simplejwt>=5.5.1",
     "flower>=2.1.0",
-    "gunicorn>=26.1.0",
+    "granian>=2.8.2",
     "locust>=2.46.3",
     "model-bakery>=1.24.0",
     "msgpack>=1.2.1",
@@ -26,6 +27,8 @@ dependencies = [
     "pytest-django[django]>=4.14.0",
     "python-decouple>=3.8",
     "redis>=8.1.0",
+    "types-channels>=4.3.0.20260518",
+    "uvicorn[standard]>=0.52.4",
 ]
 
 [dependency-groups]

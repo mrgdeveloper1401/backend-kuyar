@@ -15,7 +15,8 @@ class UserRoleChoices(models.TextChoices):
 class User(AbstractUser, ActiveMixin, ModifyMixin, SoftDeleteMixin):
     phone = models.CharField(max_length=11, unique=True)
     is_verified = models.BooleanField(
-        default=False, help_text=_("این فیلد برای تایید  شماره موبایل هست")
+        default=False,
+        help_text=_("این فیلد برای تایید  شماره موبایل هست هنگام ارسال د دریافت otp"),
     )
     email = models.EmailField(_("email address"), blank=True, unique=True)
     first_name = models.CharField(
@@ -84,3 +85,20 @@ class UserAddress(ModifyMixin, ActiveMixin, SoftDeleteMixin):
 
     class Meta:
         db_table = "auth_user_address"
+
+
+class UserVerify(ModifyMixin, SoftDeleteMixin):
+    """
+    احراز هویت توسط سامانه شاهکار
+    """
+
+    user = models.OneToOneField(
+        User, on_delete=models.DO_NOTHING, related_name="verify"
+    )
+    nation_code = models.CharField(max_length=11, unique=True)
+    is_verify_phone_and_nation_code = models.BooleanField(
+        default=False, db_default=False
+    )
+
+    class Meta:
+        db_table = "user_verify"

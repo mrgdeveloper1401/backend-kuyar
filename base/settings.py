@@ -80,6 +80,12 @@ ASGI_APPLICATION = "base.asgi.application"
 
 # Database
 # https://docs.djangoproject.com/en/6.1/ref/settings/#databases
+MIN_SIZE = config("MIN_SIZE", cast=int, default=4)
+MAX_SIZE = config("MAX_SIZE", cast=int, default=10)  # for 5 worker --> 5 * 10 = 50
+MAX_IDLE = config("MAX_IDLE", cast=int, default=300)
+MAX_LIFETIME = config("MAX_LIFETIME", cast=int, default=3600)
+TIME_OUT = config("TIME_OUT", cast=int, default=10)
+
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.postgresql",
@@ -87,8 +93,16 @@ DATABASES = {
         "USER": config("DB_USER", default="postgres"),
         "PASSWORD": config("DB_PASSWORD", default="postgres"),
         "HOST": config("DB_HOST", default="localhost"),
-        "PORT": config("DB_PORT", default=5435, cast=int),
-        "OPTIONS": {"pool": config("DB_POOL", cast=bool, default=True)},
+        "PORT": config("DB_PORT", default=6432, cast=int),
+        "OPTIONS": {
+            "pool": {
+                "min_size": MIN_SIZE,  # حداقل 4 کانکشن همیشه باز و آماده (به ازای هر ورکر)
+                "max_size": MAX_SIZE,  # اجازه رشد تا 10 کانکشن در پیک ترافیک (به ازای هر ورکر)
+                "max_idle": MAX_IDLE,  # بستن کانکشن‌های اضافی پس از 5 دقیقه (300 ثانیه) بیکاری
+                "max_lifetime": MAX_LIFETIME,  # نوسازی هر کانکشن پس از 1 ساعت (جلوگیری از کانکشن‌های زامبی)
+                "timeout": TIME_OUT,  # حداکثر 10 ثانیه انتظار برای گرفتن کانکشن (جلوگیری از قفل شدن ورکر)
+            }
+        },
     }
 }
 
@@ -286,6 +300,22 @@ if USE_DAPHNE:
 USE_CHANNELS = config("USE_CHANNELS", cast=bool, default=True)
 if USE_CHANNELS:
     INSTALLED_APPS.append("channels")
+
+    CHANNEL_LAYERS = {
+        "default": {
+            "BACKEND": "channels_redis.core.RedisChannelLayer",
+            "CONFIG": {
+                "hosts": [
+                    (
+                        config(
+                            "CHANNEL_LAYERS_REDIS_HOST", cast=str, default="localhost"
+                        ),
+                        config("CHANNEL_LAYERS_REDIS_PORT", cast=int, default=6381),
+                    ),
+                ],
+            },
+        },
+    }
 
 # dj extensions
 USE_DJANGO_EXTENSIONS = config("USE_DJANGO_EXTENSIONS", cast=bool, default=True)

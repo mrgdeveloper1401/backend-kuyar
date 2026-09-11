@@ -15,7 +15,9 @@ from api.v1.user.auth.schema import (
     RegisterOtpPhoneSchema,
     MessageSchema,
     ResetPasswordSchema,
+    UserVerifySchema,
 )
+from api.v1.user.auth.seclectors import user_verify_selector
 from api.v1.user.auth.services import (
     user_register,
     user_login,
@@ -30,6 +32,15 @@ from api.v1.utils.authentication import AuthBearer
 from api.v1.utils.token import build_token_response
 
 auth_router = Router(tags=["auth"])
+
+
+def _extract_user_id(request) -> int | None:
+    if hasattr(request, "user"):
+        return request.user.id
+    elif hasattr(request.auth, "id"):
+        return request.auth.id
+    else:
+        return None
 
 
 @auth_router.post(
@@ -120,3 +131,15 @@ def reset_password(request: HttpRequest, data: ResetPasswordSchema):
         data.old_password, data.new_password, data.confirm_password, request.user.id
     )
     return Status(200, {"message": result})
+
+
+@auth_router.get(
+    "/user_verify/",
+    response=UserVerifySchema,
+    throttle=AuthRateThrottle("10/m"),
+    auth=AuthBearer(),
+)
+def user_verify(request):
+    user_id = _extract_user_id(request)
+    data = user_verify_selector(user_id=user_id)
+    return Status(200, data)

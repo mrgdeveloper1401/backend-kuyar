@@ -1,6 +1,5 @@
 # api/v1/user/notification/services.py
 
-from django.db import transaction
 from ninja.errors import HttpError
 
 from apps.notification_app.models import UserNotification
@@ -52,7 +51,6 @@ def mark_notification_as_read_service(
     return notification
 
 
-@transaction.atomic
 def mark_all_notifications_as_read_service(
     *,
     user_id: int,

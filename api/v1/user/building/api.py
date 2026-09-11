@@ -1,7 +1,6 @@
 # api/v1/user/building/api.py
 from typing import List, Optional
 from ninja import Query, Router, Status
-from django.http import HttpRequest
 
 from .schema import (
     BuildingCreateIn,
@@ -32,17 +31,9 @@ from .services import (
     review_join_request_service,
     update_building_service,
 )
+from ..auth.api import _extract_user_id
 
 building_router = Router(tags=["Building"])
-
-
-def _extract_user_id(request) -> int | None:
-    if hasattr(request, "user"):
-        return request.user.id
-    elif hasattr(request.auth, "id"):
-        return request.auth.id
-    else:
-        return None
 
 
 # =========================================================

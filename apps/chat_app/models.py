@@ -41,7 +41,7 @@ class Message(ModifyMixin, SoftDeleteMixin, ActiveMixin):
     media_url = models.CharField(max_length=500, blank=True, null=True)
     media_type = models.CharField(max_length=50, blank=True, null=True)
 
-    is_read = models.BooleanField(default=False)
+    # is_read = models.BooleanField(default=False)
 
     class Meta:
         db_table = "chat_message"

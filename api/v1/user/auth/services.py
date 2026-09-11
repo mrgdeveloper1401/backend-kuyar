@@ -4,8 +4,8 @@ from string import printable
 
 from django.contrib.auth.models import update_last_login
 from django.core.cache import cache
-from django.db import transaction, IntegrityError
-from ninja.errors import ValidationError, HttpError
+from django.db import IntegrityError
+from ninja.errors import HttpError
 
 from api.v1.utils.config import generate_code
 from api.v1.utils.validators import normalize_phone
@@ -41,7 +41,6 @@ def _generate_random_password(n: int = 8):
     return "".join(number_lst)
 
 
-@transaction.atomic
 def user_register(
     *, phone: str, password: str, username: str | None = None, email: str | None = None
 ) -> User:
@@ -60,7 +59,6 @@ def user_register(
         raise HttpError(400, str(e))
 
 
-@transaction.atomic
 def user_login(*, phone: str, password: str) -> User:
     phone = normalize_phone(phone)
     user = User.objects.filter(phone=phone).first()
@@ -120,10 +118,12 @@ def verify_otp(code: str, phone: str):
 
     cache.delete(key)
 
+    # update field is_verify
+    user.update(is_verified=True)
+
     return user.first()
 
 
-@transaction.atomic
 def verify_reset_password_service(
     password: str, confirm_password: str, code: str, phone: str
 ):
@@ -150,7 +150,6 @@ def verify_reset_password_service(
     return get_user
 
 
-@transaction.atomic
 def register_otp_phone_service(phone: str):
     phone = normalize_phone(phone)
 
@@ -193,10 +192,12 @@ def verify_register_otp_phone_service(phone: str, code: str):
 
     cache.delete(key)
 
+    # update field verify
+    user.update(is_verified=True)
+
     return user.first()
 
 
-@transaction.atomic
 def reset_password_service(
     old_password: str, new_password: str, confirm_password: str, user_id: int
 ):

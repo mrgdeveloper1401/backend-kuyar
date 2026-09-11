@@ -7,7 +7,7 @@ from ninja.errors import HttpError
 from pydantic import model_validator
 
 from api.v1.user.auth.enums import OtpType, UserRole
-from apps.auth_app.models import User
+from apps.auth_app.models import User, UserVerify
 
 
 class UserCreateSchema(ModelSchema):
@@ -94,3 +94,9 @@ class ResetPasswordSchema(Schema):
     old_password: str = Field(..., title="Old password")
     new_password: str = Field(..., title="New password")
     confirm_password: str = Field(..., title="New password")
+
+
+class UserVerifySchema(ModelSchema):
+    class Meta:
+        model = UserVerify
+        fields = ("user", "nation_code", "is_verify_phone_and_nation_code")
