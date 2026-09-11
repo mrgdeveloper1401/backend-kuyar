@@ -18,10 +18,10 @@ def send_otp_phone_task(self, phone: str, code: str):
         self.retry(exc=e, countdown=10)
 
 
-@shared_task(bind=True, max_retries=2, queue="notification")
+@shared_task(bind=True, max_retries=2, queue="otp")
 def send_otp_forget_password_task(self, phone: str, code: str):
     try:
-        print("forget password otp phone")
+        send_lookup_sms(receptor=phone, token=code, template=KAVE_FORGET_TEMPLATE)
     except Exception as e:
         self.retry(exc=e, countdown=10)
 
@@ -29,6 +29,6 @@ def send_otp_forget_password_task(self, phone: str, code: str):
 @shared_task(bind=True, max_retries=2, queue="otp")
 def register_otp_phone_task(self, phone: str, code: str):
     try:
-        print("register otp phone")
+        send_lookup_sms(receptor=phone, token=code, template=KAVE_REGISTER_TEMPLATE)
     except Exception as e:
         self.retry(exc=e, countdown=10)
