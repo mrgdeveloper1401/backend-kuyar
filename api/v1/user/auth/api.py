@@ -71,7 +71,7 @@ def login_user(request, data: LoginSchema):
 @auth_router.post(
     "/request_otp_phone/",
     response={200: RequestOtpPhoneResponse},
-    throttle=AnonRateThrottle("10/h"),
+    throttle=AnonRateThrottle("101/h"),
 )
 def request_otp_phone(request, data: RequestOtpPhone):
     otp_time = request_otp(otp_type=data.otp_type, phone=data.phone)

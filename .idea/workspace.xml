@@ -4,19 +4,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3ca307b8-8908-4450-95bb-11fd224714e9" name="Changes" comment="add send_otp and edit api">
+    <list default="true" id="3ca307b8-8908-4450-95bb-11fd224714e9" name="Changes" comment="add raise_for_status">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/v1/user/building/selectors.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/user/building/selectors.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/v1/user/core/selectors.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/user/core/selectors.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/v1/user/notification/api.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/user/notification/api.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/auth_app/admin.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/auth_app/admin.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/v1/user/auth/api.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/user/auth/api.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/apps/auth_app/tasks.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/auth_app/tasks.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/building_app/admin.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/building_app/admin.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/building_app/migrations/0003_alter_buildingunit_unique_together.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/building_app/migrations/0003_alter_buildingunit_unique_together.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/building_app/migrations/0004_alter_building_latitude_alter_building_longitude.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/building_app/migrations/0004_alter_building_latitude_alter_building_longitude.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/building_app/migrations/0005_alter_buildingunit_area_sqm.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/building_app/migrations/0005_alter_buildingunit_area_sqm.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/core_app/signals.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/core_app/signals.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/base/utils/kavenegar.py" beforeDir="false" afterPath="$PROJECT_DIR$/base/utils/kavenegar.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -116,7 +107,15 @@
       <option name="project" value="LOCAL" />
       <updated>1789163241535</updated>
     </task>
-    <option name="localTasksCounter" value="6" />
+    <task id="LOCAL-00006" summary="add raise_for_status">
+      <option name="closed" value="true" />
+      <created>1789163575528</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1789163575528</updated>
+    </task>
+    <option name="localTasksCounter" value="7" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -128,6 +127,7 @@
     <MESSAGE value="add api state_city and notification" />
     <MESSAGE value="add model user_verify and update transaction services" />
     <MESSAGE value="add send_otp and edit api" />
-    <option name="LAST_COMMIT_MESSAGE" value="add send_otp and edit api" />
+    <MESSAGE value="add raise_for_status" />
+    <option name="LAST_COMMIT_MESSAGE" value="add raise_for_status" />
   </component>
 </project>
