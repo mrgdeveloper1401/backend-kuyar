@@ -4,20 +4,23 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('building_app', '0003_alter_buildingunit_unique_together'),
+        ("building_app", "0003_alter_buildingunit_unique_together"),
     ]
 
     operations = [
         migrations.AlterField(
-            model_name='building',
-            name='latitude',
-            field=models.CharField(blank=True, max_length=18, null=True, verbose_name='عرض جغرافیایی'),
+            model_name="building",
+            name="latitude",
+            field=models.CharField(
+                blank=True, max_length=18, null=True, verbose_name="عرض جغرافیایی"
+            ),
         ),
         migrations.AlterField(
-            model_name='building',
-            name='longitude',
-            field=models.CharField(blank=True, max_length=18, null=True, verbose_name='طول جغرافیایی'),
+            model_name="building",
+            name="longitude",
+            field=models.CharField(
+                blank=True, max_length=18, null=True, verbose_name="طول جغرافیایی"
+            ),
         ),
     ]

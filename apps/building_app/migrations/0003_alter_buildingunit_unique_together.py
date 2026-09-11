@@ -4,14 +4,13 @@ from django.db import migrations
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('building_app', '0002_alter_building_options_and_more'),
+        ("building_app", "0002_alter_building_options_and_more"),
     ]
 
     operations = [
         migrations.AlterUniqueTogether(
-            name='buildingunit',
+            name="buildingunit",
             unique_together=set(),
         ),
     ]

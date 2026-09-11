@@ -6,6 +6,8 @@ from base.utils.kavenegar import send_lookup_sms
 
 
 KAVE_OTP_TEMPLATE = config("KAVE_OTP_TEMPLATE", cast=int)
+KAVE_FORGET_TEMPLATE = config("KAVE_FORGET_TEMPLATE", cast=int)
+KAVE_REGISTER_TEMPLATE = config("KAVE_REGISTER_TEMPLATE", cast=int)
 
 
 @shared_task(bind=True, max_retries=2, queue="otp")

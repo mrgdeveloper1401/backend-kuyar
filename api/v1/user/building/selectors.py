@@ -63,7 +63,7 @@ def list_buildings_selector(
 def get_user_building_memberships(*, user_id: int) -> QuerySet[BuildingMembership]:
     """لیست عضویت‌های کاربر در ساختمان‌ها."""
     fields = (
-        'building__name',
+        "building__name",
         "building__city_id",
         "building__neighborhood_id",
         "building__address",

@@ -10,14 +10,18 @@ from .schemas import CitySchema, StateSchema
 
 
 def get_states_selector() -> list[StateSchema]:
-    cache_key = 'state_list'
+    cache_key = "state_list"
     get_cache_data = cache.get(cache_key)
     if get_cache_data:
         return get_cache_data
 
-    states = list(State.objects.filter(
-        is_active=True,
-    ).order_by("name").values('id', 'name'))
+    states = list(
+        State.objects.filter(
+            is_active=True,
+        )
+        .order_by("name")
+        .values("id", "name")
+    )
 
     cache.set(cache_key, states)
 
@@ -28,23 +32,31 @@ def get_cities_by_state_service(
     *,
     state_id: int,
 ) -> List[CitySchema]:
-    cache_key = f'city_list_state_id:{state_id}'
+    cache_key = f"city_list_state_id:{state_id}"
     get_cache_data = cache.get(cache_key)
     if get_cache_data:
         return get_cache_data
 
-    state = State.objects.filter(
-        id=state_id,
-        is_active=True,
-    ).only("id").first()
+    state = (
+        State.objects.filter(
+            id=state_id,
+            is_active=True,
+        )
+        .only("id")
+        .first()
+    )
 
     if not state:
         raise HttpError(404, "استان موردنظر یافت نشد.")
 
-    cities = list(City.objects.filter(
-        state=state,
-        is_active=True,
-    ).order_by("name").values('id', 'name', 'state_id'))
+    cities = list(
+        City.objects.filter(
+            state=state,
+            is_active=True,
+        )
+        .order_by("name")
+        .values("id", "name", "state_id")
+    )
 
     if len(cities) == 0:
         raise HttpError(404, "برای استان موردنظر شهری یافت نشد")

@@ -4,15 +4,16 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('building_app', '0004_alter_building_latitude_alter_building_longitude'),
+        ("building_app", "0004_alter_building_latitude_alter_building_longitude"),
     ]
 
     operations = [
         migrations.AlterField(
-            model_name='buildingunit',
-            name='area_sqm',
-            field=models.CharField(blank=True, max_length=6, null=True, verbose_name='متراژ واحد (مترمربع)'),
+            model_name="buildingunit",
+            name="area_sqm",
+            field=models.CharField(
+                blank=True, max_length=6, null=True, verbose_name="متراژ واحد (مترمربع)"
+            ),
         ),
     ]
