@@ -8,12 +8,8 @@ from .schemas import (
     UnreadNotificationCountSchema,
     UserNotificationSchema,
 )
-from .services import (
-    get_unread_notifications_count_service,
-    get_user_notifications_service,
-    mark_all_notifications_as_read_service,
-    mark_notification_as_read_service,
-)
+from .selectors import get_user_notifications_selector, get_unread_notifications_count_selector
+from .services import mark_all_notifications_as_read_service
 
 notification_router = Router(tags=["Notifications"])
 
@@ -28,24 +24,12 @@ def get_user_notifications(
 ):
     user_id = request.auth.id
 
-    notifications = get_user_notifications_service(
+    notifications = get_user_notifications_selector(
         user_id=user_id,
         only_unread=only_unread,
     )
 
-    return Status(
-        200,
-        [
-            UserNotificationSchema(
-                id=notification.id,
-                title=notification.title,
-                content=notification.content,
-                url_link=notification.url_link,
-                is_read=notification.is_read,
-            )
-            for notification in notifications
-        ],
-    )
+    return Status(200, notifications)
 
 
 @notification_router.get(
@@ -55,9 +39,7 @@ def get_user_notifications(
 def get_unread_notifications_count(request):
     user_id = request.auth.id
 
-    count = get_unread_notifications_count_service(
-        user_id=user_id,
-    )
+    count = get_unread_notifications_count_selector(user_id=user_id,)
 
     return Status(
         200,

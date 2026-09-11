@@ -43,8 +43,8 @@ api = NinjaAPI(
     parser=ORJSONParser(),
     renderer=ORJSONRenderer(),
     throttle=[
-        AuthRateThrottle("100/m"),
-        AnonRateThrottle("40/m"),
+        AuthRateThrottle("60/m"),
+        AnonRateThrottle("30/m"),
     ],
 )
 

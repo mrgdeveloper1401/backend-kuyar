@@ -152,7 +152,6 @@ MAILERS = {
     },
 }
 
-
 # custom user model
 AUTH_USER_MODEL = "auth_app.User"
 
@@ -161,6 +160,7 @@ REST_FRAMEWORK = {
     "DEFAULT_AUTHENTICATION_CLASSES": (
         "rest_framework_simplejwt.authentication.JWTAuthentication",
     ),
+    "NUM_PROXIES": 1 if not DEBUG else None,
 }
 
 # jwt

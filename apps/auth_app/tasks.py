@@ -1,11 +1,17 @@
 # apps/auth_app/tasks.py
 from celery import shared_task
+from decouple import config
+
+from base.utils.kavenegar import send_lookup_sms
+
+
+KAVE_OTP_TEMPLATE = config("KAVE_OTP_TEMPLATE", cast=int)
 
 
 @shared_task(bind=True, max_retries=2, queue="otp")
 def send_otp_phone_task(self, phone: str, code: str):
     try:
-        print("login otp phone")
+        return send_lookup_sms(receptor=phone, token=code, template=KAVE_OTP_TEMPLATE)
     except Exception as e:
         self.retry(exc=e, countdown=10)
 

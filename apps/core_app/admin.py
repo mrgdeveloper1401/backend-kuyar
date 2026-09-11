@@ -7,6 +7,8 @@ from .models import State, City, Image
 class StateAdmin(admin.ModelAdmin):
     show_full_result_count = False
     list_per_page = 30
+    list_display = ("id", "name")
+    list_display_links = list_display
 
 
 @admin.register(City)
@@ -14,6 +16,8 @@ class CityAdmin(admin.ModelAdmin):
     list_per_page = 30
     show_full_result_count = False
     raw_id_fields = ("state",)
+    list_display = ("id", "name", "state_id")
+    list_display_links = list_display
 
 
 @admin.register(Image)

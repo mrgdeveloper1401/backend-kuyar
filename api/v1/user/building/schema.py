@@ -21,7 +21,7 @@ class BuildingUnitOut(Schema):
     building_id: int
     unit_number: str
     floor: int
-    area_sqm: Optional[Decimal] = None
+    area_sqm: Optional[str] = None
     created_at: datetime
 
 
@@ -74,8 +74,8 @@ class BuildingDetailOut(Schema):
     neighborhood_id: int
     address: str
     postal_code: Optional[str] = None
-    latitude: Optional[Decimal] = None
-    longitude: Optional[Decimal] = None
+    latitude: Optional[str] = None
+    longitude: Optional[str] = None
     total_floors: int
     total_units: int
     rules_text: Optional[str] = None

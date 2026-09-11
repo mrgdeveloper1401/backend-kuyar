@@ -27,7 +27,10 @@ def is_building_manager(*, building: Building, user_id: int) -> bool:
 def get_building_by_id(*, building_id: int) -> Building:
     """واکشی ساختمان بر اساس شناسه."""
     try:
-        return Building.objects.get(id=building_id, is_active=True)
+        return Building.objects.get(
+            id=building_id,
+            is_active=True,
+        )
     except Building.DoesNotExist:
         raise HttpError(404, "ساختمان مورد نظر یافت نشد.")
 
@@ -59,13 +62,27 @@ def list_buildings_selector(
 
 def get_user_building_memberships(*, user_id: int) -> QuerySet[BuildingMembership]:
     """لیست عضویت‌های کاربر در ساختمان‌ها."""
+    fields = (
+        'building__name',
+        "building__city_id",
+        "building__neighborhood_id",
+        "building__address",
+        "building__total_units",
+        "building__created_at",
+        "unit__unit_number",
+        "role",
+        "status",
+    )
     return (
         BuildingMembership.objects.filter(
             user_id=user_id,
             is_active=True,
+            building__is_active=True,
+            unit__is_active=True,
         )
         .select_related("building", "unit")
         .order_by("-id")
+        .only(*fields)
     )
 
 
@@ -75,7 +92,7 @@ def list_building_units_selector(*, building_id: int) -> QuerySet[BuildingUnit]:
     return BuildingUnit.objects.filter(
         building_id=building_id,
         is_active=True,
-    ).order_by("floor", "unit_number")
+    )
 
 
 def list_building_members_selector(*, building_id: int) -> QuerySet[BuildingMembership]:

@@ -2,51 +2,53 @@
 
 from typing import List
 
+from django.core.cache import cache
 from ninja.errors import HttpError
 
 from apps.core_app.models import State, City
 from .schemas import CitySchema, StateSchema
 
 
-def get_states_service() -> List[StateSchema]:
-    states = State.objects.filter(
-        is_active=True,
-        is_deleted=False,
-    ).order_by("name")
+def get_states_selector() -> list[StateSchema]:
+    cache_key = 'state_list'
+    get_cache_data = cache.get(cache_key)
+    if get_cache_data:
+        return get_cache_data
 
-    return [
-        StateSchema(
-            id=state.id,
-            name=state.name,
-        )
-        for state in states
-    ]
+    states = list(State.objects.filter(
+        is_active=True,
+    ).order_by("name").values('id', 'name'))
+
+    cache.set(cache_key, states)
+
+    return states
 
 
 def get_cities_by_state_service(
     *,
     state_id: int,
 ) -> List[CitySchema]:
+    cache_key = f'city_list_state_id:{state_id}'
+    get_cache_data = cache.get(cache_key)
+    if get_cache_data:
+        return get_cache_data
+
     state = State.objects.filter(
         id=state_id,
         is_active=True,
-        is_deleted=False,
-    ).first()
+    ).only("id").first()
 
     if not state:
         raise HttpError(404, "استان موردنظر یافت نشد.")
 
-    cities = City.objects.filter(
+    cities = list(City.objects.filter(
         state=state,
         is_active=True,
-        is_deleted=False,
-    ).order_by("name")
+    ).order_by("name").values('id', 'name', 'state_id'))
 
-    return [
-        CitySchema(
-            id=city.id,
-            name=city.name,
-            state_id=city.state_id,
-        )
-        for city in cities
-    ]
+    if len(cities) == 0:
+        raise HttpError(404, "برای استان موردنظر شهری یافت نشد")
+
+    cache.set(cache_key, cities)
+
+    return cities

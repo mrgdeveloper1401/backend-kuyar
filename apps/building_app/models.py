@@ -37,17 +37,15 @@ class Building(ModifyMixin, ActiveMixin, SoftDeleteMixin):
     postal_code = models.CharField(
         verbose_name=_("کد پستی"), max_length=20, blank=True, null=True
     )
-    latitude = models.DecimalField(
+    latitude = models.CharField(
         verbose_name=_("عرض جغرافیایی"),
-        max_digits=18,
-        decimal_places=15,
+        max_length=18,
         blank=True,
         null=True,
     )
-    longitude = models.DecimalField(
+    longitude = models.CharField(
         verbose_name=_("طول جغرافیایی"),
-        max_digits=18,
-        decimal_places=15,
+        max_length=18,
         blank=True,
         null=True,
     )
@@ -80,10 +78,10 @@ class BuildingUnit(ModifyMixin, ActiveMixin, SoftDeleteMixin):
     )
     unit_number = models.CharField(verbose_name=_("شماره یا نام واحد"), max_length=20)
     floor = models.SmallIntegerField(verbose_name=_("طبقه"), default=1)
-    area_sqm = models.DecimalField(
+    area_sqm = models.CharField(
         verbose_name=_("متراژ واحد (مترمربع)"),
-        max_digits=6,
-        decimal_places=2,
+        max_length=6,
+        # decimal_places=2,
         null=True,
         blank=True,
     )
@@ -92,7 +90,7 @@ class BuildingUnit(ModifyMixin, ActiveMixin, SoftDeleteMixin):
         db_table = "building_unit"
         verbose_name = _("واحد ساختمان")
         verbose_name_plural = _("واحدهای ساختمان")
-        unique_together = ("building", "unit_number")
+        # unique_together = ("building", "unit_number")
 
     def __str__(self):
         return f"{self.building.name} - واحد {self.unit_number}"

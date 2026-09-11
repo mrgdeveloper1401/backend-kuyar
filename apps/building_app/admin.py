@@ -25,7 +25,7 @@ class BuildingUnitAdmin(admin.ModelAdmin):
     list_per_page = 30
     raw_id_fields = ("building",)
     list_select_related = ("building",)
-
+    list_display = ("id", 'unit_number', 'floor', 'created_at')
     def get_queryset(self, request) -> QuerySet:
         fields = (
             "building__name",
@@ -44,3 +44,8 @@ class BuildingMembershipAdmin(admin.ModelAdmin):
     show_full_result_count = False
     list_per_page = 30
     raw_id_fields = ("building", "unit")
+    list_display = ("id", "user_id", 'building_id', 'unit_id', 'role', 'status', 'created_at', 'updated_at')
+    search_fields = ("=user_id",)
+    search_help_text = 'برای جست و جو میتوانید از ایدی کاربر استفاده کنید'
+    list_display_links = list_display
+    list_filter = ('status', 'updated_at', 'created_at')
