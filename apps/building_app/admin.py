@@ -11,7 +11,7 @@ class BuildingAdmin(admin.ModelAdmin):
         "id",
         "creator_user_id",
         "city_id",
-        "neighborhood_id",
+        # "neighborhood_id",
         "total_floors",
         "total_units",
     )

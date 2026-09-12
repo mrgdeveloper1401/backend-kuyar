@@ -4,7 +4,15 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3ca307b8-8908-4450-95bb-11fd224714e9" name="Changes" comment="update send otp code" />
+    <list default="true" id="3ca307b8-8908-4450-95bb-11fd224714e9" name="Changes" comment="add otp forget and register">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/v1/user/building/api.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/user/building/api.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/v1/user/building/schema.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/user/building/schema.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/v1/user/building/selectors.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/user/building/selectors.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/v1/user/building/services.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/user/building/services.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/apps/building_app/admin.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/building_app/admin.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/apps/building_app/models.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/building_app/models.py" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -119,7 +127,15 @@
       <option name="project" value="LOCAL" />
       <updated>1789164456689</updated>
     </task>
-    <option name="localTasksCounter" value="8" />
+    <task id="LOCAL-00008" summary="add otp forget and register">
+      <option name="closed" value="true" />
+      <created>1789164656861</created>
+      <option name="number" value="00008" />
+      <option name="presentableId" value="LOCAL-00008" />
+      <option name="project" value="LOCAL" />
+      <updated>1789164656861</updated>
+    </task>
+    <option name="localTasksCounter" value="9" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -133,6 +149,7 @@
     <MESSAGE value="add send_otp and edit api" />
     <MESSAGE value="add raise_for_status" />
     <MESSAGE value="update send otp code" />
-    <option name="LAST_COMMIT_MESSAGE" value="update send otp code" />
+    <MESSAGE value="add otp forget and register" />
+    <option name="LAST_COMMIT_MESSAGE" value="add otp forget and register" />
   </component>
 </project>

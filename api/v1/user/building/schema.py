@@ -35,11 +35,11 @@ class BulkUnitCreateIn(Schema):
 class BuildingCreateIn(Schema):
     name: str = Field(..., max_length=150)
     city_id: int
-    neighborhood_id: int
+    # neighborhood_id: int
     address: str = Field(..., max_length=255)
     postal_code: Optional[str] = Field(None, max_length=20)
-    latitude: Optional[Decimal] = None
-    longitude: Optional[Decimal] = None
+    latitude: Optional[str]
+    longitude: Optional[str]
     total_floors: int = Field(default=1, ge=1)
     total_units: int = Field(default=1, ge=1)
     rules_text: Optional[str] = None
@@ -60,7 +60,7 @@ class BuildingListOut(Schema):
     id: int
     name: str
     city_id: int
-    neighborhood_id: int
+    # neighborhood_id: int
     address: str
     total_units: int
     created_at: datetime
@@ -71,7 +71,7 @@ class BuildingDetailOut(Schema):
     name: str
     creator_user_id: int
     city_id: int
-    neighborhood_id: int
+    # neighborhood_id: int
     address: str
     postal_code: Optional[str] = None
     latitude: Optional[str] = None

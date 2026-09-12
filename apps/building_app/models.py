@@ -27,11 +27,11 @@ class Building(ModifyMixin, ActiveMixin, SoftDeleteMixin):
 
     # تفکیک محله و شهر بدون FK مستقیم به اپ مکان
     city_id = models.IntegerField(verbose_name=_("شناسه شهر"), db_index=True)
-    neighborhood_id = models.IntegerField(
-        verbose_name=_("شناسه محله"),
-        db_index=True,
-        help_text=_("شناسه محله"),
-    )
+    # neighborhood_id = models.IntegerField(
+    #     verbose_name=_("شناسه محله"),
+    #     db_index=True,
+    #     help_text=_("شناسه محله"),
+    # )
 
     address = models.CharField(verbose_name=_("آدرس"), max_length=255)
     postal_code = models.CharField(

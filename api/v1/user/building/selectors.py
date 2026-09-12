@@ -127,3 +127,20 @@ def list_join_requests_selector(
         .select_related("unit")
         .order_by("-created_at")
     )
+
+
+def list_owner_building_selector(*, user_id: int) -> QuerySet[Building]:
+    return (
+        Building.objects.filter(creator_user_id=user_id, is_active=True)
+        .defer("is_deleted", "deleted_at")
+        .order_by("-id")
+    )
+
+
+def detail_owner_building_selector(*, user_id: int, building_id: int) -> Building:
+    try:
+        return Building.objects.get(
+            creator_user_id=user_id, is_active=True, id=building_id
+        )
+    except Building.DoesNotExist:
+        raise HttpError(404, "ساختمان یافت نشد")

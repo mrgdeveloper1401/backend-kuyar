@@ -1,6 +1,5 @@
-from decimal import Decimal
 from typing import Any, Dict, List, Optional
-from django.db import transaction
+
 from django.utils import timezone
 from ninja.errors import HttpError
 
@@ -11,7 +10,11 @@ from apps.building_app.models import (
     ResidentRoleChoices,
     ResidentStatusChoices,
 )
-from .selectors import get_building_by_id, is_building_manager
+from .selectors import (
+    get_building_by_id,
+    is_building_manager,
+    detail_owner_building_selector,
+)
 
 
 def create_building_service(
@@ -19,39 +22,31 @@ def create_building_service(
     user_id: int,
     name: str,
     city_id: int,
-    neighborhood_id: int,
+    # neighborhood_id: int,
     address: str,
     postal_code: Optional[str] = None,
-    latitude: Optional[Decimal] = None,
-    longitude: Optional[Decimal] = None,
+    latitude: Optional[str] = None,
+    longitude: Optional[str] = None,
     total_floors: int = 1,
     total_units: int = 1,
     rules_text: Optional[str] = None,
 ) -> Building:
     """ایجاد ساختمان و ثبت سازنده به عنوان مدیر تاییدشده."""
-    with transaction.atomic():
-        building = Building.objects.create(
-            creator_user_id=user_id,
-            name=name,
-            city_id=city_id,
-            neighborhood_id=neighborhood_id,
-            address=address,
-            postal_code=postal_code,
-            latitude=latitude,
-            longitude=longitude,
-            total_floors=total_floors,
-            total_units=total_units,
-            rules_text=rules_text,
-        )
-
-        BuildingMembership.objects.create(
-            building=building,
-            user_id=user_id,
-            role=ResidentRoleChoices.MANAGER,
-            status=ResidentStatusChoices.APPROVED,
-            approved_by_user_id=user_id,
-            approved_at=timezone.now(),
-        )
+    if Building.objects.filter(postal_code=postal_code).exists():
+        raise HttpError(400, "کد پستی ساختمان تکراری هست")
+    building = Building.objects.create(
+        creator_user_id=user_id,
+        name=name,
+        city_id=city_id,
+        # neighborhood_id=neighborhood_id,
+        address=address,
+        postal_code=postal_code,
+        latitude=latitude,
+        longitude=longitude,
+        total_floors=total_floors,
+        total_units=total_units,
+        rules_text=rules_text,
+    )
 
     return building
 
@@ -62,17 +57,20 @@ def update_building_service(
     user_id: int,
     data: Dict[str, Any],
 ) -> Building:
-    """ویرایش اطلاعات ساختمان توسط مدیر."""
-    building = get_building_by_id(building_id=building_id)
-
-    if not is_building_manager(building=building, user_id=user_id):
-        raise HttpError(403, "تنها مدیر ساختمان مجاز به ویرایش اطلاعات است.")
+    """ویرایش اطلاعات ساختمان توسط ایجاد کننده ساختان."""
+    building = detail_owner_building_selector(user_id=user_id, building_id=building_id)
 
     for field, value in data.items():
         setattr(building, field, value)
 
     building.save()
     return building
+
+
+def delete_building_service(*, user_id: int, building_id: int):
+    building = detail_owner_building_selector(user_id=user_id, building_id=building_id)
+    building.is_active = False
+    building.save(update_fields=("is_active", "updated_at"))
 
 
 def bulk_create_units_service(
