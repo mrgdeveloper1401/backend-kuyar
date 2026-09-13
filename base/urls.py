@@ -1,9 +1,10 @@
 # base/urls.py
 import orjson
 from decouple import config
+from django.conf.urls.static import static
 from django.contrib import admin
 from django.http import HttpRequest
-from django.urls import path
+from django.urls import path, include
 from ninja import NinjaAPI
 from ninja.parser import Parser
 from ninja.renderers import BaseRenderer
@@ -14,6 +15,7 @@ from api.v1.user.building.api import building_router
 from api.v1.user.core.api import state_city_router
 from api.v1.user.notification.api import notification_router
 from api.v1.utils.authentication import AuthBearer
+from base import settings
 from base.handler import register_exception_handlers
 from api.v1.user.auth.api import auth_router
 from base.settings import TESTING, DEBUG
@@ -67,3 +69,7 @@ if DEBUG and USE_DEBUG_TOOLBAR and not TESTING:
     from debug_toolbar.toolbar import debug_toolbar_urls
 
     urlpatterns += debug_toolbar_urls()
+
+USE_MEDIA_URL = config("USE_MEDIA_URL", cast=bool, default=True)
+if USE_MEDIA_URL:
+    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

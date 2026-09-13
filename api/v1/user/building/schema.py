@@ -4,7 +4,12 @@ from typing import List, Optional
 from ninja import Schema
 from pydantic import Field
 
-from apps.building_app.models import ResidentRoleChoices, ResidentStatusChoices
+from apps.building_app.models import (
+    ResidentRoleChoices,
+    ResidentStatusChoices,
+    FlagReasonChoices,
+    SeverityChoices,
+)
 
 
 # ---------------------------------------------------------
@@ -119,3 +124,21 @@ class UserBuildingMembershipOut(Schema):
 
 class MessageOut(Schema):
     message: str
+
+
+class RedFlagCreateSchema(Schema):
+    building_id: int
+    reason: FlagReasonChoices
+    severity: SeverityChoices
+    description: Optional[str] = None
+
+
+class RedFlagListSchema(Schema):
+    id: int
+    reporter_user_id: int
+    reason: str
+    severity: int
+    description: Optional[str]
+    is_reviewed: bool
+    is_valid: Optional[bool]
+    reviewed_at: Optional[datetime]

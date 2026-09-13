@@ -2,12 +2,13 @@ from typing import Optional
 from django.db.models import Q, QuerySet
 from ninja.errors import HttpError
 
+from api.utils.exceptions import ValidationError
 from apps.building_app.models import (
     Building,
     BuildingMembership,
     BuildingUnit,
     ResidentRoleChoices,
-    ResidentStatusChoices,
+    ResidentStatusChoices, RedFlag,
 )
 
 
@@ -144,3 +145,18 @@ def detail_owner_building_selector(*, user_id: int, building_id: int) -> Buildin
         )
     except Building.DoesNotExist:
         raise HttpError(404, "ساختمان یافت نشد")
+
+def check_ref_flag_exists(*, building_id: int, user_id: int) -> bool:
+    if RedFlag.objects.filter(building_id=building_id, reporter_user_id=user_id).exists():
+        raise ValidationError(message='شما از قبل درخواست رو ارسال کردید')
+    return False
+
+
+def get_user_red_flags(*, user_id) -> RedFlag:
+    return (
+        RedFlag.objects
+        .filter(
+            reporter_user_id=user_id,
+        )
+        .order_by('-id')
+    )

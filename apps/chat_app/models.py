@@ -9,26 +9,46 @@ class ChatTypeChoices(models.TextChoices):
 
 
 class Conversation(ModifyMixin, ActiveMixin, SoftDeleteMixin):
-    chat_type = models.CharField(max_length=20, choices=ChatTypeChoices.choices)
-    title = models.CharField(max_length=150, blank=True, null=True)
-    building_id = models.BigIntegerField(null=True, blank=True, db_index=True)
-    last_message_at = models.DateTimeField(auto_now=True, db_index=True)
+    chat_type = models.CharField(
+        max_length=20, choices=ChatTypeChoices.choices, default=ChatTypeChoices.DIRECT
+    )
+    title = models.CharField(
+        max_length=150, blank=True, null=True, help_text=_("عنوان مکالمه")
+    )
+    building_id = models.BigIntegerField(
+        null=True, blank=True, db_index=True, help_text=_("ای دی ساختمان")
+    )
 
     class Meta:
         db_table = "chat_conversation"
 
 
-class ConversationParticipant(ModifyMixin):
+class ConversationParticipant(ModifyMixin, SoftDeleteMixin):
     conversation = models.ForeignKey(
         Conversation, on_delete=models.DO_NOTHING, related_name="participants"
     )
     user_id = models.BigIntegerField(db_index=True)
-    last_read_message_id = models.BigIntegerField(null=True, blank=True)
-    is_muted = models.BooleanField(default=False)
 
     class Meta:
         db_table = "chat_participant"
-        unique_together = ("conversation", "user_id")
+
+
+class MessageFiles(ModifyMixin, ActiveMixin, SoftDeleteMixin):
+    message_file = models.FileField(upload_to="message_files/%Y/%m/%d")
+    message = models.ForeignKey(
+        "Message", on_delete=models.DO_NOTHING, related_name="message_files"
+    )
+    media_type = models.CharField(
+        max_length=50, blank=True, null=True, help_text=_("نوع فایل")
+    )
+    media_size = models.PositiveIntegerField(help_text=_("حجم عکس"), blank=True)
+
+    class Meta:
+        db_table = "chat_message_files"
+
+    def save(self, *args, **kwargs):
+        self.media_size = self.message_file.size
+        super().save(*args, **kwargs)
 
 
 class Message(ModifyMixin, SoftDeleteMixin, ActiveMixin):
@@ -36,15 +56,25 @@ class Message(ModifyMixin, SoftDeleteMixin, ActiveMixin):
         Conversation, on_delete=models.DO_NOTHING, related_name="messages"
     )
     sender_user_id = models.BigIntegerField(db_index=True)
-
     content = models.TextField(blank=True, null=True)
-    media_url = models.CharField(max_length=500, blank=True, null=True)
-    media_type = models.CharField(max_length=50, blank=True, null=True)
-
-    # is_read = models.BooleanField(default=False)
 
     class Meta:
         db_table = "chat_message"
         indexes = [
             models.Index(fields=["conversation", "-created_at"]),
+        ]
+
+
+class UserBlock(ModifyMixin, SoftDeleteMixin):
+    blocker_user_id = models.BigIntegerField(
+        db_index=True, help_text=_("آیدی کاربری که بلاک می‌کند")
+    )
+    blocked_user_id = models.BigIntegerField(
+        db_index=True, help_text=_("آیدی کاربری که بلاک شده است")
+    )
+
+    class Meta:
+        db_table = "chat_user_block"
+        indexes = [
+            models.Index(fields=["blocker_user_id", "blocked_user_id"]),
         ]

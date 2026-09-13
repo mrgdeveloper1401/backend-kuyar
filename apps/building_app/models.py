@@ -17,6 +17,47 @@ class ResidentRoleChoices(models.TextChoices):
     MANAGER = "MANAGER", _("مدیر ساختمان")
 
 
+class FlagReasonChoices(models.TextChoices):
+    INAPPROPRIATE_BEHAVIOR = "INAPPROPRIATE_BEHAVIOR", _("رفتار نامناسب")
+    FRAUD = "FRAUD", _("کلاهبرداری")
+    NOISE = "NOISE", _("سر و صدا")
+    SECURITY_ISSUE = "SECURITY_ISSUE", _("مشکل امنیتی")
+    POOR_MANAGEMENT = "POOR_MANAGEMENT", _("مدیریت ضعیف")
+    OTHER = "OTHER", _("سایر")
+
+
+class SeverityChoices(models.IntegerChoices):
+    LOW = 1, _("کم")
+    MEDIUM = 2, _("متوسط")
+    HIGH = 3, _("زیاد")
+    CRITICAL = 4, _("بحرانی")
+
+
+class RedFlag(ModifyMixin, SoftDeleteMixin):
+    """هشدار/تخلف قابل اعمال روی هر موجودیت (کاربر، ساختمان، محله)"""
+
+    reporter_user_id = models.BigIntegerField(
+        db_index=True, verbose_name=_("شناسه گزارش‌دهنده")
+    )
+    # TODO, when clean migration remove field null
+    building = models.ForeignKey('Building', on_delete=models.DO_NOTHING, related_name="red_flags", null=True)
+
+    reason = models.CharField(max_length=30, choices=FlagReasonChoices.choices)
+    severity = models.PositiveSmallIntegerField(choices=SeverityChoices.choices)
+    description = models.TextField(blank=True, null=True)
+
+    # وضعیت بررسی
+    is_reviewed = models.BooleanField(default=False)
+    is_valid = models.BooleanField(null=True, blank=True)  # تایید یا رد توسط ادمین
+    reviewed_by_user_id = models.BigIntegerField(null=True, blank=True)
+    reviewed_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        db_table = "red_flag"
+        verbose_name = _("گزارش")
+        verbose_name_plural = _("گزارش ها")
+
+
 class Building(ModifyMixin, ActiveMixin, SoftDeleteMixin):
     name = models.CharField(max_length=150, verbose_name=_("نام ساختمان/مجتمع"))
     creator_user_id = models.BigIntegerField(

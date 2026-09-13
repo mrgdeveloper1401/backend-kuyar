@@ -75,9 +75,6 @@ TEMPLATES = [
     },
 ]
 
-# WSGI_APPLICATION = "base.wsgi.application"
-ASGI_APPLICATION = "base.asgi.application"
-
 # Database
 # https://docs.djangoproject.com/en/6.1/ref/settings/#databases
 MIN_SIZE = config("MIN_SIZE", cast=int, default=4)
@@ -142,6 +139,8 @@ USE_TZ = config("USE_TZ", cast=bool, default=True)
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
 
 STATIC_URL = "static/"
+MEDIA_ROOT = BASE_DIR / "media"
+MEDIA_URL = "/media/"
 
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
@@ -296,22 +295,32 @@ if DEBUG and USE_DEBUG_TOOLBAR and not TESTING:
 USE_DAPHNE = config("USE_DAPHNE", cast=bool, default=True)
 if USE_DAPHNE:
     INSTALLED_APPS.insert(0, "daphne")
+    ASGI_APPLICATION = "base.asgi.application"
+else:
+    WSGI_APPLICATION = "base.wsgi.application"
 
 USE_CHANNELS = config("USE_CHANNELS", cast=bool, default=True)
 if USE_CHANNELS:
     INSTALLED_APPS.append("channels")
+    CHANNEL_LAYERS_REDIS_HOST = config(
+        "CHANNEL_LAYERS_REDIS_HOST", cast=str, default="localhost"
+    )
+    CHANNEL_LAYERS_REDIS_PORT = config(
+        "CHANNEL_LAYERS_REDIS_PORT", cast=int, default=6381
+    )
+    CHANNEL_LAYERS_REDIS_TIMEOUT = config(
+        "CHANNEL_LAYERS_REDIS_TIMEOUT", cast=int, default=10
+    )
 
     CHANNEL_LAYERS = {
         "default": {
             "BACKEND": "channels_redis.core.RedisChannelLayer",
             "CONFIG": {
                 "hosts": [
-                    (
-                        config(
-                            "CHANNEL_LAYERS_REDIS_HOST", cast=str, default="localhost"
-                        ),
-                        config("CHANNEL_LAYERS_REDIS_PORT", cast=int, default=6381),
-                    ),
+                    {
+                        "address": f"redis://{CHANNEL_LAYERS_REDIS_HOST}:{CHANNEL_LAYERS_REDIS_PORT}/2",
+                        "socket_timeout": CHANNEL_LAYERS_REDIS_TIMEOUT,
+                    }
                 ],
             },
         },
@@ -321,3 +330,20 @@ if USE_CHANNELS:
 USE_DJANGO_EXTENSIONS = config("USE_DJANGO_EXTENSIONS", cast=bool, default=True)
 if USE_DJANGO_EXTENSIONS:
     INSTALLED_APPS.append("django_extensions")
+
+# login console
+LOGGING = {
+    "version": 1,
+    "disable_existing_loggers": False,
+    "handlers": {
+        "console": {
+            "class": "logging.StreamHandler",
+        },
+    },
+    "loggers": {
+        "django.db.backends": {
+            "handlers": ["console"],
+            "level": "DEBUG",
+        },
+    },
+}

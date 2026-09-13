@@ -2,6 +2,7 @@
 from typing import List
 from ninja import Router, Status
 
+from api.utils.exceptions import ValidationError
 from .schema import (
     BuildingCreateIn,
     BuildingDetailOut,
@@ -10,21 +11,21 @@ from .schema import (
     BuildingUpdateIn,
     JoinBuildingIn,
     MessageOut,
-    UserBuildingMembershipOut,
+    UserBuildingMembershipOut, RedFlagListSchema, RedFlagCreateSchema,
 )
 from .selectors import (
     get_building_by_id,
     get_user_building_memberships,
     list_building_units_selector,
     list_owner_building_selector,
-    detail_owner_building_selector,
+    detail_owner_building_selector, get_user_red_flags,
 )
 from .services import (
     create_building_service,
     leave_building_service,
     request_join_building_service,
     update_building_service,
-    delete_building_service,
+    delete_building_service, create_red_flag,
 )
 from ..auth.api import _extract_user_id
 
@@ -90,7 +91,7 @@ def detail_owner_create_delete(request, id: int):
     "/my-buildings/",
     response={200: List[UserBuildingMembershipOut]},
     summary="واکشی ساختمان بر اساس شناسه",
-    description='دریافت ساختمان هایی که کاربر در ان ها عضو هستند'
+    description="دریافت ساختمان هایی که کاربر در ان ها عضو هستند",
 )
 def get_my_buildings(request):
     user_id = _extract_user_id(request)
@@ -166,3 +167,42 @@ def leave_building(request, building_id: int):
     user_id = _extract_user_id(request)
     leave_building_service(building_id=building_id, user_id=user_id)
     return Status(200, {"message": "شما با موفقیت از این ساختمان خارج شدید."})
+
+
+@building_router.post(
+    "/b/red/flag/",
+    response={201: RedFlagListSchema},
+    summary="ارسال گزارش تخلف",
+)
+def red_flag_api(
+    request,
+    payload: RedFlagCreateSchema,
+):
+    user_id = _extract_user_id(request=request)
+
+    try:
+        red_flag = create_red_flag(
+            reporter_user_id=user_id,
+            building_id=payload.building_id,
+            reason=payload.reason,
+            severity=payload.severity,
+            description=payload.description,
+        )
+
+    except ValueError as exc:
+        raise ValidationError(message=str(exc))
+
+    return Status(201, red_flag)
+
+
+@building_router.get(
+    "/b/red/flag/",
+    response=list[RedFlagListSchema],
+    summary="نمایش گزارش‌های ارسال‌شده توسط کاربر",
+)
+def list_my_red_flags(request):
+    user_id = request.auth.id
+
+    red_flags = get_user_red_flags(user_id=user_id)
+
+    return Status(200, red_flags)

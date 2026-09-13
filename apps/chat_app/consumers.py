@@ -1,136 +1,87 @@
+# apps/chat_app/consumer.py
+import orjson
 from channels.db import database_sync_to_async
-from channels.generic.websocket import AsyncJsonWebsocketConsumer
+from channels.generic.websocket import AsyncWebsocketConsumer
 
-from apps.chat_app.models import (
-    ConversationParticipant,
-    Message,
+from apps.chat_app.services import (
+    is_user_participant,
+    create_chat_message,
+    can_send_message_in_conversation,
 )
 
 
-class ChatConsumer(AsyncJsonWebsocketConsumer):
+class ChatConsumer(AsyncWebsocketConsumer):
     async def connect(self):
-        self.user = self.scope["user"]
         self.conversation_id = self.scope["url_route"]["kwargs"]["conversation_id"]
-        self.group_name = f"chat_{self.conversation_id}"
+        self.room_group_name = f"chat_{self.conversation_id}"
+        self.user_id = self.scope.get("user_id")
 
-        if not self.user.is_authenticated:
-            await self.close(code=4401)
+        if not self.user_id:
+            await self.close(code=4001)  # Unauthorized
             return
 
-        is_participant = await self.is_conversation_participant(
-            user_id=self.user.id,
-            conversation_id=self.conversation_id,
-        )
-
-        if not is_participant:
-            await self.close(code=4403)
+        has_access = await is_user_participant(self.conversation_id, self.user_id)
+        if not has_access:
+            await self.close(code=4003)  # Forbidden
             return
 
-        await self.channel_layer.group_add(
-            self.group_name,
-            self.channel_name,
-        )
+        #  # ۳. اضافه کردن کاربر به گروه Redis برای این مکالم
+        await self.channel_layer.group_add(self.room_group_name, self.channel_name)
 
         await self.accept()
 
     async def disconnect(self, close_code):
-        if hasattr(self, "group_name"):
+        if hasattr(self, "room_group_name"):
             await self.channel_layer.group_discard(
-                self.group_name,
-                self.channel_name,
+                self.room_group_name, self.channel_name
             )
 
-    async def receive_json(self, content, **kwargs):
-        event_type = content.get("type")
+    async def receive(self, text_data):
+        """دریافت پیام ارسالی از کلاینت"""
+        try:
+            data = orjson.loads(text_data)
+            content = data.get("content", "").strip()
 
-        if event_type != "message.send":
-            await self.send_json(
+            if not content:
+                return
+
+            # بررسی وضعیت بلاک قبل از ذخیره پیام
+            can_send_message = await database_sync_to_async(
+                can_send_message_in_conversation
+            )(self.conversation_id, self.user_id)
+            if not can_send_message:
+                await self.send(
+                    text_data=orjson.dumps(
+                        {"error": "امکان ارسال پیام به این کاربر وجود ندارد"}
+                    )
+                )
+                return
+
+            # ارسال پیام
+            saved_message = await create_chat_message(
+                conversation_id=self.conversation_id,
+                sender_user_id=self.user_id,
+                content=content,
+            )
+
+            await self.channel_layer.group_send(
+                self.room_group_name,
                 {
-                    "type": "error",
-                    "code": "unsupported_event",
-                    "message": "نوع رویداد پشتیبانی نمی‌شود.",
+                    "type": "chat_message_broadcast",
+                    "message_data": saved_message,
+                },
+            )
+        except Exception as e:
+            await self.send(text_data=orjson.dumps({"error": str(e)}))
+
+    async def chat_message_broadcast(self, event):
+        """این متد زمانی صدا زده می‌شود که پیامی از لایه ردیس دریافت شود"""
+        message_data = event["message_data"]
+        await self.send(
+            text_data=orjson.dumps(
+                {
+                    "type": "new_message",
+                    "data": message_data,
                 }
             )
-            return
-
-        message_content = content.get("content")
-
-        if not isinstance(message_content, str):
-            await self.send_json(
-                {
-                    "type": "error",
-                    "code": "invalid_content",
-                    "message": "متن پیام معتبر نیست.",
-                }
-            )
-            return
-
-        message_content = message_content.strip()
-
-        if not message_content:
-            await self.send_json(
-                {
-                    "type": "error",
-                    "code": "empty_message",
-                    "message": "متن پیام نمی‌تواند خالی باشد.",
-                }
-            )
-            return
-
-        message = await self.create_message(
-            conversation_id=self.conversation_id,
-            sender_user_id=self.user.id,
-            content=message_content,
         )
-
-        await self.channel_layer.group_send(
-            self.group_name,
-            {
-                "type": "chat.message",
-                "message": message,
-            },
-        )
-
-    async def chat_message(self, event):
-        await self.send_json(
-            {
-                "type": "message.created",
-                "message": event["message"],
-            }
-        )
-
-    @database_sync_to_async
-    def is_conversation_participant(
-        self,
-        *,
-        user_id: int,
-        conversation_id: int,
-    ) -> bool:
-        return ConversationParticipant.objects.filter(
-            conversation_id=conversation_id,
-            user_id=user_id,
-        ).exists()
-
-    @database_sync_to_async
-    def create_message(
-        self,
-        *,
-        conversation_id: int,
-        sender_user_id: int,
-        content: str,
-    ) -> dict:
-        message = Message.objects.create(
-            conversation_id=conversation_id,
-            sender_user_id=sender_user_id,
-            content=content,
-        )
-
-        return {
-            "id": message.id,
-            "conversation_id": message.conversation_id,
-            "sender_user_id": message.sender_user_id,
-            "content": message.content,
-            "media_url": message.media_url,
-            "media_type": message.media_type,
-            "created_at": message.created_at.isoformat(),
-        }

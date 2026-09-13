@@ -1,4 +1,4 @@
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Union
 
 from django.utils import timezone
 from ninja.errors import HttpError
@@ -8,12 +8,12 @@ from apps.building_app.models import (
     BuildingMembership,
     BuildingUnit,
     ResidentRoleChoices,
-    ResidentStatusChoices,
+    ResidentStatusChoices, RedFlag,
 )
 from .selectors import (
     get_building_by_id,
     is_building_manager,
-    detail_owner_building_selector,
+    detail_owner_building_selector, check_ref_flag_exists,
 )
 
 
@@ -199,3 +199,35 @@ def leave_building_service(*, building_id: int, user_id: int) -> None:
 
     membership.status = ResidentStatusChoices.LEFT
     membership.save(update_fields=["updated_at", "status"])
+
+
+def create_red_flag(
+    *,
+    building_id: int,
+    reporter_user_id: int,
+    reason: str,
+    severity: int,
+    description: str | None = None,
+) -> RedFlag:
+    # check building
+    building = get_building_by_id(building_id=building_id)
+
+    # check duplicated record
+    check_ref_flag_exists(building_id=building_id, user_id=reporter_user_id)
+
+    red_flag, created = RedFlag.objects.get_or_create(
+        building_id=building.id,
+        reporter_user_id=reporter_user_id,
+        reason=reason,
+        defaults={
+            "severity": severity,
+            "description": description,
+        },
+    )
+
+    if not created:
+        raise ValueError(
+            "شما قبلاً با همین دلیل این مورد را گزارش کرده‌اید."
+        )
+
+    return red_flag
