@@ -1,0 +1,85 @@
+from django.db.models import Case, BooleanField
+from django.db.models.expressions import When, Value
+
+from api.utils.exceptions import ObjectNotFound
+from apps.feed_app.models import Post, PostReaction, Comment
+
+
+def get_detail_post_selector(post_id: int) -> Post:
+    try:
+        obj = Post.objects.get(pk=post_id, is_active=True)
+    except Post.DoesNotExist:
+        raise ObjectNotFound()
+    else:
+        return obj
+
+
+def build_reaction_summary(post_ids: list[int], user_id: int) -> dict:
+    """
+    خروجی: {post_id: {"like_count":..,"clap_count":..,"warn_count":..,"my_reaction":..}}
+    """
+    from django.db.models import Count
+
+    qs = (
+        PostReaction.objects.filter(
+            post_id__in=post_ids,
+            is_active=True,
+        )
+        .values("post_id", "reaction_type")
+        .annotate(c=Count("id"))
+    )
+
+    summary: dict = {
+        pid: {"like_count": 0, "clap_count": 0, "warn_count": 0, "my_reaction": None}
+        for pid in post_ids
+    }
+    for row in qs:
+        key = f"{row['reaction_type'].lower()}_count"
+        if key in summary[row["post_id"]]:
+            summary[row["post_id"]][key] = row["c"]
+
+    my = PostReaction.objects.filter(
+        post_id__in=post_ids,
+        user_id=user_id,
+        is_deleted=False,
+        is_active=True,
+    ).values_list("post_id", "reaction_type")
+    for pid, rtype in my:
+        summary[pid]["my_reaction"] = rtype
+
+    return summary
+
+
+def list_post_building(*, building_id: int) -> Post:
+    return Post.objects.filter(
+        is_active=True,
+        building_id=building_id,
+    )
+
+
+def list_post_neighborhood(*, neighborhood_id: int) -> Post:
+    return Post.objects.filter(
+        is_active=True,
+        neighborhood_id=neighborhood_id,
+    )
+
+
+def list_post_comment_selector(*, post_id: int, user_id: int) -> Comment:
+    return (
+        Comment.objects.filter(post_id=post_id, is_active=True, post__is_active=True)
+        .order_by("-id")
+        .annotate(
+            is_owner=Case(
+                When(author_user_id=user_id, then=Value(True)),
+                default=Value(False),
+                output_field=BooleanField(),
+            )
+        )
+    )
+
+
+def get_comment_selector(comment_id: int) -> Comment:
+    try:
+        return Comment.objects.get(id=comment_id, is_active=True)
+    except Comment.DoesNotExist:
+        raise ObjectNotFound()

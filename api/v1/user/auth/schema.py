@@ -1,6 +1,6 @@
 # api/v1/user/auth/schemas.py
 from datetime import datetime
-from typing import Optional
+from typing import Optional, Union
 
 from ninja import Schema, Field, ModelSchema
 from ninja.errors import HttpError
@@ -100,3 +100,15 @@ class UserVerifySchema(ModelSchema):
     class Meta:
         model = UserVerify
         fields = ("user", "nation_code", "is_verify_phone_and_nation_code")
+
+
+class TokenPayloadSchema(Schema):
+    token_type: str
+    exp: int
+    iat: int
+    jti: str
+    user_id: Union[str, int]
+
+
+class TokenSchema(Schema):
+    token: str

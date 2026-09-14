@@ -4,16 +4,20 @@ from decouple import config
 from django.conf.urls.static import static
 from django.contrib import admin
 from django.http import HttpRequest
-from django.urls import path, include
+from django.urls import path
 from ninja import NinjaAPI
 from ninja.parser import Parser
 from ninja.renderers import BaseRenderer
 from ninja.throttling import AuthRateThrottle, AnonRateThrottle
 from ninja.types import DictStrAny
 
+# router
 from api.v1.user.building.api import building_router
 from api.v1.user.core.api import state_city_router
 from api.v1.user.notification.api import notification_router
+from api.v1.user.feed.apis import router as feed_router
+
+# common
 from api.v1.utils.authentication import AuthBearer
 from base import settings
 from base.handler import register_exception_handlers
@@ -59,6 +63,7 @@ api.add_router("/auth/", auth_router)  # auth router
 api.add_router("/building/", building_router, auth=AuthBearer())
 api.add_router("/state_city/", state_city_router)
 api.add_router("/notification/", notification_router, auth=AuthBearer())
+api.add_router("/feed/", feed_router, auth=AuthBearer())
 
 # all project url path
 urlpatterns = [path("admin/", admin.site.urls), path("v1/", api.urls)]

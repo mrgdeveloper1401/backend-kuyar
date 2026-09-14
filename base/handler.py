@@ -8,7 +8,7 @@ from django.http import Http404
 from ninja import NinjaAPI
 from ninja.errors import ValidationError as NinjaValidationError
 
-from api.v1.user.auth.exceptions import APIError
+from api.utils.exceptions import APIError
 
 logger = logging.getLogger(__name__)
 

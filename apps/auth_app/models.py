@@ -82,6 +82,12 @@ class UserAddress(ModifyMixin, ActiveMixin, SoftDeleteMixin):
         null=True,
         help_text=_("طول جغرافیایی"),
     )
+    neighborhood_id = models.IntegerField(
+        verbose_name=_("شناسه محله"),
+        db_index=True,
+        help_text=_("شناسه محله"),
+        null=True,
+    )
 
     class Meta:
         db_table = "auth_user_address"

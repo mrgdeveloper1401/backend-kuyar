@@ -11,21 +11,25 @@ from .schema import (
     BuildingUpdateIn,
     JoinBuildingIn,
     MessageOut,
-    UserBuildingMembershipOut, RedFlagListSchema, RedFlagCreateSchema,
+    UserBuildingMembershipOut,
+    RedFlagListSchema,
+    RedFlagCreateSchema,
 )
 from .selectors import (
     get_building_by_id,
     get_user_building_memberships,
     list_building_units_selector,
     list_owner_building_selector,
-    detail_owner_building_selector, get_user_red_flags,
+    detail_owner_building_selector,
+    get_user_red_flags,
 )
 from .services import (
     create_building_service,
     leave_building_service,
     request_join_building_service,
     update_building_service,
-    delete_building_service, create_red_flag,
+    delete_building_service,
+    create_red_flag,
 )
 from ..auth.api import _extract_user_id
 

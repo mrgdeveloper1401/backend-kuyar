@@ -40,7 +40,9 @@ class RedFlag(ModifyMixin, SoftDeleteMixin):
         db_index=True, verbose_name=_("شناسه گزارش‌دهنده")
     )
     # TODO, when clean migration remove field null
-    building = models.ForeignKey('Building', on_delete=models.DO_NOTHING, related_name="red_flags", null=True)
+    building = models.ForeignKey(
+        "Building", on_delete=models.DO_NOTHING, related_name="red_flags", null=True
+    )
 
     reason = models.CharField(max_length=30, choices=FlagReasonChoices.choices)
     severity = models.PositiveSmallIntegerField(choices=SeverityChoices.choices)
@@ -68,11 +70,14 @@ class Building(ModifyMixin, ActiveMixin, SoftDeleteMixin):
 
     # تفکیک محله و شهر بدون FK مستقیم به اپ مکان
     city_id = models.IntegerField(verbose_name=_("شناسه شهر"), db_index=True)
-    # neighborhood_id = models.IntegerField(
-    #     verbose_name=_("شناسه محله"),
-    #     db_index=True,
-    #     help_text=_("شناسه محله"),
-    # )
+
+    # TODO, when clean migration remove field null
+    neighborhood_id = models.IntegerField(
+        verbose_name=_("شناسه محله"),
+        db_index=True,
+        help_text=_("شناسه محله"),
+        null=True,
+    )
 
     address = models.CharField(verbose_name=_("آدرس"), max_length=255)
     postal_code = models.CharField(

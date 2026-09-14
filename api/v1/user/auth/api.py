@@ -16,8 +16,10 @@ from api.v1.user.auth.schema import (
     MessageSchema,
     ResetPasswordSchema,
     UserVerifySchema,
+    TokenPayloadSchema,
+    TokenSchema,
 )
-from api.v1.user.auth.seclectors import user_verify_selector
+from api.v1.user.auth.seclectors import user_verify_selector, user_token_verify_selector
 from api.v1.user.auth.services import (
     user_register,
     user_login,
@@ -143,3 +145,11 @@ def user_verify(request):
     user_id = _extract_user_id(request)
     data = user_verify_selector(user_id=user_id)
     return Status(200, data)
+
+
+@auth_router.post(
+    "/jwt/verify/token/", response=TokenPayloadSchema, summary="بررسی توکن"
+)
+def check_token_verify(request: HttpRequest, data: TokenSchema):
+    result = user_token_verify_selector(token=data.token)
+    return Status(200, result)

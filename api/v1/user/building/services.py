@@ -8,12 +8,14 @@ from apps.building_app.models import (
     BuildingMembership,
     BuildingUnit,
     ResidentRoleChoices,
-    ResidentStatusChoices, RedFlag,
+    ResidentStatusChoices,
+    RedFlag,
 )
 from .selectors import (
     get_building_by_id,
     is_building_manager,
-    detail_owner_building_selector, check_ref_flag_exists,
+    detail_owner_building_selector,
+    check_ref_flag_exists,
 )
 
 
@@ -226,8 +228,6 @@ def create_red_flag(
     )
 
     if not created:
-        raise ValueError(
-            "شما قبلاً با همین دلیل این مورد را گزارش کرده‌اید."
-        )
+        raise ValueError("شما قبلاً با همین دلیل این مورد را گزارش کرده‌اید.")
 
     return red_flag

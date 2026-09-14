@@ -8,7 +8,8 @@ from apps.building_app.models import (
     BuildingMembership,
     BuildingUnit,
     ResidentRoleChoices,
-    ResidentStatusChoices, RedFlag,
+    ResidentStatusChoices,
+    RedFlag,
 )
 
 
@@ -96,41 +97,8 @@ def list_building_units_selector(*, building_id: int) -> QuerySet[BuildingUnit]:
     )
 
 
-def list_building_members_selector(*, building_id: int) -> QuerySet[BuildingMembership]:
-    """لیست اعضای تاییدشده ساختمان."""
-    get_building_by_id(building_id=building_id)
-    return (
-        BuildingMembership.objects.filter(
-            building_id=building_id,
-            status=ResidentStatusChoices.APPROVED,
-            is_active=True,
-        )
-        .select_related("unit")
-        .order_by("-id")
-    )
-
-
-def list_join_requests_selector(
-    *, building_id: int, user_id: int
-) -> QuerySet[BuildingMembership]:
-    """لیست درخواست‌های عضویت در انتظار تایید برای مدیر ساختمان."""
-    building = get_building_by_id(building_id=building_id)
-
-    if not is_building_manager(building=building, user_id=user_id):
-        raise HttpError(403, "شما دسترسی مدیریت این ساختمان را ندارید.")
-
-    return (
-        BuildingMembership.objects.filter(
-            building=building,
-            status=ResidentStatusChoices.PENDING,
-            is_active=True,
-        )
-        .select_related("unit")
-        .order_by("-created_at")
-    )
-
-
 def list_owner_building_selector(*, user_id: int) -> QuerySet[Building]:
+    """لیست ساختمان های ایجاد شده توسط کاربر"""
     return (
         Building.objects.filter(creator_user_id=user_id, is_active=True)
         .defer("is_deleted", "deleted_at")
@@ -139,6 +107,7 @@ def list_owner_building_selector(*, user_id: int) -> QuerySet[Building]:
 
 
 def detail_owner_building_selector(*, user_id: int, building_id: int) -> Building:
+    """واکشی ساختمان ایجاد شده توسط کاربر"""
     try:
         return Building.objects.get(
             creator_user_id=user_id, is_active=True, id=building_id
@@ -146,17 +115,45 @@ def detail_owner_building_selector(*, user_id: int, building_id: int) -> Buildin
     except Building.DoesNotExist:
         raise HttpError(404, "ساختمان یافت نشد")
 
+
 def check_ref_flag_exists(*, building_id: int, user_id: int) -> bool:
-    if RedFlag.objects.filter(building_id=building_id, reporter_user_id=user_id).exists():
-        raise ValidationError(message='شما از قبل درخواست رو ارسال کردید')
+    """چک کردن درخواست از قبل وجود دارد"""
+    if RedFlag.objects.filter(
+        building_id=building_id, reporter_user_id=user_id
+    ).exists():
+        raise ValidationError(message="شما از قبل درخواست رو ارسال کردید")
     return False
 
 
 def get_user_red_flags(*, user_id) -> RedFlag:
-    return (
-        RedFlag.objects
-        .filter(
-            reporter_user_id=user_id,
-        )
-        .order_by('-id')
-    )
+    """لیست درخواست های کاربر"""
+    return RedFlag.objects.filter(
+        reporter_user_id=user_id,
+    ).order_by("-id")
+
+
+def user_is_building_member(user_id: int, building_id: int) -> bool:
+    """آیا کاربر عضو تاییدشده‌ی این ساختمان است؟"""
+    return BuildingMembership.objects.filter(
+        user_id=user_id,
+        building_id=building_id,
+        status=ResidentStatusChoices.APPROVED,
+        is_active=True,
+    ).exists()
+
+
+def user_is_neighborhood_member(user_id: int, neighborhood_id: int) -> bool:
+    """
+    آیا کاربر ساکن یکی از ساختمان‌های این محله است؟
+    """
+    building_ids = Building.objects.filter(
+        neighborhood_id=neighborhood_id,
+        is_active=True,
+    ).values_list("id", flat=True)
+
+    return BuildingMembership.objects.filter(
+        user_id=user_id,
+        building_id__in=building_ids,
+        status=ResidentStatusChoices.APPROVED,
+        is_active=True,
+    ).exists()

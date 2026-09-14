@@ -1,3 +1,4 @@
+from django.core.exceptions import ValidationError
 from django.db import models
 from django.utils.translation import gettext_lazy as _
 from apps.core_app.models import SoftDeleteMixin, ActiveMixin, ModifyMixin
@@ -31,16 +32,29 @@ class Post(ModifyMixin, ActiveMixin, SoftDeleteMixin):
         default=list, blank=True, help_text=_("آدرس مدیاها در MinIO/S3")
     )
 
-    # شمارنده‌ها برای کاهش JOIN و خواندن سریع فید (Denormalization)
-    likes_count = models.PositiveIntegerField(default=0)
-    comments_count = models.PositiveIntegerField(default=0)
+    def clean(self) -> None:
+        if self.scope == FeedScopeChoices.BUILDING:
+            if self.building_id is None:
+                raise ValidationError(
+                    "برای حالت اعضای ساختمان نیاز داریم به پر کردن اعضای ساختمان"
+                )
+            if self.neighborhood_id:
+                raise ValidationError(
+                    "برای حالت ساختمان نیازی به پر کردن فیلد محله نیست"
+                )
+
+        if self.scope == FeedScopeChoices.NEIGHBORHOOD:
+            if self.neighborhood_id is None:
+                raise ValidationError(
+                    "برای حالت اعضای محله نیاز داریم به پر کردن اعضای محله"
+                )
+            if self.building_id:
+                raise ValidationError(
+                    "برای حالت محله نیازی به پر کردن فیلد ساختمان نیست"
+                )
 
     class Meta:
         db_table = "feed_post"
-        indexes = [
-            models.Index(fields=["scope", "building_id", "-created_at"]),
-            models.Index(fields=["scope", "neighborhood_id", "-created_at"]),
-        ]
 
 
 class Comment(ModifyMixin, ActiveMixin, SoftDeleteMixin):

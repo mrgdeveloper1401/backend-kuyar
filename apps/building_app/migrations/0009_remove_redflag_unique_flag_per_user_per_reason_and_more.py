@@ -5,35 +5,42 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('building_app', '0008_alter_redflag_options'),
+        ("building_app", "0008_alter_redflag_options"),
     ]
 
     operations = [
         migrations.RemoveConstraint(
-            model_name='redflag',
-            name='unique_flag_per_user_per_reason',
+            model_name="redflag",
+            name="unique_flag_per_user_per_reason",
         ),
         migrations.RemoveIndex(
-            model_name='redflag',
-            name='red_flag_content_f192a8_idx',
+            model_name="redflag",
+            name="red_flag_content_f192a8_idx",
         ),
         migrations.AddField(
-            model_name='redflag',
-            name='building',
-            field=models.ForeignKey(null=True, on_delete=django.db.models.deletion.DO_NOTHING, related_name='red_flags', to='building_app.building'),
+            model_name="redflag",
+            name="building",
+            field=models.ForeignKey(
+                null=True,
+                on_delete=django.db.models.deletion.DO_NOTHING,
+                related_name="red_flags",
+                to="building_app.building",
+            ),
         ),
         migrations.AddConstraint(
-            model_name='redflag',
-            constraint=models.UniqueConstraint(fields=('reporter_user_id', 'building'), name='unique_flag_per_user_per_reason'),
+            model_name="redflag",
+            constraint=models.UniqueConstraint(
+                fields=("reporter_user_id", "building"),
+                name="unique_flag_per_user_per_reason",
+            ),
         ),
         migrations.RemoveField(
-            model_name='redflag',
-            name='content_type',
+            model_name="redflag",
+            name="content_type",
         ),
         migrations.RemoveField(
-            model_name='redflag',
-            name='object_id',
+            model_name="redflag",
+            name="object_id",
         ),
     ]

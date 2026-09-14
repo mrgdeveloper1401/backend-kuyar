@@ -4,14 +4,16 @@ from django.db import migrations
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('building_app', '0009_remove_redflag_unique_flag_per_user_per_reason_and_more'),
+        (
+            "building_app",
+            "0009_remove_redflag_unique_flag_per_user_per_reason_and_more",
+        ),
     ]
 
     operations = [
         migrations.RemoveConstraint(
-            model_name='redflag',
-            name='unique_flag_per_user_per_reason',
+            model_name="redflag",
+            name="unique_flag_per_user_per_reason",
         ),
     ]

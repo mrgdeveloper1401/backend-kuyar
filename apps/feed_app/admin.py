@@ -1,3 +1,51 @@
 from django.contrib import admin
 
-# Register your models here.
+from .models import Comment, Post, PostReaction
+
+
+@admin.register(Comment)
+class CommentAdmin(admin.ModelAdmin):
+    list_display = (
+        "id",
+        "author_user_id",
+        "parent_id",
+        "created_at",
+        "updated_at",
+        "is_active",
+    )
+    list_per_page = 30
+    list_filter = ("created_at", "updated_at", "is_active")
+    list_editable = ("is_active",)
+    show_full_result_count = False
+    list_display_links = ("id", "author_user_id", "parent_id")
+    raw_id_fields = ("parent", "post")
+
+
+@admin.register(Post)
+class PostAdmin(admin.ModelAdmin):
+    show_full_result_count = False
+    list_display = (
+        "id",
+        "author_user_id",
+        "scope",
+        "building_id",
+        "neighborhood_id",
+        "image_count",
+        "created_at",
+        "updated_at",
+        "is_active",
+    )
+    list_per_page = 30
+    list_filter = ("created_at", "updated_at", "is_active")
+    list_editable = ("is_active",)
+    list_display_links = ("id", "author_user_id", "scope")
+
+    def image_count(self, obj):
+        return len(obj.images)
+
+    image_count.short_description = "تعداد عکس های هر پست"
+
+
+@admin.register(PostReaction)
+class PostReactionAdmin(admin.ModelAdmin):
+    pass

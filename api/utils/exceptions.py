@@ -1,12 +1,31 @@
 # api/utils/exceptions.py
-from api.v1.utils.exception import APIError
+from typing import Any
 
 
-# --- احراز هویت ---
-class AuthenticationFailed(APIError):
-    status_code = 401
-    code = "authentication_failed"
-    message = "نام کاربری یا رمز عبور اشتباه است"
+class APIError(Exception):
+    """کلاس پایه‌ی همه‌ی خطاهای دامنه"""
+
+    status_code: int = 400
+    code: str = "error"
+    message: str = "خطایی رخ داد"
+
+    def __init__(
+        self,
+        message: str | None = None,
+        *,
+        code: str | None = None,
+        extra: dict[str, Any] | None = None,
+    ):
+        self.message = message or self.message
+        self.code = code or self.code
+        self.extra = extra or {}
+        super().__init__(self.message)
+
+    def to_dict(self) -> dict[str, Any]:
+        payload = {"detail": self.message, "code": self.code}
+        if self.extra:
+            payload["extra"] = self.extra
+        return payload
 
 
 class PermissionDenied(APIError):
@@ -15,57 +34,6 @@ class PermissionDenied(APIError):
     message = "شما دسترسی لازم را ندارید"
 
 
-class TokenExpired(APIError):
-    status_code = 401
-    code = "token_expired"
-    message = "توکن منقضی شده است"
-
-
-# --- کاربر ---
-class UserNotFound(APIError):
-    status_code = 404
-    code = "user_not_found"
-    message = "کاربری با این مشخصات یافت نشد"
-
-
-class UserAlreadyExists(APIError):
-    status_code = 409
-    code = "user_already_exists"
-    message = "مشخصات شما از قبل ثبت شده است"
-
-
-class PasswordNotSame(APIError):
-    status_code = 400
-    code = "password_not_same"
-    message = "پسورد یکی نیست"
-
-
-class OldPasswordWrong(APIError):
-    status_code = 400
-    code = "old_password_wrong"
-    message = "پسورد قبلی شما صحیح نیست"
-
-
-# --- OTP ---
-class OtpCooldown(APIError):
-    status_code = 429
-    code = "otp_cooldown"
-    message = "لطفاً کمی صبر کنید و دوباره تلاش کنید"
-
-
-class OtpInvalid(APIError):
-    status_code = 400
-    code = "otp_invalid"
-    message = "کد وارد شده نامعتبر یا منقضی است"
-
-
-class OtpMaxAttempts(APIError):
-    status_code = 429
-    code = "otp_max_attempts"
-    message = "تعداد تلاش‌های مجاز تمام شد"
-
-
-# --- عمومی ---
 class ObjectNotFound(APIError):
     status_code = 404
     code = "not_found"
@@ -82,3 +50,9 @@ class ServiceUnavailableError(APIError):
     status_code = 503
     code = "service_unavailable"
     message = "سرویس موقتاً در دسترس نیست"
+
+
+class AuthenticationError(APIError):
+    status_code = 401
+    code = "authentication_error"
+    message = "عدم احراز هویت"
