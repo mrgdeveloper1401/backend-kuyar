@@ -7,22 +7,20 @@ from django.core.cache import cache
 from django.db import IntegrityError
 from ninja.errors import HttpError
 
-from api.v1.utils.config import generate_code
-from api.v1.utils.validators import normalize_phone
+from api.utils.config import generate_code
+from api.utils.validators import normalize_phone
 from apps.auth_app.tasks import (
     send_otp_phone_task,
     send_otp_forget_password_task,
     register_otp_phone_task,
 )
 from api.v1.user.auth.enums import OtpType
-from api.v1.user.auth.exceptions import (
+from api.utils.exceptions import (
     AuthenticationFailed,
-    UserNotFound,
     OtpCooldown,
-    OtpInvalid,
-    PasswordNotSame,
-    OldPasswordWrong,
-    UserAlreadyExists,
+    ObjectNotFound,
+    ValidationError,
+    ObjectAlreadyExists,
 )
 from apps.auth_app.models import User
 
@@ -54,7 +52,7 @@ def user_register(
             username=username, email=email, phone=phone, password=password
         )
     except IntegrityError as exc:
-        raise UserAlreadyExists()
+        raise ObjectAlreadyExists()
     except Exception as e:
         raise HttpError(400, str(e))
 
@@ -81,7 +79,7 @@ def request_otp(*, otp_type: OtpType, phone: str):
     phone = normalize_phone(phone)
 
     if not User.objects.filter(phone=phone, is_active=True).exists():
-        raise UserNotFound()
+        raise ObjectNotFound()
 
     code = generate_code()
 
@@ -108,13 +106,13 @@ def verify_otp(code: str, phone: str):
 
     user = User.objects.filter(phone=phone, is_active=True)
     if not user.exists():
-        raise UserNotFound()
+        raise ObjectNotFound()
 
     key = _otp_cache_key(OtpType.LOGIN, phone, code)
 
     get_cache = cache.get(key)
     if not get_cache:
-        raise OtpInvalid()
+        raise ObjectNotFound()
 
     cache.delete(key)
 
@@ -130,16 +128,16 @@ def verify_reset_password_service(
     phone = normalize_phone(phone)
 
     if password != confirm_password:
-        raise PasswordNotSame()
+        raise ValidationError()
 
     user = User.objects.filter(phone=phone, is_active=True)
     if not user.exists():
-        raise UserNotFound()
+        raise ObjectNotFound()
 
     key = _otp_cache_key(OtpType.RESET_PASSWORD, phone, code)
     get_cache = cache.get(key)
     if not get_cache:
-        raise OtpInvalid()
+        raise ObjectNotFound()
 
     cache.delete(key)
 
@@ -181,14 +179,14 @@ def verify_register_otp_phone_service(phone: str, code: str):
 
     user = User.objects.filter(phone=phone, is_active=True)
     if not user.exists():
-        raise UserNotFound()
+        raise ObjectNotFound()
 
     otp_type = OtpType.REGISTER
     key = _otp_cache_key(otp_type, phone, code)
 
     get_cache = cache.get(key)
     if not get_cache:
-        raise OtpInvalid()
+        raise ObjectNotFound()
 
     cache.delete(key)
 
@@ -203,18 +201,18 @@ def reset_password_service(
 ):
     user = User.objects.filter(id=user_id).only("password", "updated_at")
     if not user.exists():
-        raise UserNotFound()
+        raise ObjectNotFound()
 
     # validate new password
     if new_password != confirm_password:
-        raise PasswordNotSame()
+        raise ValidationError()
 
     # get user
     get_user = user.first()
 
     # check old password
     if not get_user.check_password(old_password):
-        raise OldPasswordWrong()
+        raise ValidationError()
 
     # set new password
     get_user.set_password(new_password)

@@ -2,6 +2,7 @@ from django.db.models import Case, BooleanField
 from django.db.models.expressions import When, Value
 
 from api.utils.exceptions import ObjectNotFound
+from api.v1.user.building.selectors import get_building_by_id, user_is_neighborhood_member, check_neighborhood_selector
 from apps.feed_app.models import Post, PostReaction, Comment
 
 
@@ -83,3 +84,19 @@ def get_comment_selector(comment_id: int) -> Comment:
         return Comment.objects.get(id=comment_id, is_active=True)
     except Comment.DoesNotExist:
         raise ObjectNotFound()
+
+
+def check_post_access(post_obj: Post, user_id: int) -> bool:
+    """ایا کاربر به پست مورد نظر دسترسی دارد یا خیر"""
+    # check_building dose exist
+    if post_obj.scope == 'BUILDING':
+        get_obj = get_building_by_id(building_id=post_obj.building_id)
+    else:
+        get_obj = check_neighborhood_selector(neighborhood_id=post_obj.neighborhood_id)
+
+    # dose post is_owner
+    if post_obj.author_user_id == user_id:
+        return True
+    else:
+        # check user in building
+        user_is_neighborhood_member(user_id=user_id, neighborhood_id=get_obj.neighborhood_id)

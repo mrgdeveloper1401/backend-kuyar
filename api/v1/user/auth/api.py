@@ -30,8 +30,8 @@ from api.v1.user.auth.services import (
     verify_register_otp_phone_service,
     reset_password_service,
 )
-from api.v1.utils.authentication import AuthBearer
-from api.v1.utils.token import build_token_response
+from api.utils.authentication import AuthBearer
+from api.utils.token import build_token_response
 
 auth_router = Router(tags=["auth"])
 

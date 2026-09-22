@@ -1,0 +1,152 @@
+services:
+  db:
+    container_name: postgres
+    image: docker.arvancloud.ir/postgres:18-alpine
+    expose:
+      - 5432
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    restart: always
+    env_file:
+      - env_folder/db.env
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "${POSTGRES_USER}", "-d", "${POSTGRES_NAME}"]
+      interval: 30s
+      retries: 2
+      start_period: 10s
+      timeout: 5s
+
+  redis:
+    container_name: redis
+    restart: always
+    image: docker.arvancloud.ir/redis:latest
+    entrypoint: >
+      redis-server
+      --loglevel warning
+      --appendonly no
+      --save ""
+      --maxmemory 2048mb
+      --maxmemory-policy allkeys-lru
+      --tcp-keepalive 60
+    expose:
+      - 6379
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 30s
+      retries: 2
+      start_period: 10s
+      timeout: 5s
+
+  app:
+    container_name: django
+    volumes:
+      - static_files:/app/staticfiles
+    build:
+      context: .
+      dockerfile: dockerfile/prod/django/Dockerfile
+    restart: always
+    expose:
+      - 8000
+    env_file:
+      - env_folder/.env  # فایل متغیرهای محیطی جنگو و دیتابیس
+    entrypoint: ["/bin/bash", "/app/scripts/start.sh"]
+    depends_on:
+      bouncer:
+        condition: service_started
+      redis:
+        condition: service_healthy
+
+  nginx:
+    container_name: nginx
+    restart: always
+    entrypoint: ["nginx", "-g", "daemon off;"]
+    build:
+      context: dockerfile/prod/nginx
+      dockerfile: Dockerfile
+    ports:
+      - "80:80"
+      - "443:443"
+    expose:
+      - 80
+      - 443
+    depends_on:
+      app:
+        condition: service_started
+      nextjs:
+        condition: service_started
+    volumes:
+      - static_files:/var/www/static
+      - /etc/letsencrypt:/etc/letsencrypt:ro
+      - /etc/ssl:/etc/ssl:ro
+
+  nextjs:
+    container_name: nextjs
+    image: nextdoor-nextjs
+    restart: always
+    expose:
+      - 3000
+    depends_on:
+      app:
+        condition: service_started
+    env_file: "env_folder/nextjs.env"
+
+  bouncer:
+    container_name: bouncer
+    restart: always
+    image: docker.arvancloud.ir/edoburu/pgbouncer
+    environment:
+      - DATABASE_URL=postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@${POSTGRES_HOST}:${POSTGRES_PORT}/${POSTGRES_NAME}
+      - POOL_MODE=${POOL_MODE}
+      - MAX_CLIENT_CONN=${MAX_CLIENT_CONN}
+      - DEFAULT_POOL_SIZE=${DEFAULT_POOL_SIZE}
+      - AUTH_TYPE=${AUTH_TYPE}
+      - LISTEN_PORT=${BOUNCER_EXTERNAL_PORT}
+    expose:
+      - 6432
+    depends_on:
+      db:
+        condition: service_healthy
+
+  celery:
+    container_name: celery
+    restart: always
+    build:
+      context: .
+      dockerfile: dockerfile/prod/django/Dockerfile
+    env_file:
+      - env_folder/.env
+    entrypoint: "celery -A base worker -l INFO"
+    depends_on:
+      app:
+        condition: service_started
+
+  flower:
+    container_name: flower
+    restart: always
+    build:
+      context: .
+      dockerfile: dockerfile/prod/django/Dockerfile
+    env_file:
+      - env_folder/.env
+    entrypoint: "celery -A base flower"
+    depends_on:
+      celery:
+        condition: service_started
+
+  backup_db:
+    container_name: olfati_backup_db
+    build:
+      context: dockerfile/prod/db_backup
+      dockerfile: Dockerfile
+    volumes:
+      - /root/backups:/backups
+    env_file:
+      - env_folder/db.env
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+  static_files:

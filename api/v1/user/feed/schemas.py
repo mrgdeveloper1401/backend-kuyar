@@ -1,11 +1,11 @@
 from typing import Optional, List
 from datetime import datetime
-from ninja import Schema, FilterSchema
+from ninja import Schema, FilterSchema, ModelSchema
 from pydantic import Field, field_validator
 
 from apps.feed_app.models import (
     FeedScopeChoices,
-    ReactionChoices,
+    ReactionChoices, PostReaction,
 )
 
 
@@ -126,3 +126,13 @@ class PostListOut(Schema):
     page: int
     page_size: int
     has_next: bool
+
+
+class PostReactionCreateSchema(Schema):
+    reaction_type: ReactionChoices = ReactionChoices.LIKE
+
+
+class PostReactionOutSchema(ModelSchema):
+    class Meta:
+        model = PostReaction
+        fields = '__all__'

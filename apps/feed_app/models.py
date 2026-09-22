@@ -84,4 +84,3 @@ class PostReaction(ModifyMixin, SoftDeleteMixin, ActiveMixin):
 
     class Meta:
         db_table = "feed_reaction"
-        unique_together = ("post", "user_id")

@@ -1,0 +1,1 @@
+0 3,15 * * * /scripts/run_backup.sh >> /backups/backup.log 2>&1

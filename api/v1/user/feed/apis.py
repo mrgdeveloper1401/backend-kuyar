@@ -1,6 +1,6 @@
 from typing import List
 
-from ninja import Router, Status, Query
+from ninja import Router, Status
 from ninja.pagination import PageNumberPagination, paginate
 
 from api.utils.schemas import MessageOut
@@ -11,7 +11,7 @@ from api.v1.user.feed.schemas import (
     PostCreateIn,
     PostUpdateIn,
     CommentOut,
-    CommentCreateIn,
+    CommentCreateIn, PostReactionCreateSchema, PostReactionOutSchema,
 )
 from api.v1.user.feed.selectors import (
     get_detail_post_selector,
@@ -24,7 +24,7 @@ from api.v1.user.feed.services import (
     update_post_service,
     soft_delete_post,
     create_comment_service,
-    soft_delete_comment,
+    soft_delete_comment, set_reaction,
 )
 from apps.feed_app.models import Post
 
@@ -122,6 +122,17 @@ def delete_post(request, post_id: int):
     user_id = _extract_user_id(request)
     soft_delete_post(user_id=user_id, post_id=post_id)
     return Status(200, MessageOut(success=True, message="پست حذف شد."))
+
+
+@router.post(
+    '/posts/{post_id}/reaction/',
+    response={201: PostReactionOutSchema},
+    summary='ری اکشن بر روی پست ها'
+)
+def create_post_reaction(request, post_id: int, data: PostReactionCreateSchema):
+    user_id = _extract_user_id(request)
+    reaction = set_reaction(user_id=user_id, post_id=post_id, reaction=data.reaction_type)
+    return Status(201, reaction)
 
 
 @router.post(

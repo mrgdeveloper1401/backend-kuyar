@@ -48,4 +48,4 @@ class PostAdmin(admin.ModelAdmin):
 
 @admin.register(PostReaction)
 class PostReactionAdmin(admin.ModelAdmin):
-    pass
+    raw_id_fields = ("post",)

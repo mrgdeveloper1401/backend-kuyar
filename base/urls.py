@@ -18,7 +18,7 @@ from api.v1.user.notification.api import notification_router
 from api.v1.user.feed.apis import router as feed_router
 
 # common
-from api.v1.utils.authentication import AuthBearer
+from api.utils.authentication import AuthBearer
 from base import settings
 from base.handler import register_exception_handlers
 from api.v1.user.auth.api import auth_router

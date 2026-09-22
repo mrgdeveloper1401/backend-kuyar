@@ -1,18 +1,16 @@
 from typing import Optional
-from django.db import transaction
 
 from api.utils.exceptions import ValidationError
 from api.v1.user.building.selectors import (
     user_is_building_member,
     user_is_neighborhood_member,
 )
-from api.v1.user.feed.selectors import get_detail_post_selector, get_comment_selector
+from api.v1.user.feed.selectors import get_detail_post_selector, get_comment_selector, check_post_access
 from apps.feed_app.models import (
     Post,
     Comment,
     PostReaction,
-    FeedScopeChoices,
-    ReactionChoices,
+    FeedScopeChoices
 )
 
 
@@ -117,34 +115,25 @@ def soft_delete_comment(user_id: int, comment_id) -> None:
     get_comment.save(update_fields=["is_active", "updated_at"])
 
 
-@transaction.atomic
 def set_reaction(
     user_id: int,
-    post: Post,
-    reaction_type: ReactionChoices,
+    post_id: int,
+    reaction: str,
 ) -> PostReaction:
-    if not can_interact_with_post(user_id, post):
-        raise ValidationError("شما به این پست دسترسی ندارید.")
+    # check post dose exists
+    post = get_detail_post_selector(post_id=post_id)
 
-    reaction, created = PostReaction.objects.get_or_create(
-        post=post,
+    # check access post
+    check_post_access(post_obj=post, user_id=user_id)
+
+    # create and return reaction
+    return PostReaction.objects.create(
+        post_id=post.id,
         user_id=user_id,
-        defaults={
-            "reaction_type": reaction_type,
-            "is_active": True,
-            "is_deleted": False,
-        },
+        reaction_type=reaction,
     )
-    if not created:
-        # به‌روزرسانی reaction قبلی
-        reaction.reaction_type = reaction_type
-        reaction.is_deleted = False
-        reaction.is_active = True
-        reaction.save(update_fields=["reaction_type", "is_deleted", "is_active"])
-    return reaction
 
 
-@transaction.atomic
 def remove_reaction(user_id: int, post: Post) -> None:
     PostReaction.objects.filter(post=post, user_id=user_id, is_deleted=False).update(
         is_deleted=True, is_active=False

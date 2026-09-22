@@ -2,14 +2,14 @@ from typing import Optional
 from django.db.models import Q, QuerySet
 from ninja.errors import HttpError
 
-from api.utils.exceptions import ValidationError
+from api.utils.exceptions import ValidationError, ObjectNotFound
 from apps.building_app.models import (
     Building,
     BuildingMembership,
     BuildingUnit,
     ResidentRoleChoices,
     ResidentStatusChoices,
-    RedFlag,
+    RedFlag, Neighborhood,
 )
 
 
@@ -157,3 +157,10 @@ def user_is_neighborhood_member(user_id: int, neighborhood_id: int) -> bool:
         status=ResidentStatusChoices.APPROVED,
         is_active=True,
     ).exists()
+
+
+def check_neighborhood_selector(neighborhood_id: int) -> Neighborhood:
+    try:
+        return Neighborhood.objects.get(id=neighborhood_id)
+    except Neighborhood.DoesNotExist:
+        raise ObjectNotFound(message="محله مورد نظر پیدا نشد")

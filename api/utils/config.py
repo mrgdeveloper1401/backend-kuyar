@@ -1,5 +1,4 @@
-# TODO, move into module utils
-# api/v1/utils/config.py
+# api/utils/config.py
 import secrets
 import string
 

@@ -144,7 +144,6 @@ MEDIA_URL = "/media/"
 
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
-
 MAILERS = {
     "default": {
         "BACKEND": "django.core.mail.backends.console.EmailBackend",
@@ -196,7 +195,7 @@ CELERY_TASK_IGNORE_RESULT = config("CELERY_TASK_IGNORE_RESULT", cast=bool, defau
 CELERY_WORKER_PREFETCH_MULTIPLIER = config(
     "CELERY_WORKER_PREFETCH_MULTIPLIER", cast=int, default=1
 )
-CELERY_WORKER_CONCURRENCY = config("CELERY_WORKER_CONCURRENCY", cast=int, default=8)
+CELERY_WORKER_CONCURRENCY = config("CELERY_WORKER_CONCURRENCY", cast=int, default=6)
 
 # تعداد دفعاتی است که Celery هنگام قطع بودن یا در دسترس نبودن Broker (اینجا Redis) برای اتصال مجدد تلاش می‌کند.
 CELERY_BROKER_CONNECTION_MAX_RETRIES = config(
@@ -295,9 +294,8 @@ if DEBUG and USE_DEBUG_TOOLBAR and not TESTING:
 USE_DAPHNE = config("USE_DAPHNE", cast=bool, default=True)
 if USE_DAPHNE:
     INSTALLED_APPS.insert(0, "daphne")
-    ASGI_APPLICATION = "base.asgi.application"
-else:
-    WSGI_APPLICATION = "base.wsgi.application"
+
+ASGI_APPLICATION = "base.asgi.application"
 
 USE_CHANNELS = config("USE_CHANNELS", cast=bool, default=True)
 if USE_CHANNELS:
@@ -332,18 +330,19 @@ if USE_DJANGO_EXTENSIONS:
     INSTALLED_APPS.append("django_extensions")
 
 # login console
-LOGGING = {
-    "version": 1,
-    "disable_existing_loggers": False,
-    "handlers": {
-        "console": {
-            "class": "logging.StreamHandler",
+if DEBUG:
+    LOGGING = {
+        "version": 1,
+        "disable_existing_loggers": False,
+        "handlers": {
+            "console": {
+                "class": "logging.StreamHandler",
+            },
         },
-    },
-    "loggers": {
-        "django.db.backends": {
-            "handlers": ["console"],
-            "level": "DEBUG",
+        "loggers": {
+            "django.db.backends": {
+                "handlers": ["console"],
+                "level": "DEBUG",
+            },
         },
-    },
-}
+    }

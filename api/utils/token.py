@@ -1,4 +1,4 @@
-# api/v1/utils/token.py
+# api/utils/token.py
 from django.utils import timezone
 from rest_framework_simplejwt.tokens import RefreshToken
 

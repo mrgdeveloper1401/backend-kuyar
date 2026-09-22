@@ -52,7 +52,19 @@ class ServiceUnavailableError(APIError):
     message = "سرویس موقتاً در دسترس نیست"
 
 
-class AuthenticationError(APIError):
+class AuthenticationFailed(APIError):
     status_code = 401
     code = "authentication_error"
     message = "عدم احراز هویت"
+
+
+class OtpCooldown(APIError):
+    status_code = 400
+    code = "otp_cooldown"
+    message = 'لطفا برای درخواست کد صبر کنید'
+
+
+class ObjectAlreadyExists(APIError):
+    status_code = 400
+    code = "object_already_exists"
+    message = 'ابجکت از قبل وجود دارد'
