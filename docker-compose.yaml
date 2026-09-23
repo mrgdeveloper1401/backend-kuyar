@@ -59,7 +59,6 @@ services:
   nginx:
     container_name: nginx
     restart: always
-    entrypoint: ["nginx", "-g", "daemon off;"]
     build:
       context: dockerfile/prod/nginx
       dockerfile: Dockerfile
