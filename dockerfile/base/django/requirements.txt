@@ -27,4 +27,4 @@ python-decouple>=3.8,
 redis>=8.1.0,
 types-channels>=4.3.0.20260518,
 uvicorn[standard]>=0.52.4,
-django-storages[boto3]==1.43.100
+django-storages[boto3]
