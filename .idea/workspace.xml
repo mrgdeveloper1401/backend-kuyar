@@ -4,7 +4,11 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3ca307b8-8908-4450-95bb-11fd224714e9" name="Changes" comment="edit env POSTGRES_NAME into POSTGRES_DB" />
+    <list default="true" id="3ca307b8-8908-4450-95bb-11fd224714e9" name="Changes" comment="add env">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/docker-compose.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/docker-compose.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/env_folder/bouncer.env" beforeDir="false" afterPath="$PROJECT_DIR$/env_folder/bouncer.env" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -243,7 +247,23 @@
       <option name="project" value="LOCAL" />
       <updated>1790173547337</updated>
     </task>
-    <option name="localTasksCounter" value="22" />
+    <task id="LOCAL-00022" summary=".">
+      <option name="closed" value="true" />
+      <created>1790173870634</created>
+      <option name="number" value="00022" />
+      <option name="presentableId" value="LOCAL-00022" />
+      <option name="project" value="LOCAL" />
+      <updated>1790173870634</updated>
+    </task>
+    <task id="LOCAL-00023" summary="add env">
+      <option name="closed" value="true" />
+      <created>1790173987197</created>
+      <option name="number" value="00023" />
+      <option name="presentableId" value="LOCAL-00023" />
+      <option name="project" value="LOCAL" />
+      <updated>1790173987197</updated>
+    </task>
+    <option name="localTasksCounter" value="24" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -268,9 +288,10 @@
     <MESSAGE value="add api v1_admin_feed and user_notification" />
     <MESSAGE value="edit tag" />
     <MESSAGE value="add django production Dockerfile" />
-    <MESSAGE value="." />
     <MESSAGE value="edit mound" />
     <MESSAGE value="edit env POSTGRES_NAME into POSTGRES_DB" />
-    <option name="LAST_COMMIT_MESSAGE" value="edit env POSTGRES_NAME into POSTGRES_DB" />
+    <MESSAGE value="." />
+    <MESSAGE value="add env" />
+    <option name="LAST_COMMIT_MESSAGE" value="add env" />
   </component>
 </project>
