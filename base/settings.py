@@ -134,13 +134,35 @@ USE_I18N = config("USE_I18N", cast=bool, default=True)
 
 USE_TZ = config("USE_TZ", cast=bool, default=True)
 
+# default storages
+STORAGES = {
+    "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
+    "staticfiles": {"BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage"},
+}
+
+USE_DJANGO_STORAGES = config("USE_DJANGO_STORAGES", cast=bool, default=True)
+if USE_DJANGO_STORAGES:
+    STORAGES["default"]["BACKEND"] = "storages.backends.s3.S3Storage"
+    AWS_S3_REGION_NAME = "eu-west-1"
+    AWS_DEFAULT_ACL = "public-read"
+    AWS_QUERYSTRING_AUTH = config("AWS_QUERYSTRING_AUTH", default=False, cast=bool)
+    AWS_ACCESS_KEY_ID = config("S3_ACCESS_KEY", cast=str, default="")
+    AWS_SECRET_ACCESS_KEY = config("S3_SECRET_KEY", cast=str, default="")
+    AWS_STORAGE_BUCKET_NAME = config("S3_BUCKET_NAME", cast=str, default="")
+    AWS_S3_ENDPOINT_URL = config("S3_BUCKET_URL", cast=str, default="")
+    AWS_S3_FILE_OVERWRITE = config("S3_FILE_OVERWRITE", cast=bool, default=False)
+    AWS_S3_MAX_MEMORY_SIZE = config(
+        "S3_MAX_MEMORY_SIZE", cast=int, default=2097152
+    )  # byte --> 2MB
+else:
+    MEDIA_ROOT = BASE_DIR / "media"  # upload file into dir
+    MEDIA_URL = "/media/"  # address in url
+
 
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
-
 STATIC_URL = "static/"
-MEDIA_ROOT = BASE_DIR / "media"
-MEDIA_URL = "/media/"
+STATIC_ROOT = BASE_DIR / "staticfiles"
 
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
