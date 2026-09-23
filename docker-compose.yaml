@@ -94,6 +94,7 @@ services:
     container_name: bouncer
     restart: always
     image: docker.arvancloud.ir/edoburu/pgbouncer
+    env_file: env_folder/bouncer.env
     environment:
       - DATABASE_URL=postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@${POSTGRES_HOST}:${POSTGRES_PORT}/${POSTGRES_DB}
       - POOL_MODE=${POOL_MODE}
