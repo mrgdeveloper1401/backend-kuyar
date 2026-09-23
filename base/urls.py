@@ -71,7 +71,13 @@ urlpatterns = [
     path(
         "v1/admin/auth/", include("api.v1.admin.auth.urls", namespace="v1_admin_auth")
     ),
-    path("v1/admin/building/", include("api.v1.admin.building.urls", namespace="v1_admin_building")),
+    path(
+        "v1/admin/building/",
+        include("api.v1.admin.building.urls", namespace="v1_admin_building"),
+    ),
+    path(
+        "v1/admin/chat/", include("api.v1.admin.chat.urls", namespace="v1_admin_chat")
+    ),
     path("api/schema/", SpectacularAPIView.as_view(), name="schema"),
     path(
         "api/schema/swagger-ui/",

@@ -381,4 +381,6 @@ if USE_REST_FRAMEWORK:
 USE_DJ_FILTER = config("USE_DJ_FILTER", cast=bool, default=True)
 if USE_DJ_FILTER:
     INSTALLED_APPS.append("django_filters")
-    REST_FRAMEWORK['DEFAULT_FILTER_BACKENDS'] = ('django_filters.rest_framework.DjangoFilterBackend',)
+    REST_FRAMEWORK["DEFAULT_FILTER_BACKENDS"] = (
+        "django_filters.rest_framework.DjangoFilterBackend",
+    )

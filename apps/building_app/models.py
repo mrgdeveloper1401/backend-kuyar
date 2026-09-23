@@ -152,7 +152,7 @@ class BuildingMembership(ModifyMixin, ActiveMixin, SoftDeleteMixin):
         verbose_name=_("ساختمان"),
         on_delete=models.DO_NOTHING,
         related_name="memberships",
-    ) # TODO, remove field
+    )  # TODO, remove field
     unit = models.ForeignKey(
         BuildingUnit,
         verbose_name=_("واحد"),

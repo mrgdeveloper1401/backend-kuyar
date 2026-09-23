@@ -1,20 +1,25 @@
 from django_filters.rest_framework import FilterSet
 
-from apps.building_app.models import Neighborhood, Building, BuildingUnit, BuildingMembership
+from apps.building_app.models import (
+    Neighborhood,
+    Building,
+    BuildingUnit,
+    BuildingMembership,
+)
 
 
 class NeighborhoodFilter(FilterSet):
     class Meta:
         model = Neighborhood
         fields = {
-            'name': ['icontains'],
+            "name": ["icontains"],
         }
 
 
 class BuildingFilter(FilterSet):
     class Meta:
         model = Building
-        fields = ("creator_user_id", 'city_id', "neighborhood_id")
+        fields = ("creator_user_id", "city_id", "neighborhood_id")
 
 
 class BuildingMembershipFilter(FilterSet):

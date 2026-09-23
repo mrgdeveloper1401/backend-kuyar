@@ -4,15 +4,14 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('auth_app', '0001_initial'),
+        ("auth_app", "0001_initial"),
     ]
 
     operations = [
         migrations.AlterField(
-            model_name='userverify',
-            name='nation_code',
+            model_name="userverify",
+            name="nation_code",
             field=models.CharField(db_index=True, max_length=11),
         ),
     ]

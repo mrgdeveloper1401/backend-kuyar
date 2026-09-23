@@ -1,5 +1,6 @@
 from rest_framework.views import exception_handler
 
+
 def custom_exception_handler(exc, context):
     # Call REST framework's default exception handler first,
     # to get the standard error response.
@@ -11,11 +12,12 @@ def custom_exception_handler(exc, context):
     code = getattr(exc, "default_code", None)
 
     response.data = {
-        'detail': _extract_detail(response.data),
+        "detail": _extract_detail(response.data),
         "code": code,
     }
 
     return response
+
 
 def _extract_detail(data):
     """

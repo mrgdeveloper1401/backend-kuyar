@@ -6,15 +6,18 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('auth_app', '0002_alter_userverify_nation_code'),
+        ("auth_app", "0002_alter_userverify_nation_code"),
     ]
 
     operations = [
         migrations.AlterField(
-            model_name='userverify',
-            name='user',
-            field=models.ForeignKey(on_delete=django.db.models.deletion.DO_NOTHING, related_name='verify', to=settings.AUTH_USER_MODEL),
+            model_name="userverify",
+            name="user",
+            field=models.ForeignKey(
+                on_delete=django.db.models.deletion.DO_NOTHING,
+                related_name="verify",
+                to=settings.AUTH_USER_MODEL,
+            ),
         ),
     ]

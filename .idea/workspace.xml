@@ -4,31 +4,24 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3ca307b8-8908-4450-95bb-11fd224714e9" name="Changes" comment="ready for production">
+    <list default="true" id="3ca307b8-8908-4450-95bb-11fd224714e9" name="Changes" comment="add api v1_admin_building">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/utils/exceptions.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/utils/exceptions.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/v1/user/building/selectors.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/user/building/selectors.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/v1/user/feed/apis.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/user/feed/apis.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/v1/user/feed/schemas.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/user/feed/schemas.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/v1/user/feed/selectors.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/user/feed/selectors.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/v1/user/feed/services.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/user/feed/services.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/auth_app/migrations/0001_initial.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/auth_app/migrations/0001_initial.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/utils/drf_exceptions.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/utils/drf_exceptions.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/v1/admin/auth/filters.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/admin/auth/filters.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/v1/admin/auth/serializers.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/admin/auth/serializers.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/v1/admin/auth/urls.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/admin/auth/urls.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/v1/admin/auth/views.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/admin/auth/views.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/v1/admin/building/filters.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/admin/building/filters.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/v1/admin/building/serializers.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/admin/building/serializers.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/v1/admin/building/urls.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/admin/building/urls.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/v1/admin/building/views.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/admin/building/views.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/apps/auth_app/migrations/0002_alter_userverify_nation_code.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/auth_app/migrations/0002_alter_userverify_nation_code.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/apps/auth_app/migrations/0003_alter_userverify_user.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/auth_app/migrations/0003_alter_userverify_user.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/apps/auth_app/models.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/auth_app/models.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/building_app/migrations/0001_initial.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/building_app/migrations/0001_initial.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/apps/building_app/models.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/building_app/models.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/chat_app/migrations/0001_initial.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/chat_app/migrations/0001_initial.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/apps/chat_app/models.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/chat_app/models.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/core_app/migrations/0001_initial.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/core_app/migrations/0001_initial.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/feed_app/migrations/0001_initial.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/feed_app/migrations/0001_initial.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/marketplace_app/migrations/0001_initial.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/marketplace_app/migrations/0001_initial.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/notification_app/migrations/0001_initial.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/notification_app/migrations/0001_initial.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/parking_app/migrations/0001_initial.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/parking_app/migrations/0001_initial.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/payment_app/migrations/0001_initial.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/payment_app/migrations/0001_initial.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/services_app/migrations/0001_initial.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/services_app/migrations/0001_initial.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/base/settings.py" beforeDir="false" afterPath="$PROJECT_DIR$/base/settings.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/base/urls.py" beforeDir="false" afterPath="$PROJECT_DIR$/base/urls.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pyproject.toml" beforeDir="false" afterPath="$PROJECT_DIR$/pyproject.toml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/uv.lock" beforeDir="false" afterPath="$PROJECT_DIR$/uv.lock" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -196,7 +189,15 @@
       <option name="project" value="LOCAL" />
       <updated>1790109473585</updated>
     </task>
-    <option name="localTasksCounter" value="13" />
+    <task id="LOCAL-00013" summary="add api v1_admin_building">
+      <option name="closed" value="true" />
+      <created>1790161613949</created>
+      <option name="number" value="00013" />
+      <option name="presentableId" value="LOCAL-00013" />
+      <option name="project" value="LOCAL" />
+      <updated>1790161613949</updated>
+    </task>
+    <option name="localTasksCounter" value="14" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -215,6 +216,7 @@
     <MESSAGE value="add is_block_chat and model and api red-flag" />
     <MESSAGE value="add api and edit mode feed" />
     <MESSAGE value="ready for production" />
-    <option name="LAST_COMMIT_MESSAGE" value="ready for production" />
+    <MESSAGE value="add api v1_admin_building" />
+    <option name="LAST_COMMIT_MESSAGE" value="add api v1_admin_building" />
   </component>
 </project>

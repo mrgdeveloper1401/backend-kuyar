@@ -98,9 +98,7 @@ class UserVerify(ModifyMixin, SoftDeleteMixin):
     احراز هویت توسط سامانه شاهکار
     """
 
-    user = models.ForeignKey(
-        User, on_delete=models.DO_NOTHING, related_name="verify"
-    )
+    user = models.ForeignKey(User, on_delete=models.DO_NOTHING, related_name="verify")
     nation_code = models.CharField(max_length=11, db_index=True)
     is_verify_phone_and_nation_code = models.BooleanField(
         default=False, db_default=False
