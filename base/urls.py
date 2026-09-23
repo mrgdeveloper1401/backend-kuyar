@@ -99,5 +99,6 @@ if DEBUG and USE_DEBUG_TOOLBAR and not TESTING:
     urlpatterns += debug_toolbar_urls()
 
 USE_MEDIA_URL = config("USE_MEDIA_URL", cast=bool, default=True)
-if USE_MEDIA_URL:
+USE_DJANGO_STORAGES = config("USE_DJANGO_STORAGES", cast=bool, default=True)
+if USE_MEDIA_URL and not USE_DJANGO_STORAGES:
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
