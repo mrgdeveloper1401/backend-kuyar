@@ -20,7 +20,7 @@ from api.v1.admin.chat.serializers import (
 from apps.chat_app.models import Conversation, Message
 
 
-@extend_schema(tags=["chat"])
+@extend_schema(tags=["v1_chat"])
 class ChatConversationViewSet(
     ListModelMixin,
     RetrieveModelMixin,
@@ -45,7 +45,7 @@ class ChatConversationViewSet(
             return AdminConversationSerializer
 
 
-@extend_schema(tags=["chat"])
+@extend_schema(tags=["v1_chat"])
 class ChatMessageViewSet(
     ListModelMixin,
     RetrieveModelMixin,

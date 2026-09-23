@@ -6,7 +6,7 @@ from api.v1.admin.core.serializers import ImageSerializer
 from apps.core_app.models import Image
 
 
-@extend_schema(tags=["core"])
+@extend_schema(tags=["v1_core"])
 class ImageViewSet(ModelViewSet):
     queryset = Image.objects.order_by("-id")
     serializer_class = ImageSerializer

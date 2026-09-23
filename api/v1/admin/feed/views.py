@@ -9,7 +9,7 @@ from api.v1.admin.feed.serializers import PostSerializer, PostReactionSerializer
 from apps.feed_app.models import Post, PostReaction, Comment
 
 
-@extend_schema(tags=["post"])
+@extend_schema(tags=["v1_post"])
 class PostViewSet(ModelViewSet):
     queryset = Post.objects.order_by("-id")
     pagination_class = CustomPagination
@@ -18,7 +18,7 @@ class PostViewSet(ModelViewSet):
     permission_classes = (IsAdminUser,)
 
 
-@extend_schema(tags=["post"])
+@extend_schema(tags=["v1_post"])
 class PostReactionViewSet(ModelViewSet):
     pagination_class = CustomPagination
     serializer_class = PostReactionSerializer
@@ -40,7 +40,7 @@ class PostReactionViewSet(ModelViewSet):
         return context
 
 
-@extend_schema(tags=["post"])
+@extend_schema(tags=["v1_post"])
 class CommentViewSet(ModelViewSet):
     pagination_class = CustomPagination
     serializer_class = PostCommentSerializer
