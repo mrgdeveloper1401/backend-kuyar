@@ -9,7 +9,8 @@ from apps.building_app.models import (
     BuildingUnit,
     ResidentRoleChoices,
     ResidentStatusChoices,
-    RedFlag, Neighborhood,
+    RedFlag,
+    Neighborhood,
 )
 
 

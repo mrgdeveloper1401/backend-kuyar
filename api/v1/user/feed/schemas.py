@@ -5,7 +5,8 @@ from pydantic import Field, field_validator
 
 from apps.feed_app.models import (
     FeedScopeChoices,
-    ReactionChoices, PostReaction,
+    ReactionChoices,
+    PostReaction,
 )
 
 
@@ -135,4 +136,4 @@ class PostReactionCreateSchema(Schema):
 class PostReactionOutSchema(ModelSchema):
     class Meta:
         model = PostReaction
-        fields = '__all__'
+        fields = "__all__"

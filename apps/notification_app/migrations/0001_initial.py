@@ -5,30 +5,43 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     initial = True
 
-    dependencies = [
-    ]
+    dependencies = []
 
     operations = [
         migrations.CreateModel(
-            name='UserNotification',
+            name="UserNotification",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('is_active', models.BooleanField(default=True)),
-                ('is_deleted', models.BooleanField(default=False, editable=False)),
-                ('deleted_at', models.DateTimeField(editable=False, null=True)),
-                ('created_at', models.DateTimeField(auto_now_add=True)),
-                ('updated_at', models.DateTimeField(auto_now=True)),
-                ('user_id', models.BigIntegerField(db_index=True, help_text='id of user', validators=[django.core.validators.MinValueValidator(1)])),
-                ('title', models.CharField(max_length=256)),
-                ('content', models.TextField()),
-                ('url_link', models.CharField(max_length=512)),
-                ('is_read', models.BooleanField(default=False)),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                ("is_active", models.BooleanField(default=True)),
+                ("is_deleted", models.BooleanField(default=False, editable=False)),
+                ("deleted_at", models.DateTimeField(editable=False, null=True)),
+                ("created_at", models.DateTimeField(auto_now_add=True)),
+                ("updated_at", models.DateTimeField(auto_now=True)),
+                (
+                    "user_id",
+                    models.BigIntegerField(
+                        db_index=True,
+                        help_text="id of user",
+                        validators=[django.core.validators.MinValueValidator(1)],
+                    ),
+                ),
+                ("title", models.CharField(max_length=256)),
+                ("content", models.TextField()),
+                ("url_link", models.CharField(max_length=512)),
+                ("is_read", models.BooleanField(default=False)),
             ],
             options={
-                'db_table': 'auth_user_notification',
+                "db_table": "auth_user_notification",
             },
         ),
     ]

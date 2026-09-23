@@ -61,10 +61,10 @@ class AuthenticationFailed(APIError):
 class OtpCooldown(APIError):
     status_code = 400
     code = "otp_cooldown"
-    message = 'لطفا برای درخواست کد صبر کنید'
+    message = "لطفا برای درخواست کد صبر کنید"
 
 
 class ObjectAlreadyExists(APIError):
     status_code = 400
     code = "object_already_exists"
-    message = 'ابجکت از قبل وجود دارد'
+    message = "ابجکت از قبل وجود دارد"

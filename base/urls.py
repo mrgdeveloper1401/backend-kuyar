@@ -4,7 +4,8 @@ from decouple import config
 from django.conf.urls.static import static
 from django.contrib import admin
 from django.http import HttpRequest
-from django.urls import path
+from django.urls import path, include
+from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView
 from ninja import NinjaAPI
 from ninja.parser import Parser
 from ninja.renderers import BaseRenderer
@@ -65,8 +66,22 @@ api.add_router("/state_city/", state_city_router)
 api.add_router("/notification/", notification_router, auth=AuthBearer())
 api.add_router("/feed/", feed_router, auth=AuthBearer())
 
+# rest framework router
+urlpatterns = [
+    path(
+        "v1/admin/auth/", include("api.v1.admin.auth.urls", namespace="v1_admin_auth")
+    ),
+    path("v1/admin/building/", include("api.v1.admin.building.urls", namespace="v1_admin_building")),
+    path("api/schema/", SpectacularAPIView.as_view(), name="schema"),
+    path(
+        "api/schema/swagger-ui/",
+        SpectacularSwaggerView.as_view(url_name="schema"),
+        name="swagger-ui",
+    ),
+]
+
 # all project url path
-urlpatterns = [path("admin/", admin.site.urls), path("v1/", api.urls)]
+urlpatterns = [path("admin/", admin.site.urls), path("v1/", api.urls)] + urlpatterns
 
 # debug toolbar url
 USE_DEBUG_TOOLBAR = config("USE_DEBUG_TOOLBAR", cast=bool, default=True)

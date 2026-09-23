@@ -5,13 +5,12 @@ from api.v1.user.building.selectors import (
     user_is_building_member,
     user_is_neighborhood_member,
 )
-from api.v1.user.feed.selectors import get_detail_post_selector, get_comment_selector, check_post_access
-from apps.feed_app.models import (
-    Post,
-    Comment,
-    PostReaction,
-    FeedScopeChoices
+from api.v1.user.feed.selectors import (
+    get_detail_post_selector,
+    get_comment_selector,
+    check_post_access,
 )
+from apps.feed_app.models import Post, Comment, PostReaction, FeedScopeChoices
 
 
 def can_view_post(user_id: int, post: Post) -> bool:

@@ -5,66 +5,143 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     initial = True
 
-    dependencies = [
-    ]
+    dependencies = []
 
     operations = [
         migrations.CreateModel(
-            name='Post',
+            name="Post",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('is_active', models.BooleanField(default=True)),
-                ('is_deleted', models.BooleanField(default=False, editable=False)),
-                ('deleted_at', models.DateTimeField(editable=False, null=True)),
-                ('created_at', models.DateTimeField(auto_now_add=True)),
-                ('updated_at', models.DateTimeField(auto_now=True)),
-                ('author_user_id', models.BigIntegerField(db_index=True)),
-                ('scope', models.CharField(choices=[('BUILDING', 'فقط اعضای ساختمان'), ('NEIGHBORHOOD', 'اهالی محله')], default='BUILDING', max_length=20)),
-                ('building_id', models.BigIntegerField(blank=True, db_index=True, null=True)),
-                ('neighborhood_id', models.IntegerField(blank=True, db_index=True, null=True)),
-                ('content', models.TextField(verbose_name='متن پست')),
-                ('images', models.JSONField(blank=True, default=list, help_text='آدرس مدیاها در MinIO/S3')),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                ("is_active", models.BooleanField(default=True)),
+                ("is_deleted", models.BooleanField(default=False, editable=False)),
+                ("deleted_at", models.DateTimeField(editable=False, null=True)),
+                ("created_at", models.DateTimeField(auto_now_add=True)),
+                ("updated_at", models.DateTimeField(auto_now=True)),
+                ("author_user_id", models.BigIntegerField(db_index=True)),
+                (
+                    "scope",
+                    models.CharField(
+                        choices=[
+                            ("BUILDING", "فقط اعضای ساختمان"),
+                            ("NEIGHBORHOOD", "اهالی محله"),
+                        ],
+                        default="BUILDING",
+                        max_length=20,
+                    ),
+                ),
+                (
+                    "building_id",
+                    models.BigIntegerField(blank=True, db_index=True, null=True),
+                ),
+                (
+                    "neighborhood_id",
+                    models.IntegerField(blank=True, db_index=True, null=True),
+                ),
+                ("content", models.TextField(verbose_name="متن پست")),
+                (
+                    "images",
+                    models.JSONField(
+                        blank=True, default=list, help_text="آدرس مدیاها در MinIO/S3"
+                    ),
+                ),
             ],
             options={
-                'db_table': 'feed_post',
+                "db_table": "feed_post",
             },
         ),
         migrations.CreateModel(
-            name='Comment',
+            name="Comment",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('is_active', models.BooleanField(default=True)),
-                ('is_deleted', models.BooleanField(default=False, editable=False)),
-                ('deleted_at', models.DateTimeField(editable=False, null=True)),
-                ('created_at', models.DateTimeField(auto_now_add=True)),
-                ('updated_at', models.DateTimeField(auto_now=True)),
-                ('author_user_id', models.BigIntegerField(db_index=True)),
-                ('content', models.TextField()),
-                ('parent', models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.DO_NOTHING, related_name='replies', to='feed_app.comment')),
-                ('post', models.ForeignKey(on_delete=django.db.models.deletion.DO_NOTHING, related_name='comments', to='feed_app.post')),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                ("is_active", models.BooleanField(default=True)),
+                ("is_deleted", models.BooleanField(default=False, editable=False)),
+                ("deleted_at", models.DateTimeField(editable=False, null=True)),
+                ("created_at", models.DateTimeField(auto_now_add=True)),
+                ("updated_at", models.DateTimeField(auto_now=True)),
+                ("author_user_id", models.BigIntegerField(db_index=True)),
+                ("content", models.TextField()),
+                (
+                    "parent",
+                    models.ForeignKey(
+                        blank=True,
+                        null=True,
+                        on_delete=django.db.models.deletion.DO_NOTHING,
+                        related_name="replies",
+                        to="feed_app.comment",
+                    ),
+                ),
+                (
+                    "post",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.DO_NOTHING,
+                        related_name="comments",
+                        to="feed_app.post",
+                    ),
+                ),
             ],
             options={
-                'db_table': 'feed_comment',
+                "db_table": "feed_comment",
             },
         ),
         migrations.CreateModel(
-            name='PostReaction',
+            name="PostReaction",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('is_active', models.BooleanField(default=True)),
-                ('is_deleted', models.BooleanField(default=False, editable=False)),
-                ('deleted_at', models.DateTimeField(editable=False, null=True)),
-                ('created_at', models.DateTimeField(auto_now_add=True)),
-                ('updated_at', models.DateTimeField(auto_now=True)),
-                ('user_id', models.BigIntegerField(db_index=True)),
-                ('reaction_type', models.CharField(choices=[('LIKE', 'لایک'), ('CLAP', 'تشویق'), ('WARN', 'هشدار/مهم')], default='LIKE', max_length=10)),
-                ('post', models.ForeignKey(on_delete=django.db.models.deletion.DO_NOTHING, related_name='reactions', to='feed_app.post')),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                ("is_active", models.BooleanField(default=True)),
+                ("is_deleted", models.BooleanField(default=False, editable=False)),
+                ("deleted_at", models.DateTimeField(editable=False, null=True)),
+                ("created_at", models.DateTimeField(auto_now_add=True)),
+                ("updated_at", models.DateTimeField(auto_now=True)),
+                ("user_id", models.BigIntegerField(db_index=True)),
+                (
+                    "reaction_type",
+                    models.CharField(
+                        choices=[
+                            ("LIKE", "لایک"),
+                            ("CLAP", "تشویق"),
+                            ("WARN", "هشدار/مهم"),
+                        ],
+                        default="LIKE",
+                        max_length=10,
+                    ),
+                ),
+                (
+                    "post",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.DO_NOTHING,
+                        related_name="reactions",
+                        to="feed_app.post",
+                    ),
+                ),
             ],
             options={
-                'db_table': 'feed_reaction',
+                "db_table": "feed_reaction",
             },
         ),
     ]

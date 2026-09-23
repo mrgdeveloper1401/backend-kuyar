@@ -154,11 +154,13 @@ MAILERS = {
 AUTH_USER_MODEL = "auth_app.User"
 
 # reset framework
+# TODO, first must be {}
 REST_FRAMEWORK = {
     "DEFAULT_AUTHENTICATION_CLASSES": (
         "rest_framework_simplejwt.authentication.JWTAuthentication",
     ),
     "NUM_PROXIES": 1 if not DEBUG else None,
+    "EXCEPTION_HANDLER": "api.utils.drf_exceptions.custom_exception_handler",
 }
 
 # jwt
@@ -346,3 +348,37 @@ if DEBUG:
             },
         },
     }
+
+USE_DRF_SPECTACULAR = config("USE_DRF_SPECTACULAR", cast=bool, default=True)
+if USE_DRF_SPECTACULAR:
+    lst = ["drf_spectacular", "drf_spectacular_sidecar"]
+    INSTALLED_APPS.extend(lst)
+    REST_FRAMEWORK["DEFAULT_SCHEMA_CLASS"] = "drf_spectacular.openapi.AutoSchema"
+    SPECTACULAR_SETTINGS = {
+        "TITLE": "Your Project API",
+        "DESCRIPTION": "Your project description",
+        "VERSION": "1.0.0",
+        "SERVE_INCLUDE_SCHEMA": False,
+        "SWAGGER_UI_DIST": "SIDECAR",  # shorthand to use the sidecar instead
+        "SWAGGER_UI_FAVICON_HREF": "SIDECAR",
+        "REDOC_DIST": "SIDECAR",
+    }
+
+USE_REST_FRAMEWORK = config("USE_REST_FRAMEWORK", cast=bool, default=True)
+if USE_REST_FRAMEWORK:
+    INSTALLED_APPS.append("rest_framework")
+
+    USE_CRISPY_FORMS = config("USE_CRISPY_FORMS", cast=bool, default=True)
+    if USE_CRISPY_FORMS:
+        INSTALLED_APPS.append("crispy_forms")
+
+        USE_CRISPY_BOOTSTRAP = config("USE_CRISPY_BOOTSTRAP", cast=bool, default=True)
+        if USE_CRISPY_BOOTSTRAP:
+            INSTALLED_APPS.append("crispy_bootstrap5")
+            CRISPY_ALLOWED_TEMPLATE_PACKS = "bootstrap5"
+            CRISPY_TEMPLATE_PACK = "bootstrap5"
+
+USE_DJ_FILTER = config("USE_DJ_FILTER", cast=bool, default=True)
+if USE_DJ_FILTER:
+    INSTALLED_APPS.append("django_filters")
+    REST_FRAMEWORK['DEFAULT_FILTER_BACKENDS'] = ('django_filters.rest_framework.DjangoFilterBackend',)

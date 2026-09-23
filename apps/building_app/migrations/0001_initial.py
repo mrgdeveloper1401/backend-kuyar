@@ -5,127 +5,332 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     initial = True
 
-    dependencies = [
-    ]
+    dependencies = []
 
     operations = [
         migrations.CreateModel(
-            name='Building',
+            name="Building",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('is_active', models.BooleanField(default=True)),
-                ('is_deleted', models.BooleanField(default=False, editable=False)),
-                ('deleted_at', models.DateTimeField(editable=False, null=True)),
-                ('created_at', models.DateTimeField(auto_now_add=True)),
-                ('updated_at', models.DateTimeField(auto_now=True)),
-                ('name', models.CharField(max_length=150, verbose_name='نام ساختمان/مجتمع')),
-                ('creator_user_id', models.BigIntegerField(db_index=True, help_text='شناسه کاربر ایجادکننده', verbose_name='شناسه کاربر ایجادکننده')),
-                ('city_id', models.IntegerField(db_index=True, verbose_name='شناسه شهر')),
-                ('address', models.CharField(max_length=255, verbose_name='آدرس')),
-                ('postal_code', models.CharField(blank=True, max_length=20, null=True, verbose_name='کد پستی')),
-                ('latitude', models.CharField(blank=True, max_length=18, null=True, verbose_name='عرض جغرافیایی')),
-                ('longitude', models.CharField(blank=True, max_length=18, null=True, verbose_name='طول جغرافیایی')),
-                ('total_floors', models.PositiveSmallIntegerField(default=1, verbose_name='تعداد طبقات')),
-                ('total_units', models.PositiveSmallIntegerField(default=1, verbose_name='تعداد واحدها')),
-                ('rules_text', models.TextField(blank=True, null=True, verbose_name='قوانین ساختمان')),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                ("is_active", models.BooleanField(default=True)),
+                ("is_deleted", models.BooleanField(default=False, editable=False)),
+                ("deleted_at", models.DateTimeField(editable=False, null=True)),
+                ("created_at", models.DateTimeField(auto_now_add=True)),
+                ("updated_at", models.DateTimeField(auto_now=True)),
+                (
+                    "name",
+                    models.CharField(max_length=150, verbose_name="نام ساختمان/مجتمع"),
+                ),
+                (
+                    "creator_user_id",
+                    models.BigIntegerField(
+                        db_index=True,
+                        help_text="شناسه کاربر ایجادکننده",
+                        verbose_name="شناسه کاربر ایجادکننده",
+                    ),
+                ),
+                (
+                    "city_id",
+                    models.IntegerField(db_index=True, verbose_name="شناسه شهر"),
+                ),
+                ("address", models.CharField(max_length=255, verbose_name="آدرس")),
+                (
+                    "postal_code",
+                    models.CharField(
+                        blank=True, max_length=20, null=True, verbose_name="کد پستی"
+                    ),
+                ),
+                (
+                    "latitude",
+                    models.CharField(
+                        blank=True,
+                        max_length=18,
+                        null=True,
+                        verbose_name="عرض جغرافیایی",
+                    ),
+                ),
+                (
+                    "longitude",
+                    models.CharField(
+                        blank=True,
+                        max_length=18,
+                        null=True,
+                        verbose_name="طول جغرافیایی",
+                    ),
+                ),
+                (
+                    "total_floors",
+                    models.PositiveSmallIntegerField(
+                        default=1, verbose_name="تعداد طبقات"
+                    ),
+                ),
+                (
+                    "total_units",
+                    models.PositiveSmallIntegerField(
+                        default=1, verbose_name="تعداد واحدها"
+                    ),
+                ),
+                (
+                    "rules_text",
+                    models.TextField(
+                        blank=True, null=True, verbose_name="قوانین ساختمان"
+                    ),
+                ),
             ],
             options={
-                'verbose_name': 'ساختمان',
-                'verbose_name_plural': 'ساختمان\u200cها',
-                'db_table': 'building',
+                "verbose_name": "ساختمان",
+                "verbose_name_plural": "ساختمان\u200cها",
+                "db_table": "building",
             },
         ),
         migrations.CreateModel(
-            name='Neighborhood',
+            name="Neighborhood",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('is_active', models.BooleanField(default=True)),
-                ('is_deleted', models.BooleanField(default=False, editable=False)),
-                ('deleted_at', models.DateTimeField(editable=False, null=True)),
-                ('created_at', models.DateTimeField(auto_now_add=True)),
-                ('updated_at', models.DateTimeField(auto_now=True)),
-                ('name', models.CharField(max_length=255, verbose_name='نام محله')),
-                ('lat', models.CharField(max_length=30)),
-                ('lng', models.CharField(max_length=30)),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                ("is_active", models.BooleanField(default=True)),
+                ("is_deleted", models.BooleanField(default=False, editable=False)),
+                ("deleted_at", models.DateTimeField(editable=False, null=True)),
+                ("created_at", models.DateTimeField(auto_now_add=True)),
+                ("updated_at", models.DateTimeField(auto_now=True)),
+                ("name", models.CharField(max_length=255, verbose_name="نام محله")),
+                ("lat", models.CharField(max_length=30)),
+                ("lng", models.CharField(max_length=30)),
             ],
             options={
-                'db_table': 'neighborhood',
+                "db_table": "neighborhood",
             },
         ),
         migrations.CreateModel(
-            name='BuildingUnit',
+            name="BuildingUnit",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('is_active', models.BooleanField(default=True)),
-                ('is_deleted', models.BooleanField(default=False, editable=False)),
-                ('deleted_at', models.DateTimeField(editable=False, null=True)),
-                ('created_at', models.DateTimeField(auto_now_add=True)),
-                ('updated_at', models.DateTimeField(auto_now=True)),
-                ('unit_number', models.CharField(max_length=20, verbose_name='شماره یا نام واحد')),
-                ('floor', models.SmallIntegerField(default=1, verbose_name='طبقه')),
-                ('area_sqm', models.CharField(blank=True, max_length=6, null=True, verbose_name='متراژ واحد (مترمربع)')),
-                ('building', models.ForeignKey(on_delete=django.db.models.deletion.DO_NOTHING, related_name='units', to='building_app.building', verbose_name='ساختمان')),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                ("is_active", models.BooleanField(default=True)),
+                ("is_deleted", models.BooleanField(default=False, editable=False)),
+                ("deleted_at", models.DateTimeField(editable=False, null=True)),
+                ("created_at", models.DateTimeField(auto_now_add=True)),
+                ("updated_at", models.DateTimeField(auto_now=True)),
+                (
+                    "unit_number",
+                    models.CharField(max_length=20, verbose_name="شماره یا نام واحد"),
+                ),
+                ("floor", models.SmallIntegerField(default=1, verbose_name="طبقه")),
+                (
+                    "area_sqm",
+                    models.CharField(
+                        blank=True,
+                        max_length=6,
+                        null=True,
+                        verbose_name="متراژ واحد (مترمربع)",
+                    ),
+                ),
+                (
+                    "building",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.DO_NOTHING,
+                        related_name="units",
+                        to="building_app.building",
+                        verbose_name="ساختمان",
+                    ),
+                ),
             ],
             options={
-                'verbose_name': 'واحد ساختمان',
-                'verbose_name_plural': 'واحدهای ساختمان',
-                'db_table': 'building_unit',
+                "verbose_name": "واحد ساختمان",
+                "verbose_name_plural": "واحدهای ساختمان",
+                "db_table": "building_unit",
             },
         ),
         migrations.AddField(
-            model_name='building',
-            name='neighborhood',
-            field=models.ForeignKey(on_delete=django.db.models.deletion.DO_NOTHING, related_name='neighbor_buildings', to='building_app.neighborhood'),
+            model_name="building",
+            name="neighborhood",
+            field=models.ForeignKey(
+                on_delete=django.db.models.deletion.DO_NOTHING,
+                related_name="neighbor_buildings",
+                to="building_app.neighborhood",
+            ),
         ),
         migrations.CreateModel(
-            name='RedFlag',
+            name="RedFlag",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('is_deleted', models.BooleanField(default=False, editable=False)),
-                ('deleted_at', models.DateTimeField(editable=False, null=True)),
-                ('created_at', models.DateTimeField(auto_now_add=True)),
-                ('updated_at', models.DateTimeField(auto_now=True)),
-                ('reporter_user_id', models.BigIntegerField(db_index=True, verbose_name='شناسه گزارش\u200cدهنده')),
-                ('reason', models.CharField(choices=[('INAPPROPRIATE_BEHAVIOR', 'رفتار نامناسب'), ('FRAUD', 'کلاهبرداری'), ('NOISE', 'سر و صدا'), ('SECURITY_ISSUE', 'مشکل امنیتی'), ('POOR_MANAGEMENT', 'مدیریت ضعیف'), ('OTHER', 'سایر')], max_length=30)),
-                ('severity', models.PositiveSmallIntegerField(choices=[(1, 'کم'), (2, 'متوسط'), (3, 'زیاد'), (4, 'بحرانی')])),
-                ('description', models.TextField(blank=True, null=True)),
-                ('is_reviewed', models.BooleanField(default=False)),
-                ('is_valid', models.BooleanField(blank=True, null=True)),
-                ('reviewed_by_user_id', models.BigIntegerField(blank=True, null=True)),
-                ('reviewed_at', models.DateTimeField(blank=True, null=True)),
-                ('building', models.ForeignKey(on_delete=django.db.models.deletion.DO_NOTHING, related_name='red_flags', to='building_app.building')),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                ("is_deleted", models.BooleanField(default=False, editable=False)),
+                ("deleted_at", models.DateTimeField(editable=False, null=True)),
+                ("created_at", models.DateTimeField(auto_now_add=True)),
+                ("updated_at", models.DateTimeField(auto_now=True)),
+                (
+                    "reporter_user_id",
+                    models.BigIntegerField(
+                        db_index=True, verbose_name="شناسه گزارش\u200cدهنده"
+                    ),
+                ),
+                (
+                    "reason",
+                    models.CharField(
+                        choices=[
+                            ("INAPPROPRIATE_BEHAVIOR", "رفتار نامناسب"),
+                            ("FRAUD", "کلاهبرداری"),
+                            ("NOISE", "سر و صدا"),
+                            ("SECURITY_ISSUE", "مشکل امنیتی"),
+                            ("POOR_MANAGEMENT", "مدیریت ضعیف"),
+                            ("OTHER", "سایر"),
+                        ],
+                        max_length=30,
+                    ),
+                ),
+                (
+                    "severity",
+                    models.PositiveSmallIntegerField(
+                        choices=[(1, "کم"), (2, "متوسط"), (3, "زیاد"), (4, "بحرانی")]
+                    ),
+                ),
+                ("description", models.TextField(blank=True, null=True)),
+                ("is_reviewed", models.BooleanField(default=False)),
+                ("is_valid", models.BooleanField(blank=True, null=True)),
+                ("reviewed_by_user_id", models.BigIntegerField(blank=True, null=True)),
+                ("reviewed_at", models.DateTimeField(blank=True, null=True)),
+                (
+                    "building",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.DO_NOTHING,
+                        related_name="red_flags",
+                        to="building_app.building",
+                    ),
+                ),
             ],
             options={
-                'verbose_name': 'گزارش',
-                'verbose_name_plural': 'گزارش ها',
-                'db_table': 'red_flag',
+                "verbose_name": "گزارش",
+                "verbose_name_plural": "گزارش ها",
+                "db_table": "red_flag",
             },
         ),
         migrations.CreateModel(
-            name='BuildingMembership',
+            name="BuildingMembership",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('is_active', models.BooleanField(default=True)),
-                ('is_deleted', models.BooleanField(default=False, editable=False)),
-                ('deleted_at', models.DateTimeField(editable=False, null=True)),
-                ('created_at', models.DateTimeField(auto_now_add=True)),
-                ('updated_at', models.DateTimeField(auto_now=True)),
-                ('user_id', models.BigIntegerField(db_index=True, help_text='شناسه کاربر ساکن', verbose_name='شناسه کاربر ساکن')),
-                ('role', models.CharField(choices=[('OWNER', 'مالک'), ('TENANT', 'مستاجر'), ('MANAGER', 'مدیر ساختمان')], default='TENANT', max_length=20, verbose_name='نقش ساکن')),
-                ('status', models.CharField(choices=[('PENDING', 'در انتظار تایید'), ('APPROVED', 'تایید شده'), ('REJECTED', 'رد شده'), ('LEFT', 'تخلیه کرده/خارج شده')], default='PENDING', max_length=20, verbose_name='وضعیت عضویت')),
-                ('approved_by_user_id', models.BigIntegerField(blank=True, null=True, verbose_name='شناسه کاربر تاییدکننده')),
-                ('approved_at', models.DateTimeField(blank=True, null=True, verbose_name='تاریخ و زمان تایید')),
-                ('building', models.ForeignKey(on_delete=django.db.models.deletion.DO_NOTHING, related_name='memberships', to='building_app.building', verbose_name='ساختمان')),
-                ('unit', models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.DO_NOTHING, related_name='residents', to='building_app.buildingunit', verbose_name='واحد')),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                ("is_active", models.BooleanField(default=True)),
+                ("is_deleted", models.BooleanField(default=False, editable=False)),
+                ("deleted_at", models.DateTimeField(editable=False, null=True)),
+                ("created_at", models.DateTimeField(auto_now_add=True)),
+                ("updated_at", models.DateTimeField(auto_now=True)),
+                (
+                    "user_id",
+                    models.BigIntegerField(
+                        db_index=True,
+                        help_text="شناسه کاربر ساکن",
+                        verbose_name="شناسه کاربر ساکن",
+                    ),
+                ),
+                (
+                    "role",
+                    models.CharField(
+                        choices=[
+                            ("OWNER", "مالک"),
+                            ("TENANT", "مستاجر"),
+                            ("MANAGER", "مدیر ساختمان"),
+                        ],
+                        default="TENANT",
+                        max_length=20,
+                        verbose_name="نقش ساکن",
+                    ),
+                ),
+                (
+                    "status",
+                    models.CharField(
+                        choices=[
+                            ("PENDING", "در انتظار تایید"),
+                            ("APPROVED", "تایید شده"),
+                            ("REJECTED", "رد شده"),
+                            ("LEFT", "تخلیه کرده/خارج شده"),
+                        ],
+                        default="PENDING",
+                        max_length=20,
+                        verbose_name="وضعیت عضویت",
+                    ),
+                ),
+                (
+                    "approved_by_user_id",
+                    models.BigIntegerField(
+                        blank=True, null=True, verbose_name="شناسه کاربر تاییدکننده"
+                    ),
+                ),
+                (
+                    "approved_at",
+                    models.DateTimeField(
+                        blank=True, null=True, verbose_name="تاریخ و زمان تایید"
+                    ),
+                ),
+                (
+                    "building",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.DO_NOTHING,
+                        related_name="memberships",
+                        to="building_app.building",
+                        verbose_name="ساختمان",
+                    ),
+                ),
+                (
+                    "unit",
+                    models.ForeignKey(
+                        blank=True,
+                        null=True,
+                        on_delete=django.db.models.deletion.DO_NOTHING,
+                        related_name="residents",
+                        to="building_app.buildingunit",
+                        verbose_name="واحد",
+                    ),
+                ),
             ],
             options={
-                'verbose_name': 'عضویت ساختمان',
-                'verbose_name_plural': 'عضویت\u200cهای ساختمان',
-                'db_table': 'building_membership',
-                'indexes': [models.Index(fields=['user_id', 'building_id'], name='building_me_user_id_57ca29_idx')],
+                "verbose_name": "عضویت ساختمان",
+                "verbose_name_plural": "عضویت\u200cهای ساختمان",
+                "db_table": "building_membership",
+                "indexes": [
+                    models.Index(
+                        fields=["user_id", "building_id"],
+                        name="building_me_user_id_57ca29_idx",
+                    )
+                ],
             },
         ),
     ]

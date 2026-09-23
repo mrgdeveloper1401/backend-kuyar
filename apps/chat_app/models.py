@@ -23,7 +23,8 @@ class Conversation(ModifyMixin, ActiveMixin, SoftDeleteMixin):
         db_table = "chat_conversation"
 
 
-class ConversationParticipant(ModifyMixin, SoftDeleteMixin):
+class ConversationParticipant(ModifyMixin, SoftDeleteMixin, ActiveMixin):
+    # TODO, set filter is_active in user chat message
     conversation = models.ForeignKey(
         Conversation, on_delete=models.DO_NOTHING, related_name="participants"
     )

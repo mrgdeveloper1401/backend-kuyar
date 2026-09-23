@@ -79,7 +79,9 @@ class Building(ModifyMixin, ActiveMixin, SoftDeleteMixin):
     # تفکیک محله و شهر بدون FK مستقیم به اپ مکان
     city_id = models.IntegerField(verbose_name=_("شناسه شهر"), db_index=True)
 
-    neighborhood = models.ForeignKey(Neighborhood, on_delete=models.DO_NOTHING, related_name='neighbor_buildings')
+    neighborhood = models.ForeignKey(
+        Neighborhood, on_delete=models.DO_NOTHING, related_name="neighbor_buildings"
+    )
 
     address = models.CharField(verbose_name=_("آدرس"), max_length=255)
     postal_code = models.CharField(
@@ -150,7 +152,7 @@ class BuildingMembership(ModifyMixin, ActiveMixin, SoftDeleteMixin):
         verbose_name=_("ساختمان"),
         on_delete=models.DO_NOTHING,
         related_name="memberships",
-    )
+    ) # TODO, remove field
     unit = models.ForeignKey(
         BuildingUnit,
         verbose_name=_("واحد"),
