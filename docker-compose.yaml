@@ -10,7 +10,7 @@ services:
     env_file:
       - env_folder/db.env
     healthcheck:
-      test: ["CMD", "pg_isready", "-U", "${POSTGRES_USER}", "-d", "${POSTGRES_NAME}"]
+      test: ["CMD", "pg_isready", "-U", "${POSTGRES_USER}", "-d", "${POSTGRES_DB}"]
       interval: 30s
       retries: 2
       start_period: 10s
@@ -95,7 +95,7 @@ services:
     restart: always
     image: docker.arvancloud.ir/edoburu/pgbouncer
     environment:
-      - DATABASE_URL=postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@${POSTGRES_HOST}:${POSTGRES_PORT}/${POSTGRES_NAME}
+      - DATABASE_URL=postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@${POSTGRES_HOST}:${POSTGRES_PORT}/${POSTGRES_DB}
       - POOL_MODE=${POOL_MODE}
       - MAX_CLIENT_CONN=${MAX_CLIENT_CONN}
       - DEFAULT_POOL_SIZE=${DEFAULT_POOL_SIZE}
