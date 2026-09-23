@@ -29,7 +29,7 @@ class Post(ModifyMixin, ActiveMixin, SoftDeleteMixin):
 
     content = models.TextField(verbose_name=_("متن پست"))
     images = models.JSONField(
-        default=list, blank=True, help_text=_("آدرس مدیاها در MinIO/S3")
+        default=list, blank=True, help_text=_("آدرس مدیاها در MinIO/S3"), null=True
     )
 
     def clean(self) -> None:

@@ -41,7 +41,7 @@ class PostAdmin(admin.ModelAdmin):
     list_display_links = ("id", "author_user_id", "scope")
 
     def image_count(self, obj):
-        return len(obj.images)
+        return len(obj.images) if obj.images else 0
 
     image_count.short_description = "تعداد عکس های هر پست"
 

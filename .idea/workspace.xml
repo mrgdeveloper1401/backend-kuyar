@@ -4,7 +4,14 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3ca307b8-8908-4450-95bb-11fd224714e9" name="Changes" comment="add api v1_admin_chat">
+    <list default="true" id="3ca307b8-8908-4450-95bb-11fd224714e9" name="Changes" comment="add api v1_admin_image">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/v1/admin/auth/filters.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/admin/auth/filters.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/v1/admin/auth/serializers.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/admin/auth/serializers.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/v1/admin/auth/urls.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/admin/auth/urls.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/v1/admin/auth/views.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/admin/auth/views.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/apps/feed_app/admin.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/feed_app/admin.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/apps/feed_app/models.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/feed_app/models.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/base/urls.py" beforeDir="false" afterPath="$PROJECT_DIR$/base/urls.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -189,7 +196,15 @@
       <option name="project" value="LOCAL" />
       <updated>1790164452758</updated>
     </task>
-    <option name="localTasksCounter" value="15" />
+    <task id="LOCAL-00015" summary="add api v1_admin_image">
+      <option name="closed" value="true" />
+      <created>1790164937896</created>
+      <option name="number" value="00015" />
+      <option name="presentableId" value="LOCAL-00015" />
+      <option name="project" value="LOCAL" />
+      <updated>1790164937896</updated>
+    </task>
+    <option name="localTasksCounter" value="16" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -210,6 +225,7 @@
     <MESSAGE value="ready for production" />
     <MESSAGE value="add api v1_admin_building" />
     <MESSAGE value="add api v1_admin_chat" />
-    <option name="LAST_COMMIT_MESSAGE" value="add api v1_admin_chat" />
+    <MESSAGE value="add api v1_admin_image" />
+    <option name="LAST_COMMIT_MESSAGE" value="add api v1_admin_image" />
   </component>
 </project>
