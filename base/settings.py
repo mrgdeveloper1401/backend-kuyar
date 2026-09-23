@@ -406,3 +406,9 @@ if USE_DJ_FILTER:
     REST_FRAMEWORK["DEFAULT_FILTER_BACKENDS"] = (
         "django_filters.rest_framework.DjangoFilterBackend",
     )
+
+USE_CORS = config("USE_CORS", cast=bool, default=True)
+if USE_CORS:
+    INSTALLED_APPS.append("corsheaders")
+    MIDDLEWARE.insert(0, "corsheaders.middleware.CorsMiddleware")
+    CORS_ALLOWED_ORIGINS = config("CORS_ALLOWED_ORIGINS", cast=Csv(), default=None)

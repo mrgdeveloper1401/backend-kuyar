@@ -9,13 +9,12 @@ https://docs.djangoproject.com/en/6.1/howto/deployment/asgi/
 
 import os
 
-import apps.chat_app.routing
-from apps.chat_app.middleware import JwtAuthMiddleware
-
 os.environ.setdefault("DJANGO_SETTINGS_MODULE", "base.settings")
 
 from channels.routing import ProtocolTypeRouter, URLRouter
 from django.core.asgi import get_asgi_application
+import apps.chat_app.routing
+from apps.chat_app.middleware import JwtAuthMiddleware
 
 django_asgi_application = get_asgi_application()
 
