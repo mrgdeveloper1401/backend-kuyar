@@ -78,6 +78,7 @@ urlpatterns = [
     path(
         "v1/admin/chat/", include("api.v1.admin.chat.urls", namespace="v1_admin_chat")
     ),
+    path("v1/admin/core/", include("api.v1.admin.core.urls", namespace="v1_admin_core")),
     path("api/schema/", SpectacularAPIView.as_view(), name="schema"),
     path(
         "api/schema/swagger-ui/",
