@@ -30,3 +30,4 @@ uvicorn[standard]>=0.52.4,
 django-storages[boto3]
 django-cors-headers==4.9.0
 gunicorn==26.2.0
+ipython==9.17.0

@@ -4,6 +4,7 @@ from django.core.validators import MinValueValidator
 from django.db import models
 from django.utils.translation import gettext_lazy as _
 
+from apps.auth_app.managers import UserManager
 from apps.core_app.models import SoftDeleteMixin, ActiveMixin, ModifyMixin
 
 
@@ -33,6 +34,8 @@ class User(AbstractUser, ActiveMixin, ModifyMixin, SoftDeleteMixin):
         choices=UserRoleChoices.choices,
         default=UserRoleChoices.resident,
     )
+
+    objects = UserManager()
 
     class Meta:
         db_table = "auth_user"

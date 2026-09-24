@@ -4,7 +4,11 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3ca307b8-8908-4450-95bb-11fd224714e9" name="Changes" comment="." />
+    <list default="true" id="3ca307b8-8908-4450-95bb-11fd224714e9" name="Changes" comment="edit asgi for bug fix app not ready">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/apps/auth_app/models.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/auth_app/models.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dockerfile/base/django/requirements.txt" beforeDir="false" afterPath="$PROJECT_DIR$/dockerfile/base/django/requirements.txt" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -339,14 +343,21 @@
       <option name="project" value="LOCAL" />
       <updated>1790186785625</updated>
     </task>
-    <option name="localTasksCounter" value="34" />
+    <task id="LOCAL-00034" summary="edit asgi for bug fix app not ready">
+      <option name="closed" value="true" />
+      <created>1790187260214</created>
+      <option name="number" value="00034" />
+      <option name="presentableId" value="LOCAL-00034" />
+      <option name="project" value="LOCAL" />
+      <updated>1790187260214</updated>
+    </task>
+    <option name="localTasksCounter" value="35" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="add all model schema and api auth_user" />
     <MESSAGE value="add other model and add api building" />
     <MESSAGE value="add api state_city and notification" />
     <MESSAGE value="add model user_verify and update transaction services" />
@@ -371,6 +382,7 @@
     <MESSAGE value="add gunicorn and django-cors-header" />
     <MESSAGE value="edit import in asgi.py" />
     <MESSAGE value="." />
-    <option name="LAST_COMMIT_MESSAGE" value="." />
+    <MESSAGE value="edit asgi for bug fix app not ready" />
+    <option name="LAST_COMMIT_MESSAGE" value="edit asgi for bug fix app not ready" />
   </component>
 </project>
