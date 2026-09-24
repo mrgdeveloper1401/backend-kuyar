@@ -24,3 +24,7 @@ class CityAdmin(admin.ModelAdmin):
 class ImageAdmin(admin.ModelAdmin):
     list_per_page = 30
     show_full_result_count = False
+    list_display = ("id", "upload_by_id", 'image_size', "created_at", 'updated_at')
+    list_filter = ("created_at", "updated_at")
+    list_display_links = list_display
+    readonly_fields = ("converted_image",)

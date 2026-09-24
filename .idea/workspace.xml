@@ -4,8 +4,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3ca307b8-8908-4450-95bb-11fd224714e9" name="Changes" comment="add manage UserManager">
+    <list default="true" id="3ca307b8-8908-4450-95bb-11fd224714e9" name="Changes" comment="add secure header">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/v1/admin/core/views.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/admin/core/views.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/apps/core_app/admin.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/core_app/admin.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -357,14 +359,21 @@
       <option name="project" value="LOCAL" />
       <updated>1790232867073</updated>
     </task>
-    <option name="localTasksCounter" value="36" />
+    <task id="LOCAL-00036" summary="add secure header">
+      <option name="closed" value="true" />
+      <created>1790239092885</created>
+      <option name="number" value="00036" />
+      <option name="presentableId" value="LOCAL-00036" />
+      <option name="project" value="LOCAL" />
+      <updated>1790239092885</updated>
+    </task>
+    <option name="localTasksCounter" value="37" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="add api state_city and notification" />
     <MESSAGE value="add model user_verify and update transaction services" />
     <MESSAGE value="add send_otp and edit api" />
     <MESSAGE value="add raise_for_status" />
@@ -389,6 +398,7 @@
     <MESSAGE value="." />
     <MESSAGE value="edit asgi for bug fix app not ready" />
     <MESSAGE value="add manage UserManager" />
-    <option name="LAST_COMMIT_MESSAGE" value="add manage UserManager" />
+    <MESSAGE value="add secure header" />
+    <option name="LAST_COMMIT_MESSAGE" value="add secure header" />
   </component>
 </project>
