@@ -66,6 +66,8 @@ class Neighborhood(ModifyMixin, ActiveMixin, SoftDeleteMixin):
 
     class Meta:
         db_table = "neighborhood"
+        verbose_name = _("همسایه")
+        verbose_name_plural = _("همسایه ها")
 
 
 class Building(ModifyMixin, ActiveMixin, SoftDeleteMixin):

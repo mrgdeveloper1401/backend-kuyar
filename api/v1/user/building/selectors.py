@@ -114,7 +114,7 @@ def detail_owner_building_selector(*, user_id: int, building_id: int) -> Buildin
             creator_user_id=user_id, is_active=True, id=building_id
         )
     except Building.DoesNotExist:
-        raise HttpError(404, "ساختمان یافت نشد")
+        raise ObjectNotFound("ساختمان یافت نشد")
 
 
 def check_ref_flag_exists(*, building_id: int, user_id: int) -> bool:

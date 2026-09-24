@@ -4,7 +4,7 @@ from django.utils import timezone
 from django.utils.html import format_html
 from django.utils.translation import gettext_lazy as _
 
-from .models import Building, BuildingUnit, BuildingMembership, RedFlag, SeverityChoices
+from .models import Building, BuildingUnit, BuildingMembership, RedFlag, SeverityChoices, Neighborhood
 
 
 def severity_badge(severity):
@@ -54,6 +54,16 @@ def status_badge(is_reviewed, is_valid):
     return "—"
 
 
+@admin.register(Neighborhood)
+class NeighborhoodAdmin(admin.ModelAdmin):
+    list_display = ("id", "name", "lat", "lng")
+    list_display_links = list_display
+    list_per_page = 20
+    show_full_result_count = False
+    search_fields = ("name",)
+    search_help_text = _("برای جست و جو میتواند از نام محله استفاده کنید")
+
+
 @admin.register(Building)
 class BuildingAdmin(admin.ModelAdmin):
     show_full_result_count = False
@@ -61,7 +71,7 @@ class BuildingAdmin(admin.ModelAdmin):
         "id",
         "creator_user_id",
         "city_id",
-        # "neighborhood_id",
+        "neighborhood_id",
         "total_floors",
         "total_units",
     )

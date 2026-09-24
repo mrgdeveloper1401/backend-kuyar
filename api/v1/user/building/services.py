@@ -1,8 +1,9 @@
-from typing import Any, Dict, List, Optional, Union
+from typing import Any, Dict, List, Optional
 
 from django.utils import timezone
 from ninja.errors import HttpError
 
+from api.utils.exceptions import ObjectAlreadyExists
 from apps.building_app.models import (
     Building,
     BuildingMembership,
@@ -15,7 +16,7 @@ from .selectors import (
     get_building_by_id,
     is_building_manager,
     detail_owner_building_selector,
-    check_ref_flag_exists,
+    check_ref_flag_exists, check_neighborhood_selector,
 )
 
 
@@ -24,7 +25,7 @@ def create_building_service(
     user_id: int,
     name: str,
     city_id: int,
-    # neighborhood_id: int,
+    neighborhood_id: int,
     address: str,
     postal_code: Optional[str] = None,
     latitude: Optional[str] = None,
@@ -35,12 +36,16 @@ def create_building_service(
 ) -> Building:
     """ایجاد ساختمان و ثبت سازنده به عنوان مدیر تاییدشده."""
     if Building.objects.filter(postal_code=postal_code).exists():
-        raise HttpError(400, "کد پستی ساختمان تکراری هست")
+        raise ObjectAlreadyExists("کد پستی ساختمان تکراری هست")
+
+    # check neighborhood
+    neighborhood = check_neighborhood_selector(neighborhood_id=neighborhood_id)
+
     building = Building.objects.create(
         creator_user_id=user_id,
         name=name,
         city_id=city_id,
-        # neighborhood_id=neighborhood_id,
+        neighborhood_id=neighborhood.id,
         address=address,
         postal_code=postal_code,
         latitude=latitude,
@@ -61,6 +66,11 @@ def update_building_service(
 ) -> Building:
     """ویرایش اطلاعات ساختمان توسط ایجاد کننده ساختان."""
     building = detail_owner_building_selector(user_id=user_id, building_id=building_id)
+
+    # check neighborhood_id
+    neighborhood_id = data.get('neighborhood_id', None)
+    if neighborhood_id:
+        check_neighborhood_selector(neighborhood_id=data.get('neighborhood_id'))
 
     for field, value in data.items():
         setattr(building, field, value)
