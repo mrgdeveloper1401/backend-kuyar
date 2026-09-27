@@ -1,8 +1,14 @@
 from typing import Optional
 from django.db.models import Q, QuerySet
+from django.shortcuts import get_object_or_404
 from ninja.errors import HttpError
 
-from api.utils.exceptions import ValidationError, ObjectNotFound
+from api.utils.exceptions import (
+    ValidationError,
+    ObjectNotFound,
+    ObjectAlreadyExists,
+    PermissionDenied,
+)
 from apps.building_app.models import (
     Building,
     BuildingMembership,
@@ -11,6 +17,9 @@ from apps.building_app.models import (
     ResidentStatusChoices,
     RedFlag,
     Neighborhood,
+    BuildingParkingSetting,
+    SupportTicket,
+    ParkingReservation,
 )
 
 
@@ -98,6 +107,13 @@ def list_building_units_selector(*, building_id: int) -> QuerySet[BuildingUnit]:
     )
 
 
+def check_unit_selector(*, unit_id: int):
+    try:
+        return get_object_or_404(BuildingUnit, id=unit_id)
+    except BuildingUnit.DoesNotExist:
+        raise ObjectNotFound("unit dose not exists")
+
+
 def list_owner_building_selector(*, user_id: int) -> QuerySet[Building]:
     """لیست ساختمان های ایجاد شده توسط کاربر"""
     return (
@@ -165,3 +181,53 @@ def check_neighborhood_selector(neighborhood_id: int) -> Neighborhood:
         return Neighborhood.objects.get(id=neighborhood_id)
     except Neighborhood.DoesNotExist:
         raise ObjectNotFound(message="محله مورد نظر پیدا نشد")
+
+
+def show_parking_setting_selector(*, unit_id: int):
+    """نمایش میزان ظرفیت پارکینگ های یک واحد"""
+    # TODO, check unit
+    try:
+        get_obj = get_object_or_404(
+            BuildingParkingSetting, unit_id=unit_id, is_active=True
+        )
+        return get_obj
+    except BuildingParkingSetting.DoesNotExist:
+        raise ObjectNotFound("parking dose not found")
+
+
+def check_ticket_subject_selector(*, subject_id: int, unit_id: int):
+    try:
+        get_obj = get_object_or_404(
+            SupportTicket, id=subject_id, is_active=True, unit_id=unit_id
+        )
+        return get_obj
+    except SupportTicket.DoesNotExist:
+        raise ObjectNotFound("subject ticket_id not found")
+
+
+def check_parking_reservation_exists_selector(*, user_id: int, unit_id: int):
+    """چک کردن ایا کاربر از قبل پارینگی رو رزر رو کرده هست"""
+    if ParkingReservation.objects.filter(
+        reserver_user_id=user_id, unit_id=unit_id, status="CONFIRMED", is_active=True
+    ).exists():
+        raise ObjectAlreadyExists()
+
+
+def check_capacity_parking_reservation_services(*, unit_id: int):
+    """چک کردن ظرفیت پارینگ موجود برای رزرو"""
+    get_parking_setting = show_parking_setting_selector(unit_id=unit_id)
+    parking_capacity = get_parking_setting.default_spots_per_unit
+
+    reservation_count = ParkingReservation.objects.filter(
+        unit_id=unit_id, status="CONFIRMED"
+    ).count()
+
+    if parking_capacity == reservation_count:
+        raise PermissionDenied(message="فضای خالی برای پارکینگ موجود نیست")
+
+
+def parking_reservation_services(*, unit_id: int, user_id: int):
+    """نمایش پارکینگ های رزور شده توسط کاربر"""
+    return ParkingReservation.objects.filter(
+        reserver_user_id=user_id, unit_id=unit_id, status="CONFIRMED"
+    )

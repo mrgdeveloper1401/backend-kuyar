@@ -1,7 +1,57 @@
+from django.contrib.postgres.fields import DateTimeRangeField
 from django.db import models
+
 from django.utils.translation import gettext_lazy as _
 
 from apps.core_app.models import ModifyMixin, ActiveMixin, SoftDeleteMixin
+
+
+class ParkingSpotKind(models.TextChoices):
+    UNIT = "UNIT", _("پارکینگ واحد")
+    GUEST = "GUEST", _("پارکینگ مهمان")
+
+
+class ParkingQuotaRequestStatus(models.TextChoices):
+    PENDING = "PENDING", _("در انتظار مدیر")
+    APPROVED = "APPROVED", _("تایید مدیر")
+    REJECTED = "REJECTED", _("رد مدیر")
+    ESCALATED = "ESCALATED", _("ارجاع به پشتیبانی")
+
+
+class SupportTicketCategory(models.TextChoices):
+    PARKING_QUOTA = "PARKING_QUOTA", _("اعتراض به تعداد پارکینگ")
+    PARKING_RESERVATION = "PARKING_RESERVATION", _("اعتراض به رزرو")
+    PARKING_ISSUE = "PARKING_ISSUE", _("مشکل جایگاه پارک")
+    OTHER = "OTHER", _("سایر")
+
+
+class SupportTicketStatus(models.TextChoices):
+    OPEN = "OPEN", _("باز")
+    IN_PROGRESS = "IN_PROGRESS", _("در حال بررسی")
+    WAITING_USER = "WAITING_USER", _("منتظر کاربر")
+    RESOLVED = "RESOLVED", _("حل شده")
+    CLOSED = "CLOSED", _("بسته")
+
+
+class ParkingIssueChoices(models.TextChoices):
+    BAD_PARKING = "BAD_PARKING", _("بد پارک کرده")
+    OIL_LEAK = "OIL_LEAK", _("روغن‌ریزی خودرو")
+    BLOCKING = "BLOCKING", _("سد معبر / خروج")
+    WRONG_SPOT = "WRONG_SPOT", _("پارک در جایگاه دیگران")
+    OTHER = "OTHER", _("سایر")
+
+
+class ReservationStatus(models.TextChoices):
+    CONFIRMED = "CONFIRMED", _("رزرو شده")
+    CANCELLED = "CANCELLED", _("لغو شده")
+    COMPLETED = "COMPLETED", _("پایان یافته")
+
+
+class SupportTicketCategory(models.TextChoices):
+    PARKING_QUOTA = "PARKING_QUOTA", _("اعتراض به تعداد پارکینگ")
+    PARKING_RESERVATION = "PARKING_RESERVATION", _("اعتراض به رزرو")
+    PARKING_ISSUE = "PARKING_ISSUE", _("مشکل جایگاه پارک")
+    OTHER = "OTHER", _("سایر")
 
 
 class ResidentStatusChoices(models.TextChoices):
@@ -60,6 +110,8 @@ class RedFlag(ModifyMixin, SoftDeleteMixin):
 
 
 class Neighborhood(ModifyMixin, ActiveMixin, SoftDeleteMixin):
+    """محله"""
+
     name = models.CharField(_("نام محله"), max_length=255)
     lat = models.CharField(max_length=30)
     lng = models.CharField(max_length=30)
@@ -71,6 +123,8 @@ class Neighborhood(ModifyMixin, ActiveMixin, SoftDeleteMixin):
 
 
 class Building(ModifyMixin, ActiveMixin, SoftDeleteMixin):
+    """ساختمان"""
+
     name = models.CharField(max_length=150, verbose_name=_("نام ساختمان/مجتمع"))
     creator_user_id = models.BigIntegerField(
         verbose_name=_("شناسه کاربر ایجادکننده"),
@@ -117,11 +171,13 @@ class Building(ModifyMixin, ActiveMixin, SoftDeleteMixin):
         verbose_name = _("ساختمان")
         verbose_name_plural = _("ساختمان‌ها")
 
-    def __str__(self):
-        return self.name
+    # def __str__(self):
+    #     return self.name
 
 
 class BuildingUnit(ModifyMixin, ActiveMixin, SoftDeleteMixin):
+    """واحدها"""
+
     building = models.ForeignKey(
         Building,
         verbose_name=_("ساختمان"),
@@ -144,11 +200,13 @@ class BuildingUnit(ModifyMixin, ActiveMixin, SoftDeleteMixin):
         verbose_name_plural = _("واحدهای ساختمان")
         # unique_together = ("building", "unit_number")
 
-    def __str__(self):
-        return f"{self.building.name} - واحد {self.unit_number}"
+    # def __str__(self):
+    #     return f"{self.building.name} - واحد {self.unit_number}"
 
 
 class BuildingMembership(ModifyMixin, ActiveMixin, SoftDeleteMixin):
+    """افراد عضو شده درون هر واحد"""
+
     building = models.ForeignKey(
         Building,
         verbose_name=_("ساختمان"),
@@ -200,5 +258,122 @@ class BuildingMembership(ModifyMixin, ActiveMixin, SoftDeleteMixin):
             models.Index(fields=["user_id", "building_id"]),
         ]
 
-    def __str__(self):
-        return f"کاربر {self.user_id} - ساختمان {self.building_id} ({self.get_role_display()})"
+    # def __str__(self):
+    #     return f"کاربر {self.user_id} - ساختمان {self.building_id} ({self.get_role_display()})"
+
+
+class BuildingParkingSetting(ModifyMixin, ActiveMixin, SoftDeleteMixin):
+    """تنظیم پارکینگ ساختمان؛ مهمان جدا از سهمیهٔ ثابت واحدهاست."""
+
+    unit = models.OneToOneField(
+        "BuildingUnit",
+        on_delete=models.DO_NOTHING,
+        related_name="parking_setting",
+        null=True,  # TODO, when clean migration remove this field null
+    )
+    default_spots_per_unit = models.PositiveSmallIntegerField(
+        default=1,
+        verbose_name=_("سهمیه پیش‌فرض هر واحد"),
+    )
+    guest_spot_count = models.PositiveSmallIntegerField(
+        default=0,
+        verbose_name=_("تعداد جایگاه مهمان"),
+        help_text=_("فقط مدیر ساختمان این عدد را عوض می‌کند."),
+    )
+
+    class Meta:
+        db_table = "building_parking_setting"
+        verbose_name = _("تنظیم پارکینگ")
+        verbose_name_plural = _("تنظیم‌های پارکینگ")
+
+
+class ParkingReservation(ModifyMixin, SoftDeleteMixin, ActiveMixin):
+    """
+    رزرو یک جایگاه در یک بازه.
+    period از جنس tstzrange است تا دو رزرو فعال روی یک اسپات هم‌پوشانی نداشته باشند.
+    """
+
+    unit = models.ForeignKey(
+        "BuildingUnit",
+        on_delete=models.DO_NOTHING,
+        related_name="parking_reservations",
+        null=True,  # TODO, when clean migration remove attribute null
+    )
+    reserver_user_id = models.BigIntegerField(db_index=True)
+    period = DateTimeRangeField(verbose_name=_("بازه رزرو"))
+    status = models.CharField(
+        max_length=20,
+        choices=ReservationStatus.choices,
+        default=ReservationStatus.CONFIRMED,
+        db_index=True,
+    )
+    note = models.CharField(max_length=255, blank=True, null=True)
+    cancelled_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        db_table = "parking_reservation"
+        verbose_name = _("رزرو پارکینگ")
+        verbose_name_plural = _("رزروهای پارکینگ")
+        # constraints = [
+        #     ExclusionConstraint(
+        #         name="exclude_overlapping_parking_reservation",
+        #         expressions=[
+        #             ("spot", RangeOperators.EQUAL),
+        #             ("period", RangeOperators.OVERLAPS),
+        #         ],
+        #         condition=Q(status=ReservationStatus.CONFIRMED),
+        #     ),
+        # ]
+        # indexes = [
+        #     models.Index(fields=["building", "status"]),
+        #     models.Index(fields=["reserver_user_id", "status"]),
+        # ]
+
+
+class SupportTicket(ModifyMixin, SoftDeleteMixin, ActiveMixin):
+    """مسیر پشتیبان؛ وابسته به تأیید یا حتی پاسخ مدیر نیست."""
+
+    requester_user_id = models.BigIntegerField(db_index=True)
+    unit = models.ForeignKey(
+        "BuildingUnit",
+        on_delete=models.DO_NOTHING,
+        related_name="support_tickets",
+        null=True,
+        blank=True,
+    )
+    # quota_request = models.ForeignKey(
+    #     ParkingQuotaRequest,
+    #     on_delete=models.DO_NOTHING,
+    #     related_name="support_tickets",
+    #     null=True,
+    #     blank=True,
+    #     verbose_name=_("درخواست های سهمیه")
+    # )
+    category = models.CharField(max_length=30, choices=SupportTicketCategory.choices)
+    subject = models.CharField(max_length=160)
+    status = models.CharField(
+        max_length=20,
+        choices=SupportTicketStatus.choices,
+        default=SupportTicketStatus.OPEN,
+        db_index=True,
+    )
+    assigned_staff_user_id = models.BigIntegerField(null=True, blank=True)
+    resolved_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        db_table = "support_ticket"
+        verbose_name = _("تیکت پشتیبانی")
+        verbose_name_plural = _("تیکت‌های پشتیبانی")
+
+
+class SupportTicketMessage(ModifyMixin, SoftDeleteMixin, ActiveMixin):
+    ticket = models.ForeignKey(
+        SupportTicket, on_delete=models.DO_NOTHING, related_name="messages"
+    )
+    author_user_id = models.BigIntegerField(db_index=True)
+    body = models.TextField()
+
+    class Meta:
+        db_table = "support_ticket_message"
+        verbose_name = _("پیام تیکت")
+        verbose_name_plural = _("پیام‌های تیکت")

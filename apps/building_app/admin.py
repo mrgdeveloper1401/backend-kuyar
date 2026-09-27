@@ -11,6 +11,10 @@ from .models import (
     RedFlag,
     SeverityChoices,
     Neighborhood,
+    SupportTicketMessage,
+    SupportTicket,
+    ParkingReservation,
+    BuildingParkingSetting,
 )
 
 
@@ -76,6 +80,7 @@ class BuildingAdmin(admin.ModelAdmin):
     show_full_result_count = False
     list_display = (
         "id",
+        "name",
         "creator_user_id",
         "city_id",
         "neighborhood_id",
@@ -84,6 +89,9 @@ class BuildingAdmin(admin.ModelAdmin):
     )
     list_display_links = list_display
     list_per_page = 30
+    raw_id_fields = ("neighborhood",)
+    search_fields = ("=id",)
+    search_help_text = _("برای جست و جو میتوانید از ایدی ساختمان استفاده کنید")
 
 
 @admin.register(BuildingUnit)
@@ -92,7 +100,22 @@ class BuildingUnitAdmin(admin.ModelAdmin):
     list_per_page = 30
     raw_id_fields = ("building",)
     list_select_related = ("building",)
-    list_display = ("id", "unit_number", "floor", "created_at")
+    list_display = (
+        "id",
+        "unit_number",
+        "building_name",
+        "building_id",
+        "floor",
+        "created_at",
+    )
+    list_display_links = list_display
+    search_fields = ("=building__id",)
+    search_help_text = _("برای جست و جو میتوانید از ایدی ساختمان استفاده کنید")
+
+    def building_name(self, obj):
+        return obj.building.name
+
+    building_name.short_description = "نام ساختمان"
 
     def get_queryset(self, request) -> QuerySet:
         fields = (
@@ -244,3 +267,63 @@ class RedFlagAdmin(admin.ModelAdmin):
             request, queryset, search_term
         )
         return queryset, use_distinct
+
+
+@admin.register(BuildingParkingSetting)
+class BuildingParkingSettingAdmin(admin.ModelAdmin):
+    show_full_result_count = False
+    list_per_page = 30
+    raw_id_fields = ("unit",)
+    list_display = (
+        "id",
+        "unit_id",
+        "default_spots_per_unit",
+        "guest_spot_count",
+        "is_active",
+    )
+    list_display_links = list_display
+
+
+@admin.register(ParkingReservation)
+class ParkingReservationAdmin(admin.ModelAdmin):
+    show_full_result_count = False
+    list_per_page = 30
+    raw_id_fields = ("unit",)
+    list_display = (
+        "id",
+        "unit_id",
+        "reserver_user_id",
+        "period",
+        "status",
+    )
+    list_display_links = list_display
+    list_filter = ("status",)
+    search_fields = ("=reserver_user_id",)
+
+
+@admin.register(SupportTicket)
+class SupportTicketAdmin(admin.ModelAdmin):
+    show_full_result_count = False
+    list_per_page = 30
+    raw_id_fields = ("unit",)
+    list_display = (
+        "id",
+        "requester_user_id",
+        "category",
+        "status",
+        "subject",
+        "created_at",
+    )
+    list_display_links = list_display
+    list_filter = ("category", "status")
+    search_fields = ("=requester_user_id", "subject")
+
+
+@admin.register(SupportTicketMessage)
+class SupportTicketMessageAdmin(admin.ModelAdmin):
+    show_full_result_count = False
+    list_per_page = 30
+    raw_id_fields = ("ticket",)
+    list_display = ("id", "ticket_id", "author_user_id", "created_at")
+    list_display_links = list_display
+    list_filter = ("is_active",)

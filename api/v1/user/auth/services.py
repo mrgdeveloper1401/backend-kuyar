@@ -9,6 +9,7 @@ from ninja.errors import HttpError
 
 from api.utils.config import generate_code
 from api.utils.validators import normalize_phone
+from api.v1.user.auth.seclectors import is_verify_selector
 from apps.auth_app.tasks import (
     send_otp_phone_task,
     send_otp_forget_password_task,
@@ -221,7 +222,12 @@ def reset_password_service(
     return result
 
 
-def user_verify_services(*, user_id, nation_code, is_verify):
+def user_verify_services(*, user_id, nation_code, phone):
+    if UserVerify.objects.filter(user_id=user_id, nation_code=nation_code).exists():
+        raise ObjectAlreadyExists()
+
+    is_verify = is_verify_selector(nation_code=nation_code, phone=phone)
+
     return UserVerify.objects.create(
         user_id=user_id,
         nation_code=nation_code,

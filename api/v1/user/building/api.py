@@ -14,6 +14,13 @@ from .schema import (
     UserBuildingMembershipOut,
     RedFlagListSchema,
     RedFlagCreateSchema,
+    BuildingParkingSettingSchema,
+    SupportTicketCreateSchema,
+    SupportTicketOutSchema,
+    SupportTicketMessageOutSchema,
+    SupportTicketMessageCreateSchema,
+    ParkingReservationOutSchema,
+    ParkingReservationCreateSchema,
 )
 from .selectors import (
     get_building_by_id,
@@ -22,6 +29,8 @@ from .selectors import (
     list_owner_building_selector,
     detail_owner_building_selector,
     get_user_red_flags,
+    show_parking_setting_selector,
+    parking_reservation_services,
 )
 from .services import (
     create_building_service,
@@ -30,6 +39,9 @@ from .services import (
     update_building_service,
     delete_building_service,
     create_red_flag,
+    create_ticket_subject_services,
+    create_ticket_message_services,
+    create_parking_reservation_services,
 )
 from ..auth.api import _extract_user_id
 
@@ -210,3 +222,69 @@ def list_my_red_flags(request):
     red_flags = get_user_red_flags(user_id=user_id)
 
     return Status(200, red_flags)
+
+
+@building_router.get(
+    "/{unit_id}/parking/show",
+    response={200: BuildingParkingSettingSchema},
+    summary="نمایش پاریکینگ های هر واحد",
+)
+def show_parking_settings(request, unit_id: int):
+    res = show_parking_setting_selector(unit_id=unit_id)
+    return Status(200, res)
+
+
+@building_router.post(
+    "/{unit_id}/parking/reservation/",
+    response={201: ParkingReservationOutSchema},
+    summary="ایجاد رزرو برای پارکینگ",
+)
+def create_parking_reservation(
+    request, unit_id: int, data: ParkingReservationCreateSchema
+):
+    user_id = _extract_user_id(request=request)
+    res = create_parking_reservation_services(
+        user_id=user_id, unit_id=unit_id, data=data
+    )
+    return Status(201, res)
+
+
+@building_router.get(
+    "/{unit_id}/parking/reservation/show",
+    response={200: List[ParkingReservationOutSchema]},
+    summary="نمایش پارکینگ های رزرو شده",
+)
+def show_reservation_parking(request, unit_id: int):
+    user_id = _extract_user_id(request=request)
+    res = parking_reservation_services(user_id=user_id, unit_id=unit_id)
+    return Status(200, res)
+
+
+@building_router.post(
+    "/{unit_id}/parking/create_subject_ticket/",
+    response={201: SupportTicketOutSchema},
+    summary="ایجاد موضوع تیکت",
+)
+def create_subject_ticket(request, unit_id: int, data: SupportTicketCreateSchema):
+    """
+    category --> "PARKING_QUOTA", _("اعتراض به تعداد پارکینگ"), "PARKING_RESERVATION", _("اعتراض به رزرو")
+     "PARKING_ISSUE", _("مشکل جایگاه پارک"), "OTHER", _("سایر")
+    """
+    user_id = _extract_user_id(request=request)
+    res = create_ticket_subject_services(user_id=user_id, unit_id=unit_id, data=data)
+    return Status(201, res)
+
+
+@building_router.post(
+    "/{unit_id}/parking/create_subject_ticket/{subject_id}/message",
+    response={201: SupportTicketMessageOutSchema},
+    summary="ایجاد تیکت",
+)
+def create_ticket(
+    request, unit_id: int, subject_id: int, data: SupportTicketMessageCreateSchema
+):
+    user_id = _extract_user_id(request=request)
+    res = create_ticket_message_services(
+        user_id=user_id, unit_id=unit_id, subject_id=subject_id, data=data
+    )
+    return Status(201, res)

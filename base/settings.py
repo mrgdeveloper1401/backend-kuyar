@@ -39,7 +39,7 @@ INSTALLED_APPS = [
     "apps.notification_app",
     "apps.building_app",
     "apps.services_app",
-    "apps.parking_app",
+    # "apps.parking_app",
     "apps.marketplace_app",
     "apps.feed_app",
     "apps.chat_app",

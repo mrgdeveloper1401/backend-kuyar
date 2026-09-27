@@ -1,7 +1,7 @@
 from datetime import datetime
 from decimal import Decimal
 from typing import List, Optional
-from ninja import Schema
+from ninja import Schema, ModelSchema
 from pydantic import Field
 
 from apps.building_app.models import (
@@ -9,6 +9,10 @@ from apps.building_app.models import (
     ResidentStatusChoices,
     FlagReasonChoices,
     SeverityChoices,
+    BuildingParkingSetting,
+    SupportTicket,
+    SupportTicketMessage,
+    ParkingReservation,
 )
 
 
@@ -143,3 +147,56 @@ class RedFlagListSchema(Schema):
     is_reviewed: bool
     is_valid: Optional[bool]
     reviewed_at: Optional[datetime]
+
+
+class BuildingParkingSettingSchema(ModelSchema):
+    class Meta:
+        model = BuildingParkingSetting
+        fields = ("id", "unit", "default_spots_per_unit", "guest_spot_count")
+
+
+class SupportTicketCreateSchema(ModelSchema):
+    class Meta:
+        model = SupportTicket
+        fields = ("category", "subject")
+
+
+class SupportTicketOutSchema(ModelSchema):
+    class Meta:
+        model = SupportTicket
+        exclude = ("is_deleted", "deleted_at", "is_active")
+
+
+class SupportTicketMessageCreateSchema(ModelSchema):
+    class Meta:
+        model = SupportTicketMessage
+        fields = ("body",)
+
+
+class SupportTicketMessageOutSchema(ModelSchema):
+    class Meta:
+        model = SupportTicketMessage
+        exclude = ("is_deleted", "deleted_at", "is_active")
+
+
+class ParkingReservationCreateSchema(Schema):
+    starts_at: datetime
+    ends_at: datetime
+    note: str | None = None
+
+
+class ParkingReservationOutSchema(ModelSchema):
+    starts_at: datetime
+    ends_at: datetime
+
+    class Meta:
+        model = ParkingReservation
+        exclude = ("is_deleted", "deleted_at", "is_active", "period")
+
+    @staticmethod
+    def resolve_starts_at(obj):
+        return obj.period.lower
+
+    @staticmethod
+    def resolve_ends_at(obj):
+        return obj.period.upper

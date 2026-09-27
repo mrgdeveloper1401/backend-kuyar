@@ -1,9 +1,10 @@
 from typing import Any, Dict, List, Optional
 
+from django.db.backends.postgresql.psycopg_any import DateTimeTZRange
 from django.utils import timezone
 from ninja.errors import HttpError
 
-from api.utils.exceptions import ObjectAlreadyExists
+from api.utils.exceptions import ObjectAlreadyExists, ValidationError
 from apps.building_app.models import (
     Building,
     BuildingMembership,
@@ -11,6 +12,14 @@ from apps.building_app.models import (
     ResidentRoleChoices,
     ResidentStatusChoices,
     RedFlag,
+    SupportTicket,
+    SupportTicketMessage,
+    ParkingReservation,
+)
+from .schema import (
+    SupportTicketCreateSchema,
+    SupportTicketMessageCreateSchema,
+    ParkingReservationCreateSchema,
 )
 from .selectors import (
     get_building_by_id,
@@ -18,6 +27,10 @@ from .selectors import (
     detail_owner_building_selector,
     check_ref_flag_exists,
     check_neighborhood_selector,
+    check_unit_selector,
+    check_ticket_subject_selector,
+    check_parking_reservation_exists_selector,
+    check_capacity_parking_reservation_services,
 )
 
 
@@ -242,3 +255,57 @@ def create_red_flag(
         raise ValueError("شما قبلاً با همین دلیل این مورد را گزارش کرده‌اید.")
 
     return red_flag
+
+
+def create_ticket_subject_services(
+    *, user_id: int, unit_id: int, data: SupportTicketCreateSchema
+):
+    check_unit = check_unit_selector(unit_id=unit_id)
+
+    payload_data = data.model_dump()
+    return SupportTicket.objects.create(
+        requester_user_id=user_id, unit_id=check_unit.id, **payload_data
+    )
+
+
+def create_ticket_message_services(
+    *,
+    user_id: int,
+    unit_id: int,
+    subject_id: int,
+    data: SupportTicketMessageCreateSchema,
+):
+    check_unit = check_unit_selector(unit_id=unit_id)
+
+    check_subject_ticket = check_ticket_subject_selector(
+        subject_id=subject_id, unit_id=check_unit.id
+    )
+
+    payload_data = data.model_dump()
+    return SupportTicketMessage.objects.create(
+        author_user_id=user_id,
+        ticket_id=check_subject_ticket.id,
+        **payload_data,
+    )
+
+
+def create_parking_reservation_services(
+    *, user_id: int, unit_id: int, data: ParkingReservationCreateSchema
+):
+    if data.ends_at <= data.starts_at:
+        raise ValidationError("پایان باید بعد از شروع باشد.")
+
+    check_unit = check_unit_selector(unit_id=unit_id)
+
+    # check user dose reservation
+    check_parking_reservation_exists_selector(user_id=user_id, unit_id=unit_id)
+
+    # check capacity reservation
+    check_capacity_parking_reservation_services(unit_id=unit_id)
+
+    return ParkingReservation.objects.create(
+        reserver_user_id=user_id,
+        unit_id=check_unit.id,
+        period=DateTimeTZRange(data.starts_at, data.ends_at),
+        note=data.note,
+    )

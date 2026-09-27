@@ -4,28 +4,26 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3ca307b8-8908-4450-95bb-11fd224714e9" name="Changes" comment="edit api v1_building_user">
+    <list default="true" id="3ca307b8-8908-4450-95bb-11fd224714e9" name="Changes" comment="add user_verify">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/v1/admin/auth/filters.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/admin/auth/filters.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/v1/admin/auth/urls.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/admin/auth/urls.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/v1/admin/auth/views.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/admin/auth/views.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/v1/admin/feed/filters.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/admin/feed/filters.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/v1/admin/feed/serializers.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/admin/feed/serializers.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/v1/admin/feed/urls.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/admin/feed/urls.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/v1/admin/feed/views.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/admin/feed/views.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/api/v1/user/auth/api.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/user/auth/api.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/v1/user/auth/schema.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/user/auth/schema.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/v1/user/auth/seclectors.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/user/auth/seclectors.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/api/v1/user/auth/services.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/user/auth/services.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/api/v1/user/building/api.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/user/building/api.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/v1/user/building/schema.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/user/building/schema.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/v1/user/building/selectors.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/user/building/selectors.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/api/v1/user/building/services.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/user/building/services.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/auth_app/managers.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/auth_app/managers.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/apps/building_app/admin.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/building_app/admin.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/core_app/admin.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/core_app/admin.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/feed_app/migrations/0002_alter_post_images.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/feed_app/migrations/0002_alter_post_images.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/apps/building_app/apps.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/building_app/apps.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/apps/building_app/models.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/building_app/models.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/apps/parking_app/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/apps/parking_app/admin.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/apps/parking_app/apps.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/apps/parking_app/migrations/0001_initial.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/apps/parking_app/migrations/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/apps/parking_app/models.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/apps/parking_app/tests.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/apps/parking_app/views.py" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/base/settings.py" beforeDir="false" afterPath="$PROJECT_DIR$/base/settings.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/base/urls.py" beforeDir="false" afterPath="$PROJECT_DIR$/base/urls.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/dockerfile/prod/nginx/nginx.conf" beforeDir="false" afterPath="$PROJECT_DIR$/dockerfile/prod/nginx/nginx.conf" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -401,14 +399,21 @@
       <option name="project" value="LOCAL" />
       <updated>1790257703535</updated>
     </task>
-    <option name="localTasksCounter" value="39" />
+    <task id="LOCAL-00039" summary="add user_verify">
+      <option name="closed" value="true" />
+      <created>1790499511392</created>
+      <option name="number" value="00039" />
+      <option name="presentableId" value="LOCAL-00039" />
+      <option name="project" value="LOCAL" />
+      <updated>1790499511392</updated>
+    </task>
+    <option name="localTasksCounter" value="40" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="add raise_for_status" />
     <MESSAGE value="update send otp code" />
     <MESSAGE value="add otp forget and register" />
     <MESSAGE value="add api owner-create-building" />
@@ -433,6 +438,7 @@
     <MESSAGE value="add secure header" />
     <MESSAGE value="edit permission api admin" />
     <MESSAGE value="edit api v1_building_user" />
-    <option name="LAST_COMMIT_MESSAGE" value="edit api v1_building_user" />
+    <MESSAGE value="add user_verify" />
+    <option name="LAST_COMMIT_MESSAGE" value="add user_verify" />
   </component>
 </project>
