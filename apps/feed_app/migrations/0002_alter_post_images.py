@@ -4,15 +4,16 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('feed_app', '0001_initial'),
+        ("feed_app", "0001_initial"),
     ]
 
     operations = [
         migrations.AlterField(
-            model_name='post',
-            name='images',
-            field=models.JSONField(blank=True, default=list, help_text='آدرس مدیاها در MinIO/S3', null=True),
+            model_name="post",
+            name="images",
+            field=models.JSONField(
+                blank=True, default=list, help_text="آدرس مدیاها در MinIO/S3", null=True
+            ),
         ),
     ]

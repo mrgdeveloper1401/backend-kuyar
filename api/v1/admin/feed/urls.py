@@ -9,6 +9,6 @@ router.register("post", PostViewSet, basename="post")
 
 post_router = NestedSimpleRouter(router, r"post", lookup="post")
 post_router.register("reaction", PostReactionViewSet, basename="reaction")
-post_router.register('comments', CommentViewSet, basename="comments")
+post_router.register("comments", CommentViewSet, basename="comments")
 
 urlpatterns = router.urls + post_router.urls

@@ -25,7 +25,9 @@ class PostReactionSerializer(ModelSerializer):
             raise NotFound(detail="Post not found")
 
         # prevent create duplicate
-        if PostReaction.objects.filter(is_active=True, post_id=post_id, user_id=user_id).exists():
+        if PostReaction.objects.filter(
+            is_active=True, post_id=post_id, user_id=user_id
+        ).exists():
             raise ValidationError(detail="Post reaction already exists")
 
         return PostReaction.objects.create(post_id=post_id, **validated_data)
@@ -39,8 +41,10 @@ class PostCommentSerializer(ModelSerializer):
 
     def create(self, validated_data):
         post_id = self.context.get("post_id")
-        user_id = self.context.get('request').user.id
+        user_id = self.context.get("request").user.id
 
         get_obj = get_object_or_404(Post, id=post_id)
 
-        return Comment.objects.create(post_id=get_obj.id, author_user_id=user_id, **validated_data)
+        return Comment.objects.create(
+            post_id=get_obj.id, author_user_id=user_id, **validated_data
+        )

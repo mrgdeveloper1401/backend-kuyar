@@ -22,8 +22,7 @@ from api.utils.exceptions import (
     ValidationError,
     ObjectAlreadyExists,
 )
-from apps.auth_app.models import User
-
+from apps.auth_app.models import User, UserVerify
 
 INVALID_CREDENTIALS = "شماره موبایل یا رمز عبور اشتباه است"
 OTP_TTL = 120
@@ -220,3 +219,11 @@ def reset_password_service(
 
     result = "پسورد با موفقیت عوض شد"
     return result
+
+
+def user_verify_services(*, user_id, nation_code, is_verify):
+    return UserVerify.objects.create(
+        user_id=user_id,
+        nation_code=nation_code,
+        is_verify_phone_and_nation_code=is_verify,
+    )

@@ -5,7 +5,11 @@ from rest_framework.viewsets import ModelViewSet
 
 from api.utils.paginations import CustomPagination
 from api.v1.admin.feed.filters import PostFilter
-from api.v1.admin.feed.serializers import PostSerializer, PostReactionSerializer, PostCommentSerializer
+from api.v1.admin.feed.serializers import (
+    PostSerializer,
+    PostReactionSerializer,
+    PostCommentSerializer,
+)
 from apps.feed_app.models import Post, PostReaction, Comment
 
 
@@ -36,7 +40,7 @@ class PostReactionViewSet(ModelViewSet):
 
     def get_serializer_context(self):
         context = super().get_serializer_context()
-        context['post_id'] = self.kwargs["post_pk"]
+        context["post_id"] = self.kwargs["post_pk"]
         return context
 
 
@@ -48,9 +52,9 @@ class CommentViewSet(ModelViewSet):
 
     def get_queryset(self):
         post_id = self.kwargs["post_pk"]
-        return Comment.objects.filter(post_id=post_id).order_by('-id')
+        return Comment.objects.filter(post_id=post_id).order_by("-id")
 
     def get_serializer_context(self):
         context = super().get_serializer_context()
-        context['post_id'] = self.kwargs["post_pk"]
+        context["post_id"] = self.kwargs["post_pk"]
         return context

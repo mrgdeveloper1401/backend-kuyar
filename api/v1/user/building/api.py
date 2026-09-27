@@ -183,7 +183,7 @@ def red_flag_api(
     payload: RedFlagCreateSchema,
 ):
     user_id = _extract_user_id(request=request)
-
+    # TODO, move into services
     try:
         red_flag = create_red_flag(
             reporter_user_id=user_id,

@@ -17,9 +17,9 @@ from api.v1.user.auth.schema import (
     ResetPasswordSchema,
     UserVerifySchema,
     TokenPayloadSchema,
-    TokenSchema,
+    TokenSchema, UserVerifyCreateSchema,
 )
-from api.v1.user.auth.seclectors import user_verify_selector, user_token_verify_selector
+from api.v1.user.auth.seclectors import user_verify_selector, user_token_verify_selector, is_verify_selector
 from api.v1.user.auth.services import (
     user_register,
     user_login,
@@ -28,7 +28,7 @@ from api.v1.user.auth.services import (
     verify_reset_password_service,
     register_otp_phone_service,
     verify_register_otp_phone_service,
-    reset_password_service,
+    reset_password_service, user_verify_services,
 )
 from api.utils.authentication import AuthBearer
 from api.utils.token import build_token_response
@@ -44,6 +44,13 @@ def _extract_user_id(request) -> int | None:
     else:
         return None
 
+def _extract_user(request):
+    if hasattr(request, "user"):
+        return request.user
+    elif hasattr(request.auth, "id"):
+        return request.auth
+    else:
+        return None
 
 @auth_router.post(
     "/user_create/",
@@ -135,16 +142,17 @@ def reset_password(request: HttpRequest, data: ResetPasswordSchema):
     return Status(200, {"message": result})
 
 
-@auth_router.get(
+@auth_router.post(
     "/user_verify/",
     response=UserVerifySchema,
     throttle=AuthRateThrottle("10/m"),
     auth=AuthBearer(),
 )
-def user_verify(request):
-    user_id = _extract_user_id(request)
-    data = user_verify_selector(user_id=user_id)
-    return Status(200, data)
+def user_verify(request, data: UserVerifyCreateSchema):
+    user = _extract_user(request)
+    is_verify = is_verify_selector(nation_code=data.nation_code, phone=user.phone)
+    res = user_verify_services(user_id=user.id, nation_code=data.nation_code, is_verify=is_verify)
+    return Status(201, res)
 
 
 @auth_router.post(

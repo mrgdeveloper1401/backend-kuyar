@@ -102,6 +102,10 @@ class UserVerifySchema(ModelSchema):
         fields = ("user", "nation_code", "is_verify_phone_and_nation_code")
 
 
+class UserVerifyCreateSchema(Schema):
+    nation_code: str
+
+
 class TokenPayloadSchema(Schema):
     token_type: str
     exp: int

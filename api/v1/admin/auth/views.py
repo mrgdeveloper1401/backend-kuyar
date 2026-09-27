@@ -7,7 +7,8 @@ from api.v1.admin.auth.filters import UserFilter, NotificationFilter
 from api.v1.admin.auth.serializers import (
     UserSerializer,
     UserAddressSerializer,
-    UserVerifySerializer, UserNotificationSerializer,
+    UserVerifySerializer,
+    UserNotificationSerializer,
 )
 from apps.auth_app.models import User, UserAddress, UserVerify
 from apps.notification_app.models import UserNotification

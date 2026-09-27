@@ -1,10 +1,15 @@
 # api/v1/user/auth
 import jwt
+import requests
+from decouple import config
+from orjson import orjson
 
-from api.utils.exceptions import AuthenticationFailed
+from api.utils.exceptions import AuthenticationFailed, ValidationError
 from api.utils.exceptions import ObjectNotFound
 from apps.auth_app.models import UserVerify
 from base import settings
+
+SATURN_API_KEY = config("ZOHAL_API_KEY", default="")
 
 
 def user_verify_selector(*, user_id: int) -> UserVerify:
@@ -25,3 +30,26 @@ def user_token_verify_selector(token: str) -> dict:
         raise AuthenticationFailed(str(e))
     else:
         return payload
+
+
+def is_verify_selector(phone: str, nation_code: str) -> bool:
+    """چک کردن شماره با کد ملی درون سامانه شاهکار"""
+    try:
+        payload = {"mobile": phone, "national_code": nation_code}
+        orjson.dumps(payload)
+
+        headers = {
+            "Content-Type": "application/json",
+            "Authorization": f"Bearer {SATURN_API_KEY}",
+        }
+
+        url = "https://service.zohal.io/api/v0/services/inquiry/shahkar"
+
+        response = requests.post(url=url, json=payload, headers=headers, timeout=10)
+
+        if response.status_code == 200:
+            return True
+        else:
+            return False
+    except requests.exceptions.ConnectionError as c:
+        raise ValidationError(str(c))

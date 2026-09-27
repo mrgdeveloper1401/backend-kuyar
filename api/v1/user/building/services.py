@@ -16,7 +16,8 @@ from .selectors import (
     get_building_by_id,
     is_building_manager,
     detail_owner_building_selector,
-    check_ref_flag_exists, check_neighborhood_selector,
+    check_ref_flag_exists,
+    check_neighborhood_selector,
 )
 
 
@@ -68,9 +69,9 @@ def update_building_service(
     building = detail_owner_building_selector(user_id=user_id, building_id=building_id)
 
     # check neighborhood_id
-    neighborhood_id = data.get('neighborhood_id', None)
+    neighborhood_id = data.get("neighborhood_id", None)
     if neighborhood_id:
-        check_neighborhood_selector(neighborhood_id=data.get('neighborhood_id'))
+        check_neighborhood_selector(neighborhood_id=data.get("neighborhood_id"))
 
     for field, value in data.items():
         setattr(building, field, value)
