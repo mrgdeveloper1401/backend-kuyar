@@ -4,18 +4,16 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3ca307b8-8908-4450-95bb-11fd224714e9" name="Changes" comment="add field is_guest and add api park and ticket in role admin">
+    <list default="true" id="3ca307b8-8908-4450-95bb-11fd224714e9" name="Changes" comment="add api show ticket and ticket_message">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/v1/admin/building/filters.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/admin/building/filters.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/v1/admin/building/serializers.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/admin/building/serializers.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/v1/admin/building/urls.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/admin/building/urls.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/v1/admin/building/views.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/admin/building/views.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/v1/user/auth/api.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/user/auth/api.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/api/v1/user/building/api.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/user/building/api.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/api/v1/user/building/selectors.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/user/building/selectors.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/v1/user/building/services.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/user/building/services.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/building_app/admin.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/building_app/admin.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/building_app/migrations/0013_parkingreservation_is_guest.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/building_app/migrations/0013_parkingreservation_is_guest.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/building_app/models.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/building_app/models.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/v1/user/chat/api.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/user/chat/api.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/v1/user/feed/apis.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/user/feed/apis.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/apps/marketplace_app/admin.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/marketplace_app/admin.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/apps/marketplace_app/models.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/marketplace_app/models.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/base/urls.py" beforeDir="false" afterPath="$PROJECT_DIR$/base/urls.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -415,14 +413,21 @@
       <option name="project" value="LOCAL" />
       <updated>1790583788387</updated>
     </task>
-    <option name="localTasksCounter" value="42" />
+    <task id="LOCAL-00042" summary="add api show ticket and ticket_message">
+      <option name="closed" value="true" />
+      <created>1790593665726</created>
+      <option name="number" value="00042" />
+      <option name="presentableId" value="LOCAL-00042" />
+      <option name="project" value="LOCAL" />
+      <updated>1790593665726</updated>
+    </task>
+    <option name="localTasksCounter" value="43" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="add api owner-create-building" />
     <MESSAGE value="add is_block_chat and model and api red-flag" />
     <MESSAGE value="add api and edit mode feed" />
     <MESSAGE value="ready for production" />
@@ -447,6 +452,7 @@
     <MESSAGE value="add user_verify" />
     <MESSAGE value="add parking_reservatin" />
     <MESSAGE value="add field is_guest and add api park and ticket in role admin" />
-    <option name="LAST_COMMIT_MESSAGE" value="add field is_guest and add api park and ticket in role admin" />
+    <MESSAGE value="add api show ticket and ticket_message" />
+    <option name="LAST_COMMIT_MESSAGE" value="add api show ticket and ticket_message" />
   </component>
 </project>

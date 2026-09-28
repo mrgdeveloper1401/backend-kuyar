@@ -46,7 +46,7 @@ from .services import (
     create_ticket_message_services,
     create_parking_reservation_services,
 )
-from ..auth.api import _extract_user_id
+from ..auth.api import extract_user_id
 
 building_router = Router(tags=["Building"])
 
@@ -55,7 +55,7 @@ building_router = Router(tags=["Building"])
     "/create", response={201: BuildingDetailOut}, summary="ایجاد ساختمان جدید"
 )
 def create_building(request, data: BuildingCreateIn):
-    user_id = _extract_user_id(request)
+    user_id = extract_user_id(request)
     building = create_building_service(user_id=user_id, **data.dict())
     return Status(201, building)
 
@@ -66,7 +66,7 @@ def create_building(request, data: BuildingCreateIn):
     summary="لیست ساختمان های که توسط کاربر ایجاد شده است",
 )
 def owner_create(request):
-    user_id = _extract_user_id(request)
+    user_id = extract_user_id(request)
     result = list_owner_building_selector(user_id=user_id)
     return Status(200, result)
 
@@ -77,7 +77,7 @@ def owner_create(request):
     summary="جزییات ساختمان های که توسط کاربر ایجاد شده است",
 )
 def detail_owner_create(request, id: int):
-    user_id = _extract_user_id(request)
+    user_id = extract_user_id(request)
     result = detail_owner_building_selector(user_id=user_id, building_id=id)
     return Status(200, result)
 
@@ -88,7 +88,7 @@ def detail_owner_create(request, id: int):
     summary="اپدیت ساختمان های که توسط کاربر ایجاد شده است",
 )
 def detail_owner_create_update(request, id: int, data: BuildingUpdateIn):
-    user_id = _extract_user_id(request)
+    user_id = extract_user_id(request)
     result = update_building_service(
         user_id=user_id, building_id=id, data=data.dict(exclude_unset=True)
     )
@@ -101,7 +101,7 @@ def detail_owner_create_update(request, id: int, data: BuildingUpdateIn):
     summary="حذف ساختمان توسط کاربر که ایجاد شده هست",
 )
 def detail_owner_create_delete(request, id: int):
-    user_id = _extract_user_id(request)
+    user_id = extract_user_id(request)
     delete_building_service(user_id=user_id, building_id=id)
     return Status(204, {})
 
@@ -113,7 +113,7 @@ def detail_owner_create_delete(request, id: int):
     description="دریافت ساختمان هایی که کاربر در ان ها عضو هستند",
 )
 def get_my_buildings(request):
-    user_id = _extract_user_id(request)
+    user_id = extract_user_id(request)
     memberships = get_user_building_memberships(user_id=user_id)
 
     # TODO, move result into selector
@@ -165,7 +165,7 @@ def list_building_units(request, building_id: int):
     summary="درخواست عضویت در ساختمان",
 )
 def request_join_building(request, building_id: int, data: JoinBuildingIn):
-    user_id = _extract_user_id(request)
+    user_id = extract_user_id(request)
     request_join_building_service(
         building_id=building_id,
         user_id=user_id,
@@ -183,7 +183,7 @@ def request_join_building(request, building_id: int, data: JoinBuildingIn):
     summary="خروج / لغو عضویت در ساختمان",
 )
 def leave_building(request, building_id: int):
-    user_id = _extract_user_id(request)
+    user_id = extract_user_id(request)
     leave_building_service(building_id=building_id, user_id=user_id)
     return Status(200, {"message": "شما با موفقیت از این ساختمان خارج شدید."})
 
@@ -197,7 +197,7 @@ def red_flag_api(
     request,
     payload: RedFlagCreateSchema,
 ):
-    user_id = _extract_user_id(request=request)
+    user_id = extract_user_id(request=request)
     # TODO, move into services
     try:
         red_flag = create_red_flag(
@@ -245,7 +245,7 @@ def show_parking_settings(request, unit_id: int):
 def create_parking_reservation(
     request, unit_id: int, data: ParkingReservationCreateSchema
 ):
-    user_id = _extract_user_id(request=request)
+    user_id = extract_user_id(request=request)
     res = create_parking_reservation_services(
         user_id=user_id, unit_id=unit_id, data=data
     )
@@ -258,7 +258,7 @@ def create_parking_reservation(
     summary="نمایش پارکینگ های رزرو شده",
 )
 def show_reservation_parking(request, unit_id: int):
-    user_id = _extract_user_id(request=request)
+    user_id = extract_user_id(request=request)
     res = parking_reservation_services(user_id=user_id, unit_id=unit_id)
     return Status(200, res)
 
@@ -273,7 +273,7 @@ def create_subject_ticket(request, unit_id: int, data: SupportTicketCreateSchema
     category --> "PARKING_QUOTA", _("اعتراض به تعداد پارکینگ"), "PARKING_RESERVATION", _("اعتراض به رزرو")
      "PARKING_ISSUE", _("مشکل جایگاه پارک"), "OTHER", _("سایر")
     """
-    user_id = _extract_user_id(request=request)
+    user_id = extract_user_id(request=request)
     res = create_ticket_subject_services(user_id=user_id, unit_id=unit_id, data=data)
     return Status(201, res)
 
@@ -285,7 +285,7 @@ def create_subject_ticket(request, unit_id: int, data: SupportTicketCreateSchema
 )
 @paginate(PageNumberPagination, page_size=20)
 def show_subject_ticket(request, unit_id: int):
-    user_id = _extract_user_id(request=request)
+    user_id = extract_user_id(request=request)
     res = subject_ticket_list_selector(unit_id=unit_id, user_id=user_id)
     return Status(200, res)
 
@@ -298,7 +298,7 @@ def show_subject_ticket(request, unit_id: int):
 def create_ticket(
     request, unit_id: int, subject_id: int, data: SupportTicketMessageCreateSchema
 ):
-    user_id = _extract_user_id(request=request)
+    user_id = extract_user_id(request=request)
     res = create_ticket_message_services(
         user_id=user_id, unit_id=unit_id, subject_id=subject_id, data=data
     )
@@ -312,6 +312,6 @@ def create_ticket(
 )
 @paginate(PageNumberPagination, page_size=20)
 def message_ticket(request, subject_id: int):
-    user_id = _extract_user_id(request=request)
+    user_id = extract_user_id(request=request)
     res = message_ticket_list_selector(ticket_id=subject_id, user_id=user_id)
     return Status(200, res)

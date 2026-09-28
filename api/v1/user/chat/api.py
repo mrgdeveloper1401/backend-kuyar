@@ -4,7 +4,7 @@ from typing import List, Optional
 from ninja import Router, UploadedFile, Form, Status
 from ninja.pagination import paginate, PageNumberPagination
 
-from api.v1.user.auth.api import _extract_user_id
+from api.v1.user.auth.api import extract_user_id
 from api.v1.user.chat.schemas import MessageOutSchema
 from api.v1.user.chat.selectors import get_conversation_messages_for_user
 from api.v1.user.chat.services import create_message_with_files_service
@@ -20,7 +20,7 @@ chat_router = Router(tags=["chat"])
 )
 @paginate(PageNumberPagination(page_size=30))
 def list_conversation_message(request, conversation_id: int):
-    user_id = _extract_user_id(request=request)
+    user_id = extract_user_id(request=request)
     messages = get_conversation_messages_for_user(
         conversation_id=conversation_id, current_user_id=user_id
     )
@@ -43,7 +43,7 @@ def send_message_with_files(
     - فایل‌ها از طریق multipart/form-data ارسال می‌شوند.
     - پیام ذخیره شده و بلادرنگ به لایه وب‌سوکت ارسال می‌شود.
     """
-    user_id = _extract_user_id(request=request)
+    user_id = extract_user_id(request=request)
     result = create_message_with_files_service(
         conversation_id=conversation_id,
         sender_user_id=user_id,

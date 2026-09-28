@@ -4,7 +4,7 @@ from ninja import Router, Status
 from ninja.pagination import PageNumberPagination, paginate
 
 from api.utils.schemas import MessageOut
-from api.v1.user.auth.api import _extract_user_id
+from api.v1.user.auth.api import extract_user_id
 from api.v1.user.feed.schemas import (
     PostOut,
     ReactionSummaryOut,
@@ -57,7 +57,7 @@ def _serialize_post(post: Post, reactions: dict) -> PostOut:
 )
 def create_post_api(request, payload: PostCreateIn):
     """scope --> (BUILDING, NEIGHBORHOOD)"""
-    user_id = _extract_user_id(request)
+    user_id = extract_user_id(request)
     post = create_post(
         user_id=user_id,
         scope=payload.scope,
@@ -109,7 +109,7 @@ def get_post(request, post_id: int):
 )
 def update_post(request, post_id: int, payload: PostUpdateIn):
     """ویرایش پست توسط شخصی که ان را ایجاد کرده هست"""
-    user_id = _extract_user_id(request)
+    user_id = extract_user_id(request)
     post = update_post_service(
         user_id=user_id, post_id=post_id, post_data=payload.dict(exclude_unset=True)
     )
@@ -122,7 +122,7 @@ def update_post(request, post_id: int, payload: PostUpdateIn):
     summary="حذف پست",
 )
 def delete_post(request, post_id: int):
-    user_id = _extract_user_id(request)
+    user_id = extract_user_id(request)
     soft_delete_post(user_id=user_id, post_id=post_id)
     return Status(200, MessageOut(success=True, message="پست حذف شد."))
 
@@ -133,7 +133,7 @@ def delete_post(request, post_id: int):
     summary="ری اکشن بر روی پست ها",
 )
 def create_post_reaction(request, post_id: int, data: PostReactionCreateSchema):
-    user_id = _extract_user_id(request)
+    user_id = extract_user_id(request)
     reaction = set_reaction(
         user_id=user_id, post_id=post_id, reaction=data.reaction_type
     )
@@ -146,7 +146,7 @@ def create_post_reaction(request, post_id: int, data: PostReactionCreateSchema):
     summary="ایجاد کامنت روی پست",
 )
 def create_comment_api(request, post_id: int, payload: CommentCreateIn):
-    user_id = _extract_user_id(request)
+    user_id = extract_user_id(request)
     res = create_comment_service(
         user_id=user_id,
         post_payload=payload.dict(),
@@ -163,7 +163,7 @@ def create_comment_api(request, post_id: int, payload: CommentCreateIn):
 )
 @paginate(PageNumberPagination, page_size=20)
 def list_comments(request, post_id: int):
-    user_id = _extract_user_id(request)
+    user_id = extract_user_id(request)
     comments = list_post_comment_selector(post_id=post_id, user_id=user_id)
     return Status(200, comments)
 
@@ -174,6 +174,6 @@ def list_comments(request, post_id: int):
     summary="حذف کامنت",
 )
 def delete_comment(request, comment_id: int):
-    user_id = _extract_user_id(request)
+    user_id = extract_user_id(request)
     soft_delete_comment(user_id=user_id, comment_id=comment_id)
     return Status(200, MessageOut(success=True, message="حذف با موفقت انجام شد"))

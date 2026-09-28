@@ -38,7 +38,7 @@ from api.utils.token import build_token_response
 auth_router = Router(tags=["auth"])
 
 
-def _extract_user_id(request) -> int | None:
+def extract_user_id(request) -> int | None:
     if hasattr(request, "user"):
         return request.user.id
     elif hasattr(request.auth, "id"):

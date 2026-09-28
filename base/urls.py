@@ -17,6 +17,7 @@ from api.v1.user.building.api import building_router
 from api.v1.user.core.api import state_city_router
 from api.v1.user.notification.api import notification_router
 from api.v1.user.feed.apis import router as feed_router
+from api.v1.user.market_place.apis import router as market_place_router
 
 # common
 from api.utils.authentication import AuthBearer
@@ -65,6 +66,7 @@ api.add_router("/building/", building_router, auth=AuthBearer())
 api.add_router("/state_city/", state_city_router)
 api.add_router("/notification/", notification_router, auth=AuthBearer())
 api.add_router("/feed/", feed_router, auth=AuthBearer())
+api.add_router("/market_place/", market_place_router, auth=AuthBearer())
 
 # rest framework router
 urlpatterns = [

@@ -179,7 +179,7 @@ def user_is_neighborhood_member(user_id: int, neighborhood_id: int) -> bool:
 
 def check_neighborhood_selector(neighborhood_id: int) -> Neighborhood:
     try:
-        return Neighborhood.objects.get(id=neighborhood_id)
+        return Neighborhood.objects.get(id=neighborhood_id, is_active=True)
     except Neighborhood.DoesNotExist:
         raise ObjectNotFound(message="محله مورد نظر پیدا نشد")
 
