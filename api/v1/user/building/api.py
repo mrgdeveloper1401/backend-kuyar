@@ -1,6 +1,7 @@
 # api/v1/user/building/api.py
 from typing import List
 from ninja import Router, Status
+from ninja.pagination import paginate, PageNumberPagination
 
 from api.utils.exceptions import ValidationError
 from .schema import (
@@ -31,6 +32,8 @@ from .selectors import (
     get_user_red_flags,
     show_parking_setting_selector,
     parking_reservation_services,
+    subject_ticket_list_selector,
+    message_ticket_list_selector,
 )
 from .services import (
     create_building_service,
@@ -275,6 +278,18 @@ def create_subject_ticket(request, unit_id: int, data: SupportTicketCreateSchema
     return Status(201, res)
 
 
+@building_router.get(
+    "/{unit_id}/parking/show_subject_ticket/",
+    response={200: List[SupportTicketOutSchema]},
+    summary="نمایش تیکت های کاربر",
+)
+@paginate(PageNumberPagination, page_size=20)
+def show_subject_ticket(request, unit_id: int):
+    user_id = _extract_user_id(request=request)
+    res = subject_ticket_list_selector(unit_id=unit_id, user_id=user_id)
+    return Status(200, res)
+
+
 @building_router.post(
     "/{unit_id}/parking/create_subject_ticket/{subject_id}/message",
     response={201: SupportTicketMessageOutSchema},
@@ -288,3 +303,15 @@ def create_ticket(
         user_id=user_id, unit_id=unit_id, subject_id=subject_id, data=data
     )
     return Status(201, res)
+
+
+@building_router.get(
+    "/parking/create_subject_ticket/{subject_id}/message/",
+    response={200: List[SupportTicketMessageOutSchema]},
+    summary="نمایش پیام های تیکت",
+)
+@paginate(PageNumberPagination, page_size=20)
+def message_ticket(request, subject_id: int):
+    user_id = _extract_user_id(request=request)
+    res = message_ticket_list_selector(ticket_id=subject_id, user_id=user_id)
+    return Status(200, res)

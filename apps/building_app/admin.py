@@ -289,16 +289,9 @@ class ParkingReservationAdmin(admin.ModelAdmin):
     show_full_result_count = False
     list_per_page = 30
     raw_id_fields = ("unit",)
-    list_display = (
-        "id",
-        "unit_id",
-        "reserver_user_id",
-        "period",
-        "status",
-        "is_guest"
-    )
+    list_display = ("id", "unit_id", "reserver_user_id", "period", "status", "is_guest")
     list_display_links = list_display
-    list_filter = ("status", 'is_guest')
+    list_filter = ("status", "is_guest")
     search_fields = ("=reserver_user_id",)
 
 

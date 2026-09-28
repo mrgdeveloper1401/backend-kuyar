@@ -308,7 +308,7 @@ class ParkingReservation(ModifyMixin, SoftDeleteMixin, ActiveMixin):
     )
     note = models.CharField(max_length=255, blank=True, null=True)
     cancelled_at = models.DateTimeField(null=True, blank=True)
-    is_guest = models.BooleanField(_('رزرو برای مهمان'), default=False)
+    is_guest = models.BooleanField(_("رزرو برای مهمان"), default=False)
 
     class Meta:
         db_table = "parking_reservation"

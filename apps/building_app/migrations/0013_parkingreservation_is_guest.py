@@ -4,15 +4,17 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('building_app', '0012_remove_parkingspot_building_remove_parkingspot_unit_and_more'),
+        (
+            "building_app",
+            "0012_remove_parkingspot_building_remove_parkingspot_unit_and_more",
+        ),
     ]
 
     operations = [
         migrations.AddField(
-            model_name='parkingreservation',
-            name='is_guest',
-            field=models.BooleanField(default=False, verbose_name='رزرو برای مهمان'),
+            model_name="parkingreservation",
+            name="is_guest",
+            field=models.BooleanField(default=False, verbose_name="رزرو برای مهمان"),
         ),
     ]

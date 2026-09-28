@@ -298,7 +298,9 @@ def create_parking_reservation_services(
     check_unit = check_unit_selector(unit_id=unit_id)
 
     # Preventing re-booking
-    check_parking_reservation_exists_selector(user_id=user_id, unit_id=unit_id, is_guest=data.is_guest)
+    check_parking_reservation_exists_selector(
+        user_id=user_id, unit_id=unit_id, is_guest=data.is_guest
+    )
 
     # Checking parking availability
     check_capacity_parking_reservation_services(unit_id=unit_id, is_guest=data.is_guest)

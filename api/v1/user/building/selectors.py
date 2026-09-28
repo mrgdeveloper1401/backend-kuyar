@@ -20,6 +20,7 @@ from apps.building_app.models import (
     BuildingParkingSetting,
     SupportTicket,
     ParkingReservation,
+    SupportTicketMessage,
 )
 
 
@@ -205,7 +206,9 @@ def check_ticket_subject_selector(*, subject_id: int, unit_id: int):
         raise ObjectNotFound("subject ticket_id not found")
 
 
-def check_parking_reservation_exists_selector(*, user_id: int, unit_id: int, is_guest: bool):
+def check_parking_reservation_exists_selector(
+    *, user_id: int, unit_id: int, is_guest: bool
+):
     """چک کردن ایا کاربر از قبل پارینگی رو رزر رو کرده هست"""
     # if is guest
     if is_guest:
@@ -218,12 +221,9 @@ def check_parking_reservation_exists_selector(*, user_id: int, unit_id: int, is_
         )
 
     if ParkingReservation.objects.filter(
-            reserver_user_id=user_id,
-            unit_id=unit_id,
-            status="CONFIRMED",
-            is_active=True
-        ).exists():
-            raise ObjectAlreadyExists()
+        reserver_user_id=user_id, unit_id=unit_id, status="CONFIRMED", is_active=True
+    ).exists():
+        raise ObjectAlreadyExists()
 
 
 def check_capacity_parking_reservation_services(*, unit_id: int, is_guest: bool):
@@ -235,13 +235,17 @@ def check_capacity_parking_reservation_services(*, unit_id: int, is_guest: bool)
 
     if is_guest:
         if is_guest_capacity == 0:
-            raise PermissionDenied(message='فضای خالی برای حالت مهمان در نظر گرفته نشده هست')
+            raise PermissionDenied(
+                message="فضای خالی برای حالت مهمان در نظر گرفته نشده هست"
+            )
         reservation_count = ParkingReservation.objects.filter(
             unit_id=unit_id, status="CONFIRMED", is_guest=True
         ).count()
 
         if is_guest_capacity == reservation_count:
-            raise PermissionDenied(message="فضای خالی برای پارکینگ در حالت مهمان موجود نیست")
+            raise PermissionDenied(
+                message="فضای خالی برای پارکینگ در حالت مهمان موجود نیست"
+            )
     else:
         reservation_count = ParkingReservation.objects.filter(
             unit_id=unit_id, status="CONFIRMED"
@@ -255,4 +259,18 @@ def parking_reservation_services(*, unit_id: int, user_id: int):
     """نمایش پارکینگ های رزور شده توسط کاربر"""
     return ParkingReservation.objects.filter(
         reserver_user_id=user_id, unit_id=unit_id, status="CONFIRMED"
+    )
+
+
+def subject_ticket_list_selector(*, unit_id: int, user_id: int):
+    """نمایش لیست تیکت ها"""
+    return SupportTicket.objects.filter(
+        unit_id=unit_id, requester_user_id=user_id, is_active=True
+    )
+
+
+def message_ticket_list_selector(*, ticket_id: int, user_id: int):
+    """نمایش پیام های تیکت"""
+    return SupportTicketMessage.objects.filter(
+        author_user_id=user_id, ticket_id=ticket_id
     )

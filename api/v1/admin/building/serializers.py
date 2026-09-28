@@ -10,7 +10,9 @@ from apps.building_app.models import (
     BuildingUnit,
     BuildingMembership,
     BuildingParkingSetting,
-    ParkingReservation, SupportTicket, SupportTicketMessage,
+    ParkingReservation,
+    SupportTicket,
+    SupportTicketMessage,
 )
 
 
@@ -76,7 +78,7 @@ class ParkingSettingSerializer(ModelSerializer):
         unit_id = self.context.get("unit_id")
 
         if BuildingParkingSetting.objects.filter(unit_id=unit_id).exists():
-            raise ValidationError('نمیتوان دو تا دیتا ساخت')
+            raise ValidationError("نمیتوان دو تا دیتا ساخت")
 
         return BuildingParkingSetting.objects.create(unit_id=unit_id, **validated_data)
 
@@ -87,9 +89,8 @@ class ParkingReservationSerializer(ModelSerializer):
 
     class Meta:
         model = ParkingReservation
-        exclude = ("is_deleted", "deleted_at", 'period')
+        exclude = ("is_deleted", "deleted_at", "period")
         read_only_fields = ("unit",)
-
 
     @extend_schema_field(DateTimeField())
     def get_starts_at(self, obj):
@@ -111,10 +112,12 @@ class SupportTicketMessageSerializer(ModelSerializer):
     class Meta:
         model = SupportTicketMessage
         exclude = ("is_deleted", "deleted_at")
-        read_only_fields = ("ticket", 'author_user_id')
+        read_only_fields = ("ticket", "author_user_id")
 
     def create(self, validated_data):
         ticket_id = self.context.get("ticket_id")
-        author_user_id = self.context.get('request').user.id
+        author_user_id = self.context.get("request").user.id
 
-        return SupportTicketMessage.objects.create(ticket_id=ticket_id, author_user_id=author_user_id, **validated_data)
+        return SupportTicketMessage.objects.create(
+            ticket_id=ticket_id, author_user_id=author_user_id, **validated_data
+        )

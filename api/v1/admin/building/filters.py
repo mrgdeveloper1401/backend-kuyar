@@ -4,7 +4,9 @@ from apps.building_app.models import (
     Neighborhood,
     Building,
     BuildingUnit,
-    BuildingMembership, ParkingReservation, SupportTicket,
+    BuildingMembership,
+    ParkingReservation,
+    SupportTicket,
 )
 
 
@@ -37,4 +39,4 @@ class ParkingReservationFilter(FilterSet):
 class SupportTicketFilter(FilterSet):
     class Meta:
         model = SupportTicket
-        fields = ("status", 'category')
+        fields = ("status", "category")
