@@ -297,15 +297,16 @@ def create_parking_reservation_services(
 
     check_unit = check_unit_selector(unit_id=unit_id)
 
-    # check user dose reservation
-    check_parking_reservation_exists_selector(user_id=user_id, unit_id=unit_id)
+    # Preventing re-booking
+    check_parking_reservation_exists_selector(user_id=user_id, unit_id=unit_id, is_guest=data.is_guest)
 
-    # check capacity reservation
-    check_capacity_parking_reservation_services(unit_id=unit_id)
+    # Checking parking availability
+    check_capacity_parking_reservation_services(unit_id=unit_id, is_guest=data.is_guest)
 
     return ParkingReservation.objects.create(
         reserver_user_id=user_id,
         unit_id=check_unit.id,
         period=DateTimeTZRange(data.starts_at, data.ends_at),
         note=data.note,
+        is_guest=data.is_guest,
     )

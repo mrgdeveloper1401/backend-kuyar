@@ -1,3 +1,6 @@
+from drf_spectacular.utils import extend_schema_field
+from rest_framework.exceptions import ValidationError
+from rest_framework.fields import SerializerMethodField, DateTimeField
 from rest_framework.serializers import ModelSerializer
 
 from apps.building_app.models import (
@@ -6,6 +9,8 @@ from apps.building_app.models import (
     Building,
     BuildingUnit,
     BuildingMembership,
+    BuildingParkingSetting,
+    ParkingReservation, SupportTicket, SupportTicketMessage,
 )
 
 
@@ -59,3 +64,57 @@ class BuildingMembershipSerializer(ModelSerializer):
         return BuildingMembership.objects.create(
             building_id=building_id, **validated_data
         )
+
+
+class ParkingSettingSerializer(ModelSerializer):
+    class Meta:
+        model = BuildingParkingSetting
+        exclude = ("is_deleted", "deleted_at")
+        read_only_fields = ("unit",)
+
+    def create(self, validated_data):
+        unit_id = self.context.get("unit_id")
+
+        if BuildingParkingSetting.objects.filter(unit_id=unit_id).exists():
+            raise ValidationError('نمیتوان دو تا دیتا ساخت')
+
+        return BuildingParkingSetting.objects.create(unit_id=unit_id, **validated_data)
+
+
+class ParkingReservationSerializer(ModelSerializer):
+    starts_at = SerializerMethodField()
+    ends_at = SerializerMethodField()
+
+    class Meta:
+        model = ParkingReservation
+        exclude = ("is_deleted", "deleted_at", 'period')
+        read_only_fields = ("unit",)
+
+
+    @extend_schema_field(DateTimeField())
+    def get_starts_at(self, obj):
+        return obj.period.lower if obj.period else None
+
+    @extend_schema_field(DateTimeField())
+    def get_ends_at(self, obj):
+        return obj.period.upper if obj.period else None
+
+
+class SupportTicketSerializer(ModelSerializer):
+    class Meta:
+        model = SupportTicket
+        exclude = ("is_deleted", "deleted_at")
+        read_only_fields = ("unit",)
+
+
+class SupportTicketMessageSerializer(ModelSerializer):
+    class Meta:
+        model = SupportTicketMessage
+        exclude = ("is_deleted", "deleted_at")
+        read_only_fields = ("ticket", 'author_user_id')
+
+    def create(self, validated_data):
+        ticket_id = self.context.get("ticket_id")
+        author_user_id = self.context.get('request').user.id
+
+        return SupportTicketMessage.objects.create(ticket_id=ticket_id, author_user_id=author_user_id, **validated_data)

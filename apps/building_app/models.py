@@ -198,7 +198,6 @@ class BuildingUnit(ModifyMixin, ActiveMixin, SoftDeleteMixin):
         db_table = "building_unit"
         verbose_name = _("واحد ساختمان")
         verbose_name_plural = _("واحدهای ساختمان")
-        # unique_together = ("building", "unit_number")
 
     # def __str__(self):
     #     return f"{self.building.name} - واحد {self.unit_number}"
@@ -309,25 +308,12 @@ class ParkingReservation(ModifyMixin, SoftDeleteMixin, ActiveMixin):
     )
     note = models.CharField(max_length=255, blank=True, null=True)
     cancelled_at = models.DateTimeField(null=True, blank=True)
+    is_guest = models.BooleanField(_('رزرو برای مهمان'), default=False)
 
     class Meta:
         db_table = "parking_reservation"
         verbose_name = _("رزرو پارکینگ")
         verbose_name_plural = _("رزروهای پارکینگ")
-        # constraints = [
-        #     ExclusionConstraint(
-        #         name="exclude_overlapping_parking_reservation",
-        #         expressions=[
-        #             ("spot", RangeOperators.EQUAL),
-        #             ("period", RangeOperators.OVERLAPS),
-        #         ],
-        #         condition=Q(status=ReservationStatus.CONFIRMED),
-        #     ),
-        # ]
-        # indexes = [
-        #     models.Index(fields=["building", "status"]),
-        #     models.Index(fields=["reserver_user_id", "status"]),
-        # ]
 
 
 class SupportTicket(ModifyMixin, SoftDeleteMixin, ActiveMixin):
@@ -341,14 +327,6 @@ class SupportTicket(ModifyMixin, SoftDeleteMixin, ActiveMixin):
         null=True,
         blank=True,
     )
-    # quota_request = models.ForeignKey(
-    #     ParkingQuotaRequest,
-    #     on_delete=models.DO_NOTHING,
-    #     related_name="support_tickets",
-    #     null=True,
-    #     blank=True,
-    #     verbose_name=_("درخواست های سهمیه")
-    # )
     category = models.CharField(max_length=30, choices=SupportTicketCategory.choices)
     subject = models.CharField(max_length=160)
     status = models.CharField(

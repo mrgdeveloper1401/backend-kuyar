@@ -2,6 +2,8 @@ from django.utils import timezone
 from drf_spectacular.utils import extend_schema
 from rest_framework.permissions import IsAdminUser
 from rest_framework.viewsets import ModelViewSet
+from rest_framework.mixins import ListModelMixin, RetrieveModelMixin, UpdateModelMixin, DestroyModelMixin
+from rest_framework.viewsets import GenericViewSet
 
 from api.utils.paginations import CustomPagination
 from apps.building_app.models import (
@@ -9,15 +11,18 @@ from apps.building_app.models import (
     Neighborhood,
     Building,
     BuildingUnit,
-    BuildingMembership,
+    BuildingMembership, BuildingParkingSetting, ParkingReservation, SupportTicket, SupportTicketMessage,
 )
-from .filters import NeighborhoodFilter, BuildingFilter, BuildingMembershipFilter
+from .filters import NeighborhoodFilter, BuildingFilter, BuildingMembershipFilter, ParkingReservationFilter, \
+    SupportTicketFilter
 from .serializers import (
     RedFlagSerializer,
     NeighborhoodSerializer,
     BuildingSerializer,
     BuildingUnitSerializer,
     BuildingMembershipSerializer,
+    ParkingSettingSerializer,
+    ParkingReservationSerializer, SupportTicketSerializer, SupportTicketMessageSerializer,
 )
 
 
@@ -106,3 +111,61 @@ class BuildingMembershipViewSet(ModelViewSet):
             serializer.validated_data["approved_by_user_id"] = self.request.user.id
             serializer.validated_data["approved_at"] = timezone.now()
         serializer.save()
+
+
+@extend_schema(tags=['v1_building'])
+class ParkingSettingViewSet(ModelViewSet):
+    permission_classes = (IsAdminUser,)
+    serializer_class = ParkingSettingSerializer
+    pagination_class = CustomPagination
+
+    def get_queryset(self):
+        unit_id = self.kwargs.get("building_unit_pk")
+        return BuildingParkingSetting.objects.filter(unit_id=unit_id)
+
+    def get_serializer_context(self):
+        context = super().get_serializer_context()
+        context['unit_id'] = self.kwargs.get("building_unit_pk")
+        return context
+
+
+@extend_schema(tags=['v1_building'])
+class ParkingReservationViewSet(ListModelMixin, RetrieveModelMixin, UpdateModelMixin, DestroyModelMixin, GenericViewSet):
+    permission_classes = (IsAdminUser,)
+    serializer_class = ParkingReservationSerializer
+    pagination_class = CustomPagination
+    filterset_class = ParkingReservationFilter
+
+    def get_queryset(self):
+        unit_id = self.kwargs.get("building_unit_pk")
+        return ParkingReservation.objects.filter(unit_id=unit_id).order_by("-id")
+
+    def get_serializer_context(self):
+        context = super().get_serializer_context()
+        context['unit_id'] = self.kwargs.get("building_unit_pk")
+        return context
+
+
+@extend_schema(tags=['v1_building'])
+class SupportTicketViewSet(ListModelMixin, RetrieveModelMixin, GenericViewSet):
+    permission_classes = (IsAdminUser,)
+    pagination_class = CustomPagination
+    queryset = SupportTicket.objects.order_by("-id")
+    filterset_class = SupportTicketFilter
+    serializer_class = SupportTicketSerializer
+
+
+@extend_schema(tags=['v1_building'])
+class SupportTicketMessageViewSet(ModelViewSet):
+    permission_classes = (IsAdminUser,)
+    serializer_class = SupportTicketMessageSerializer
+    pagination_class = CustomPagination
+
+    def get_queryset(self):
+        ticket_id = self.kwargs.get("support_ticket_pk")
+        return SupportTicketMessage.objects.filter(ticket_id=ticket_id)
+
+    def get_serializer_context(self):
+        context = super().get_serializer_context()
+        context['ticket_id'] = self.kwargs.get("support_ticket_pk")
+        return context

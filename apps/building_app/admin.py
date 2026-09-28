@@ -295,9 +295,10 @@ class ParkingReservationAdmin(admin.ModelAdmin):
         "reserver_user_id",
         "period",
         "status",
+        "is_guest"
     )
     list_display_links = list_display
-    list_filter = ("status",)
+    list_filter = ("status", 'is_guest')
     search_fields = ("=reserver_user_id",)
 
 

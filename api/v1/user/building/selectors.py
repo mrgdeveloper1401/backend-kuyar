@@ -205,25 +205,50 @@ def check_ticket_subject_selector(*, subject_id: int, unit_id: int):
         raise ObjectNotFound("subject ticket_id not found")
 
 
-def check_parking_reservation_exists_selector(*, user_id: int, unit_id: int):
+def check_parking_reservation_exists_selector(*, user_id: int, unit_id: int, is_guest: bool):
     """چک کردن ایا کاربر از قبل پارینگی رو رزر رو کرده هست"""
+    # if is guest
+    if is_guest:
+        ParkingReservation.objects.filter(
+            reserver_user_id=user_id,
+            unit_id=unit_id,
+            status="CONFIRMED",
+            is_guest=True,
+            is_active=True,
+        )
+
     if ParkingReservation.objects.filter(
-        reserver_user_id=user_id, unit_id=unit_id, status="CONFIRMED", is_active=True
-    ).exists():
-        raise ObjectAlreadyExists()
+            reserver_user_id=user_id,
+            unit_id=unit_id,
+            status="CONFIRMED",
+            is_active=True
+        ).exists():
+            raise ObjectAlreadyExists()
 
 
-def check_capacity_parking_reservation_services(*, unit_id: int):
+def check_capacity_parking_reservation_services(*, unit_id: int, is_guest: bool):
     """چک کردن ظرفیت پارینگ موجود برای رزرو"""
     get_parking_setting = show_parking_setting_selector(unit_id=unit_id)
+
     parking_capacity = get_parking_setting.default_spots_per_unit
+    is_guest_capacity = get_parking_setting.guest_spot_count
 
-    reservation_count = ParkingReservation.objects.filter(
-        unit_id=unit_id, status="CONFIRMED"
-    ).count()
+    if is_guest:
+        if is_guest_capacity == 0:
+            raise PermissionDenied(message='فضای خالی برای حالت مهمان در نظر گرفته نشده هست')
+        reservation_count = ParkingReservation.objects.filter(
+            unit_id=unit_id, status="CONFIRMED", is_guest=True
+        ).count()
 
-    if parking_capacity == reservation_count:
-        raise PermissionDenied(message="فضای خالی برای پارکینگ موجود نیست")
+        if is_guest_capacity == reservation_count:
+            raise PermissionDenied(message="فضای خالی برای پارکینگ در حالت مهمان موجود نیست")
+    else:
+        reservation_count = ParkingReservation.objects.filter(
+            unit_id=unit_id, status="CONFIRMED"
+        ).count()
+
+        if parking_capacity == reservation_count:
+            raise PermissionDenied(message="فضای خالی برای پارکینگ موجود نیست")
 
 
 def parking_reservation_services(*, unit_id: int, user_id: int):

@@ -183,6 +183,7 @@ class ParkingReservationCreateSchema(Schema):
     starts_at: datetime
     ends_at: datetime
     note: str | None = None
+    is_guest: bool
 
 
 class ParkingReservationOutSchema(ModelSchema):
