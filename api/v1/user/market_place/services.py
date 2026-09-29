@@ -9,10 +9,13 @@ from api.v1.user.building.selectors import check_neighborhood_selector
 from api.v1.user.market_place.schemas import (
     ServiceMessageDataSchema,
     ServiceRequestCreateSchema,
+    LocalBusinessCreateSchema,
+    NeighborhoodNeighborCreateSchema,
 )
 from api.v1.user.market_place.selectors import (
     check_business,
     check_conversation_selector,
+    category_detail_selector,
 )
 from apps.marketplace_app.models import (
     ServiceConversation,
@@ -23,6 +26,7 @@ from apps.marketplace_app.models import (
     LocalBusiness,
     ServiceReview,
     BusinessReferral,
+    NeighborhoodNeighbor,
 )
 
 
@@ -35,7 +39,7 @@ def _lock_request(*, request_id: int) -> ServiceRequest:
     try:
         return (
             ServiceRequest.objects.select_for_update()
-            .select_related("business")
+            .select_related("business")  # TODO, better join
             .get(id=request_id, is_active=True)
         )
     except ServiceRequest.DoesNotExist:
@@ -68,6 +72,7 @@ def create_services_conversation(
 
 
 # 1) قبول / رد
+@transaction.atomic
 def decide_service_request(
     *, request_id: int, owner_user_id: int, accept: bool, rejected_reason: str = ""
 ) -> ServiceRequest:
@@ -224,6 +229,7 @@ def _refresh_business_score(business: LocalBusiness) -> None:
 
 
 # 4) نظر + آپدیت امتیاز
+@transaction.atomic
 def create_service_review(
     *, request_id: int, user_id: int, target: str, rating: int, comment: str = ""
 ) -> ServiceReview:
@@ -260,6 +266,7 @@ def create_service_review(
 
 
 # 6) رفرال
+@transaction.atomic
 def create_business_referral(
     *, business_id: int, referrer_user_id: int, referred_user_id: int
 ) -> BusinessReferral:
@@ -319,4 +326,81 @@ def create_services_request(
 
     return ServiceRequest.objects.create(
         business_id=business_id, requester_user_id=user_id, **payload
+    )
+
+
+def create_local_business_services(
+    user_id: int, data: LocalBusinessCreateSchema
+) -> LocalBusiness:
+    # check neighborhood
+    payload = data.model_dump()
+    check_neighborhood_selector(neighborhood_id=payload["neighborhood_id"])
+
+    # check category
+    category = category_detail_selector(category_id=payload["category"])
+
+    payload.pop("category")
+
+    return LocalBusiness.objects.create(
+        owner_user_id=user_id, category_id=category.id, **payload
+    )
+
+
+def update_local_business_services(
+    user_id: int, local_business_id: int, data: LocalBusinessCreateSchema
+) -> LocalBusiness:
+    """اپدیت لوکال بیزینس"""
+    payload = data.model_dump(exclude_unset=True)
+
+    # check local_business_id
+    business = check_business(business_id=local_business_id)
+    if business.owner_user_id != user_id:
+        raise PermissionDenied(message="شما دسترسی به تغییر دیتا رو ندارید")
+
+    # check neighborhood
+    if "neighborhood_id" in payload:
+        check_neighborhood_selector(neighborhood_id=payload["neighborhood_id"])
+
+    # check category
+    if "category" in payload:
+        category = category_detail_selector(category_id=payload["category"])
+        payload["category_id"] = category.id
+        payload.pop("category")
+
+    for field, value in payload.items():
+        setattr(business, field, value)
+
+    business.save()
+
+    return business
+
+
+def delete_local_business_services(user_id: int, local_business_id: int):
+    """حذف بیزینس"""
+    # check local_business_id
+    business = check_business(business_id=local_business_id)
+    if business.owner_user_id != user_id:
+        raise PermissionDenied(message="شما دسترسی به تغییر دیتا رو ندارید")
+
+    business.delete()
+
+
+def create_neighborhood_to_neighborhood_services(
+    data: NeighborhoodNeighborCreateSchema,
+) -> NeighborhoodNeighbor:
+    payload = data.model_dump()
+
+    # check neighborhood
+    neighborhood_id = payload.get("neighborhood_id")
+    neighborhood = check_neighborhood_selector(neighborhood_id=neighborhood_id)
+
+    # check neighborhood_to_neighborhood
+    neighborhood_to_neighborhood_field = payload.get("neighbor_neighborhood_id")
+    neighborhood_to_neighborhood = check_neighborhood_selector(
+        neighborhood_id=neighborhood_to_neighborhood_field
+    )
+
+    return NeighborhoodNeighbor.objects.create(
+        neighborhood_id=neighborhood.id,
+        neighbor_neighborhood_id=neighborhood_to_neighborhood.id,
     )

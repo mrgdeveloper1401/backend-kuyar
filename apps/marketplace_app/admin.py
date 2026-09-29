@@ -102,6 +102,7 @@ class ServiceRequestAdmin(admin.ModelAdmin):
     list_editable = ("status",)
     list_per_page = 20
     show_full_result_count = False
+    list_display_links = ("id", "business_id", "requester_user_id", "agreed_price")
 
 
 # ==================== پیشنهاد زمان ====================
@@ -109,7 +110,7 @@ class ServiceRequestAdmin(admin.ModelAdmin):
 class ScheduleProposalAdmin(admin.ModelAdmin):
     list_display = (
         "id",
-        "request",
+        "request_id",
         "kind",
         "proposed_by_user_id",
         "starts_at",
@@ -119,6 +120,8 @@ class ScheduleProposalAdmin(admin.ModelAdmin):
     list_filter = ("kind", "status")
     list_per_page = 20
     show_full_result_count = False
+    list_display_links = list_display
+    raw_id_fields = ("request",)
 
 
 # ==================== بازخورد ====================
@@ -126,7 +129,7 @@ class ScheduleProposalAdmin(admin.ModelAdmin):
 class ServiceReviewAdmin(admin.ModelAdmin):
     list_display = (
         "id",
-        "request",
+        "request_id",
         "reviewer_user_id",
         "target",
         "rating",
@@ -135,6 +138,8 @@ class ServiceReviewAdmin(admin.ModelAdmin):
     list_filter = ("target", "rating")
     list_per_page = 20
     show_full_result_count = False
+    list_display_links = list_display
+    raw_id_fields = ("request",)
 
 
 # ==================== همسایگی محله ====================
@@ -143,6 +148,7 @@ class NeighborhoodNeighborAdmin(admin.ModelAdmin):
     list_display = ("id", "neighborhood_id", "neighbor_neighborhood_id")
     list_per_page = 20
     show_full_result_count = False
+    list_display_links = list_display
 
 
 # ==================== معرفی (رفرال) ====================

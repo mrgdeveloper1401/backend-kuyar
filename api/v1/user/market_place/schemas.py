@@ -2,6 +2,7 @@ from datetime import datetime
 from typing import Optional
 
 from ninja import ModelSchema, Schema
+from pydantic import ConfigDict
 
 from apps.marketplace_app.models import (
     LocalServiceCategory,
@@ -10,6 +11,7 @@ from apps.marketplace_app.models import (
     ServiceConversation,
     ServiceMessage,
     ServiceRequest,
+    NeighborhoodNeighbor,
 )
 
 
@@ -23,6 +25,30 @@ class LocalBusinessSchema(ModelSchema):
     class Meta:
         model = LocalBusiness
         exclude = ("is_active", "is_deleted", "deleted_at")
+
+
+class LocalBusinessCreateSchema(ModelSchema):
+    class Meta:
+        model = LocalBusiness
+        fields = (
+            "neighborhood_id",
+            "category",
+            "title",
+            "description",
+            "poster",
+            "cover_images",
+        )
+
+
+class LocalBusinessUpdateSchema(Schema):
+    """برای آپدیت جزئی (PATCH) - تمام فیلدها اختیاری"""
+
+    neighborhood_id: Optional[int] = None
+    category: Optional[int] = None
+    title: Optional[str] = None
+    description: Optional[str] = None
+    poster: Optional[dict] = None
+    cover_images: Optional[list] = None
 
 
 class BusinessPortfolioItemSchema(ModelSchema):
@@ -83,3 +109,14 @@ class ServiceReviewCreateSchema(Schema):
 
 class BusinessReferralCreateSchema(Schema):
     referred_user_id: int
+
+
+class NeighborhoodNeighborSchema(ModelSchema):
+    class Meta:
+        model = NeighborhoodNeighbor
+        exclude = ("is_deleted", "deleted_at", "is_active")
+
+
+class NeighborhoodNeighborCreateSchema(Schema):
+    neighborhood_id: int
+    neighbor_neighborhood_id: int

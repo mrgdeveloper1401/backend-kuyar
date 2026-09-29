@@ -4,16 +4,14 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3ca307b8-8908-4450-95bb-11fd224714e9" name="Changes" comment="add api show ticket and ticket_message">
+    <list default="true" id="3ca307b8-8908-4450-95bb-11fd224714e9" name="Changes" comment="add api market_place">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/v1/user/auth/api.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/user/auth/api.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/v1/user/building/api.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/user/building/api.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/v1/user/building/selectors.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/user/building/selectors.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/v1/user/chat/api.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/user/chat/api.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/v1/user/feed/apis.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/user/feed/apis.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/v1/user/market_place/apis.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/user/market_place/apis.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/v1/user/market_place/schemas.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/user/market_place/schemas.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/v1/user/market_place/selectors.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/user/market_place/selectors.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/v1/user/market_place/services.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/user/market_place/services.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/apps/marketplace_app/admin.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/marketplace_app/admin.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/apps/marketplace_app/models.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/marketplace_app/models.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/base/urls.py" beforeDir="false" afterPath="$PROJECT_DIR$/base/urls.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -41,26 +39,28 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;ASKED_MARK_IGNORED_FILES_AS_EXCLUDED&quot;: &quot;true&quot;,
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
-    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
-    &quot;last_opened_file_path&quot;: &quot;/home/mg/Desktop/django-projects/nextdoor/dockerfile/base/nginx&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;editor.preferences.completion.inline&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ASKED_MARK_IGNORED_FILES_AS_EXCLUDED": "true",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "Python.selectors.executor": "Debug",
+    "Python.services.executor": "Run",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "git-widget-placeholder": "master",
+    "last_opened_file_path": "/home/mg/Desktop/django-projects/nextdoor/dockerfile/base/nginx",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.jshint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.jshint": "",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "settings.editor.selected.configurable": "editor.preferences.completion.inline"
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="$PROJECT_DIR$/dockerfile/base/nginx" />
@@ -69,6 +69,62 @@
     <key name="MoveFile.RECENT_KEYS">
       <recent name="$PROJECT_DIR$/api/utils" />
     </key>
+  </component>
+  <component name="RunManager" selected="Python.selectors">
+    <configuration name="selectors" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
+      <module name="nextdoor" />
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <envs>
+        <env name="PYTHONUNBUFFERED" value="1" />
+      </envs>
+      <option name="SDK_HOME" value="" />
+      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/api/v1/user/market_place" />
+      <option name="IS_MODULE_SDK" value="true" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <option name="DEBUG_JUST_MY_CODE" value="false" />
+      <option name="RUN_TOOL" value="" />
+      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/api/v1/user/market_place/selectors.py" />
+      <option name="PARAMETERS" value="" />
+      <option name="SHOW_COMMAND_LINE" value="false" />
+      <option name="EMULATE_TERMINAL" value="false" />
+      <option name="MODULE_MODE" value="false" />
+      <option name="REDIRECT_INPUT" value="false" />
+      <option name="INPUT_FILE" value="" />
+      <method v="2" />
+    </configuration>
+    <configuration name="services" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
+      <module name="nextdoor" />
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <envs>
+        <env name="PYTHONUNBUFFERED" value="1" />
+      </envs>
+      <option name="SDK_HOME" value="" />
+      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/api/v1/user/market_place" />
+      <option name="IS_MODULE_SDK" value="true" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <option name="DEBUG_JUST_MY_CODE" value="false" />
+      <option name="RUN_TOOL" value="" />
+      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/api/v1/user/market_place/services.py" />
+      <option name="PARAMETERS" value="" />
+      <option name="SHOW_COMMAND_LINE" value="false" />
+      <option name="EMULATE_TERMINAL" value="false" />
+      <option name="MODULE_MODE" value="false" />
+      <option name="REDIRECT_INPUT" value="false" />
+      <option name="INPUT_FILE" value="" />
+      <method v="2" />
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="Python.selectors" />
+        <item itemvalue="Python.services" />
+      </list>
+    </recent_temporary>
   </component>
   <component name="SharedIndexes">
     <attachedChunks>
@@ -421,14 +477,21 @@
       <option name="project" value="LOCAL" />
       <updated>1790593665726</updated>
     </task>
-    <option name="localTasksCounter" value="43" />
+    <task id="LOCAL-00043" summary="add api market_place">
+      <option name="closed" value="true" />
+      <created>1790629105204</created>
+      <option name="number" value="00043" />
+      <option name="presentableId" value="LOCAL-00043" />
+      <option name="project" value="LOCAL" />
+      <updated>1790629105204</updated>
+    </task>
+    <option name="localTasksCounter" value="44" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="add is_block_chat and model and api red-flag" />
     <MESSAGE value="add api and edit mode feed" />
     <MESSAGE value="ready for production" />
     <MESSAGE value="add api v1_admin_building" />
@@ -453,6 +516,7 @@
     <MESSAGE value="add parking_reservatin" />
     <MESSAGE value="add field is_guest and add api park and ticket in role admin" />
     <MESSAGE value="add api show ticket and ticket_message" />
-    <option name="LAST_COMMIT_MESSAGE" value="add api show ticket and ticket_message" />
+    <MESSAGE value="add api market_place" />
+    <option name="LAST_COMMIT_MESSAGE" value="add api market_place" />
   </component>
 </project>

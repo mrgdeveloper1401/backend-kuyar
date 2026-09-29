@@ -9,6 +9,7 @@ from apps.marketplace_app.models import (
     ServiceConversation,
     ServiceMessage,
     NeighborhoodNeighbor,
+    ServiceRequest,
 )
 
 
@@ -22,7 +23,7 @@ def category_detail_selector(category_id: int):
     try:
         return get_object_or_404(LocalServiceCategory, id=category_id, is_active=True)
     except LocalServiceCategory.DoesNotExist:
-        raise ObjectNotFound()
+        raise ObjectNotFound(message="دسته بندی یافت نشد")
 
 
 def local_business_selector(neighborhood_id: int):
@@ -91,12 +92,19 @@ def message_list_selector(conversation_id: int, user_id: int):
     )
 
 
+def services_request_list_selector(business_id: int, user_id: int):
+    """نمایش درخواست های ارسال شده به کسب و کار"""
+    return ServiceRequest.objects.filter(
+        business_id=business_id, requester_user_id=user_id
+    )
+
+
 def check_business(business_id: int):
     """چک کردن این که کسب و کار وجود دارد یا خیر"""
     try:
         return get_object_or_404(LocalBusiness, id=business_id, is_active=True)
     except LocalBusiness.DoesNotExist:
-        raise ObjectNotFound()
+        raise ObjectNotFound(message="بیزینس وجود ندارد")
 
 
 def check_conversation_selector(conversation_id: int, user_id: int, business_id: int):
@@ -111,3 +119,10 @@ def check_conversation_selector(conversation_id: int, user_id: int, business_id:
         )
     except ServiceConversation.DoesNotExist:
         raise ObjectNotFound()
+
+
+def check_request_id(request_id: int):
+    try:
+        return get_object_or_404(ServiceRequest, id=request_id, is_active=True)
+    except ServiceRequest.DoesNotExist:
+        raise ObjectNotFound(message="درخواست یافت نشد")

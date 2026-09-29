@@ -51,7 +51,7 @@ class LocalBusiness(ActiveMixin, ModifyMixin, SoftDeleteMixin):
     status = models.CharField(
         max_length=20, choices=BusinessStatus.choices, default=BusinessStatus.PENDING
     )
-    rating_avg = models.DecimalField(max_digits=3, decimal_places=2, default=0)
+    rating_avg = models.FloatField(default=0)
     rating_count = models.PositiveIntegerField(default=0)
     is_top_neighborhood = models.BooleanField(default=False)
     discoverable_in_neighbors = models.BooleanField(default=False)
@@ -125,7 +125,7 @@ class ServiceRequest(ActiveMixin, ModifyMixin, SoftDeleteMixin):
         db_table = "local_service_request"
 
 
-class ScheduleProposal(ModifyMixin):
+class ScheduleProposal(ActiveMixin, ModifyMixin, SoftDeleteMixin):
     """هم تعیین زمان اولیه، هم درخواست تغییر بعدی. تا تأیید طرف مقابل اعمال نمی‌شود."""
 
     class Kind(models.TextChoices):
@@ -153,7 +153,7 @@ class ScheduleProposal(ModifyMixin):
         db_table = "local_service_schedule_proposal"
 
 
-class ServiceReview(ModifyMixin):
+class ServiceReview(ModifyMixin, ActiveMixin, SoftDeleteMixin):
     class Target(models.TextChoices):
         BUSINESS = "BUSINESS", _("به کسب‌وکار")
         RESIDENT = "RESIDENT", _("به ساکن")
@@ -170,7 +170,9 @@ class ServiceReview(ModifyMixin):
         db_table = "local_service_review"
 
 
-class NeighborhoodNeighbor(models.Model):
+class NeighborhoodNeighbor(ActiveMixin, ModifyMixin, SoftDeleteMixin):
+    """محله به محله"""
+
     neighborhood_id = models.IntegerField(db_index=True)
     neighbor_neighborhood_id = models.IntegerField(db_index=True)
 
@@ -178,7 +180,7 @@ class NeighborhoodNeighbor(models.Model):
         db_table = "neighborhood_neighbor"
 
 
-class BusinessReferral(ModifyMixin):
+class BusinessReferral(ActiveMixin, ModifyMixin, SoftDeleteMixin):
     business = models.ForeignKey(
         LocalBusiness, on_delete=models.DO_NOTHING, related_name="referrals"
     )

@@ -19,6 +19,10 @@ from api.v1.user.market_place.schemas import (
     ScheduleProposalDecisionSchema,
     ServiceReviewCreateSchema,
     BusinessReferralCreateSchema,
+    LocalBusinessCreateSchema,
+    LocalBusinessUpdateSchema,
+    NeighborhoodNeighborSchema,
+    NeighborhoodNeighborCreateSchema,
 )
 from api.v1.user.market_place.selectors import (
     category_selector,
@@ -29,6 +33,7 @@ from api.v1.user.market_place.selectors import (
     detail_local_business_selector,
     business_conversation_list_selector,
     message_list_selector,
+    services_request_list_selector,
 )
 from api.v1.user.market_place.services import (
     create_services_conversation,
@@ -40,6 +45,10 @@ from api.v1.user.market_place.services import (
     confirm_completion,
     create_service_review,
     create_business_referral,
+    create_local_business_services,
+    update_local_business_services,
+    delete_local_business_services,
+    create_neighborhood_to_neighborhood_services,
 )
 
 router = Router(tags=["market_place"])
@@ -74,6 +83,43 @@ def show_dtail_categories(request, category_id: int):
 def show_local_business(request, neighborhood_id: int):
     res = local_business_selector(neighborhood_id=neighborhood_id)
     return Status(200, res)
+
+
+@router.patch(
+    "/local_business/{local_business_id}/update",
+    response={200: LocalBusinessSchema},
+    summary="اپدیت اطلاعت بزینس",
+)
+def update_local_business(
+    request, local_business_id: int, data: LocalBusinessUpdateSchema
+):
+    user_id = extract_user_id(request)
+    res = update_local_business_services(
+        user_id=user_id, local_business_id=local_business_id, data=data
+    )
+    return Status(200, res)
+
+
+@router.delete(
+    "/local_business/{local_business_id}/delete",
+    response={204: None},
+    summary="حذف بیزینس",
+)
+def delete_local_business(request, local_business_id: int):
+    user_id = extract_user_id(request)
+    res = delete_local_business_services(
+        user_id=user_id, local_business_id=local_business_id
+    )
+    return Status(204, res)
+
+
+@router.post(
+    "/local_business", response={201: LocalBusinessSchema}, summary="ایجاد کسب و کار"
+)
+def create_local_business(request, data: LocalBusinessCreateSchema):
+    user_id = extract_user_id(request)
+    res = create_local_business_services(user_id=user_id, data=data)
+    return Status(201, res)
 
 
 @router.get(
@@ -158,7 +204,7 @@ def create_message(
 
 
 @router.get(
-    "/local_business/{local_business_id}/conversations/{conversation_id}/messages",
+    "/local_business/conversations/{conversation_id}/messages",
     response={200: List[ServiceMessageSchema]},
     summary="لیست پیام های یک مکالمه",
 )
@@ -182,17 +228,27 @@ def services_request(request, local_business_id: int, data: ServiceRequestCreate
     return Status(201, res)
 
 
+@router.get(
+    "/local_business/{local_business_id}/service_request",
+    response={200: List[ServiceRequestSchema]},
+    summary="نمایش درخواست کار برای کسب و کار",
+)
+@paginate(PageNumberPagination, page_size=20)
+def services_list_request(request, local_business_id: int):
+    user_id = extract_user_id(request)
+    res = services_request_list_selector(user_id=user_id, business_id=local_business_id)
+    return Status(200, res)
+
+
 @router.post(
     "/service_request/{request_id}/accept", response={200: ServiceRequestSchema}
 )
 def accept_request(request, request_id: int):
     user_id = extract_user_id(request)
-    return Status(
-        200,
-        decide_service_request(
-            request_id=request_id, owner_user_id=user_id, accept=True
-        ),
+    res = decide_service_request(
+        request_id=request_id, owner_user_id=user_id, accept=True
     )
+    return Status(200, res)
 
 
 @router.post(
@@ -213,6 +269,7 @@ def reject_request(request, request_id: int, data: ServiceRequestDecisionSchema)
 
 @router.post("/service_request/{request_id}/proposals", response={201: dict})
 def add_proposal(request, request_id: int, data: ScheduleProposalCreateSchema):
+    """kind --> (INITIAL, CHANGE)"""
     user_id = extract_user_id(request)
     proposal = create_schedule_proposal(
         request_id=request_id,
@@ -239,11 +296,13 @@ def proposal_decide(request, proposal_id: int, data: ScheduleProposalDecisionSch
 )
 def complete_request(request, request_id: int):
     user_id = extract_user_id(request)
-    return Status(200, confirm_completion(request_id=request_id, user_id=user_id))
+    res = confirm_completion(request_id=request_id, user_id=user_id)
+    return Status(200, res)
 
 
 @router.post("/service_request/{request_id}/reviews", response={201: dict})
 def add_review(request, request_id: int, data: ServiceReviewCreateSchema):
+    """target --> (BUSINESS, RESIDENT)"""
     user_id = extract_user_id(request)
     review = create_service_review(
         request_id=request_id,
@@ -264,3 +323,15 @@ def add_referral(request, local_business_id: int, data: BusinessReferralCreateSc
         referred_user_id=data.referred_user_id,
     )
     return Status(201, {"id": referral.id, "points_awarded": referral.points_awarded})
+
+
+@router.post(
+    "/neighbor_to_neighborhood",
+    response={201: NeighborhoodNeighborSchema},
+    summary="همسایه به همساه",
+)
+def create_neighborhood_to_neighborhood(
+    request, data: NeighborhoodNeighborCreateSchema
+):
+    res = create_neighborhood_to_neighborhood_services(data=data)
+    return Status(201, res)
