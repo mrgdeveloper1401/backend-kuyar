@@ -18,6 +18,7 @@ from api.v1.user.core.api import state_city_router
 from api.v1.user.notification.api import notification_router
 from api.v1.user.feed.apis import router as feed_router
 from api.v1.user.market_place.apis import router as market_place_router
+from api.v1.user.wallet.apis import router as wallet_router
 
 # common
 from api.utils.authentication import AuthBearer
@@ -67,6 +68,7 @@ api.add_router("/state_city/", state_city_router)
 api.add_router("/notification/", notification_router, auth=AuthBearer())
 api.add_router("/feed/", feed_router, auth=AuthBearer())
 api.add_router("/market_place/", market_place_router, auth=AuthBearer())
+api.add_router("/wallet/", wallet_router, auth=AuthBearer())
 
 # rest framework router
 urlpatterns = [
@@ -90,6 +92,7 @@ urlpatterns = [
         "v1/admin/market_place/",
         include("api.v1.admin.market_place.urls", namespace="v1_admin_market_place"),
     ),
+    path('v1/admin/payment/', include('api.v1.admin.payment.urls', namespace='v1_admin_payment')),
     path("api/schema/", SpectacularAPIView.as_view(), name="schema"),
     path(
         "api/schema/swagger-ui/",

@@ -313,5 +313,5 @@ def create_ticket(
 @paginate(PageNumberPagination, page_size=20)
 def message_ticket(request, subject_id: int):
     user_id = extract_user_id(request=request)
-    res = message_ticket_list_selector(ticket_id=subject_id, user_id=user_id)
+    res = message_ticket_list_selector(ticket_id=subject_id)
     return Status(200, res)

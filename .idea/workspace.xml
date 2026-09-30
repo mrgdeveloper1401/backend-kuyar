@@ -4,12 +4,13 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3ca307b8-8908-4450-95bb-11fd224714e9" name="Changes" comment="add api v1_admin local_business">
+    <list default="true" id="3ca307b8-8908-4450-95bb-11fd224714e9" name="Changes" comment="add api v1_admin referall, conversation, message, request, proposal">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/v1/admin/market_place/filters.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/admin/market_place/filters.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/v1/admin/market_place/serializers.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/admin/market_place/serializers.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/v1/admin/market_place/urls.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/admin/market_place/urls.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/v1/admin/market_place/views.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/admin/market_place/views.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/v1/user/building/api.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/user/building/api.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/v1/user/building/selectors.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/user/building/selectors.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/apps/marketplace_app/admin.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/marketplace_app/admin.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/apps/payment_app/admin.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/payment_app/admin.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/apps/payment_app/models.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/payment_app/models.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/base/urls.py" beforeDir="false" afterPath="$PROJECT_DIR$/base/urls.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -508,14 +509,29 @@
       <option name="project" value="LOCAL" />
       <updated>1790765782306</updated>
     </task>
-    <option name="localTasksCounter" value="47" />
+    <task id="LOCAL-00047" summary="add api v1_admin referall, conversation, message, request, proposal">
+      <option name="closed" value="true" />
+      <created>1790769889822</created>
+      <option name="number" value="00047" />
+      <option name="presentableId" value="LOCAL-00047" />
+      <option name="project" value="LOCAL" />
+      <updated>1790769889822</updated>
+    </task>
+    <task id="LOCAL-00048" summary="add api v1_admin referall, conversation, message, request, proposal">
+      <option name="closed" value="true" />
+      <created>1790769897747</created>
+      <option name="number" value="00048" />
+      <option name="presentableId" value="LOCAL-00048" />
+      <option name="project" value="LOCAL" />
+      <updated>1790769897747</updated>
+    </task>
+    <option name="localTasksCounter" value="49" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="add api v1_admin_chat" />
     <MESSAGE value="add api v1_admin_image" />
     <MESSAGE value="add api v1_admin_feed and user_notification" />
     <MESSAGE value="edit tag" />
@@ -540,6 +556,7 @@
     <MESSAGE value="add api services_request and bug_fix api user_market_place" />
     <MESSAGE value="add api v1_admin_market_place" />
     <MESSAGE value="add api v1_admin local_business" />
-    <option name="LAST_COMMIT_MESSAGE" value="add api v1_admin local_business" />
+    <MESSAGE value="add api v1_admin referall, conversation, message, request, proposal" />
+    <option name="LAST_COMMIT_MESSAGE" value="add api v1_admin referall, conversation, message, request, proposal" />
   </component>
 </project>

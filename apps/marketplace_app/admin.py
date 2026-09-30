@@ -63,6 +63,7 @@ class ServiceConversationAdmin(admin.ModelAdmin):
     list_per_page = 20
     show_full_result_count = False
     raw_id_fields = ("business",)
+    list_display_links = list_display
 
 
 # ==================== پیام‌های گفتگو ====================
