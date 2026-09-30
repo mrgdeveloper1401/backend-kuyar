@@ -86,6 +86,7 @@ urlpatterns = [
     path(
         "v1/admin/feed/", include("api.v1.admin.feed.urls", namespace="v1_admin_feed")
     ),
+    path('v1/admin/market_place/', include('api.v1.admin.market_place.urls', namespace='v1_admin_market_place')),
     path("api/schema/", SpectacularAPIView.as_view(), name="schema"),
     path(
         "api/schema/swagger-ui/",

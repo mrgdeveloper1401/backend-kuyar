@@ -4,14 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3ca307b8-8908-4450-95bb-11fd224714e9" name="Changes" comment="add api market_place">
+    <list default="true" id="3ca307b8-8908-4450-95bb-11fd224714e9" name="Changes" comment="add api services_request and bug_fix api user_market_place">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/v1/user/market_place/apis.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/user/market_place/apis.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/v1/user/market_place/schemas.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/user/market_place/schemas.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/v1/user/market_place/selectors.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/user/market_place/selectors.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/v1/user/market_place/services.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/user/market_place/services.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/marketplace_app/admin.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/marketplace_app/admin.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/marketplace_app/models.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/marketplace_app/models.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/base/urls.py" beforeDir="false" afterPath="$PROJECT_DIR$/base/urls.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -39,28 +34,28 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "ASKED_MARK_IGNORED_FILES_AS_EXCLUDED": "true",
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "Python.selectors.executor": "Debug",
-    "Python.services.executor": "Run",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "codeWithMe.voiceChat.enabledByDefault": "false",
-    "git-widget-placeholder": "master",
-    "last_opened_file_path": "/home/mg/Desktop/django-projects/nextdoor/dockerfile/base/nginx",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.jshint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.jshint": "",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "settings.editor.selected.configurable": "editor.preferences.completion.inline"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ASKED_MARK_IGNORED_FILES_AS_EXCLUDED&quot;: &quot;true&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;Python.selectors.executor&quot;: &quot;Debug&quot;,
+    &quot;Python.services.executor&quot;: &quot;Run&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
+    &quot;last_opened_file_path&quot;: &quot;/home/mg/Desktop/django-projects/nextdoor/dockerfile/base/nginx&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;editor.preferences.completion.inline&quot;
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="$PROJECT_DIR$/dockerfile/base/nginx" />
@@ -485,14 +480,21 @@
       <option name="project" value="LOCAL" />
       <updated>1790629105204</updated>
     </task>
-    <option name="localTasksCounter" value="44" />
+    <task id="LOCAL-00044" summary="add api services_request and bug_fix api user_market_place">
+      <option name="closed" value="true" />
+      <created>1790717044580</created>
+      <option name="number" value="00044" />
+      <option name="presentableId" value="LOCAL-00044" />
+      <option name="project" value="LOCAL" />
+      <updated>1790717044580</updated>
+    </task>
+    <option name="localTasksCounter" value="45" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="add api and edit mode feed" />
     <MESSAGE value="ready for production" />
     <MESSAGE value="add api v1_admin_building" />
     <MESSAGE value="add api v1_admin_chat" />
@@ -517,6 +519,7 @@
     <MESSAGE value="add field is_guest and add api park and ticket in role admin" />
     <MESSAGE value="add api show ticket and ticket_message" />
     <MESSAGE value="add api market_place" />
-    <option name="LAST_COMMIT_MESSAGE" value="add api market_place" />
+    <MESSAGE value="add api services_request and bug_fix api user_market_place" />
+    <option name="LAST_COMMIT_MESSAGE" value="add api services_request and bug_fix api user_market_place" />
   </component>
 </project>
