@@ -4,9 +4,13 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3ca307b8-8908-4450-95bb-11fd224714e9" name="Changes" comment="add api v1_admin_market_place">
+    <list default="true" id="3ca307b8-8908-4450-95bb-11fd224714e9" name="Changes" comment="add api v1_admin local_business">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/v1/admin/market_place/filters.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/admin/market_place/filters.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/v1/admin/market_place/serializers.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/admin/market_place/serializers.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/v1/admin/market_place/urls.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/admin/market_place/urls.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/api/v1/admin/market_place/views.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/admin/market_place/views.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/base/urls.py" beforeDir="false" afterPath="$PROJECT_DIR$/base/urls.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -496,14 +500,21 @@
       <option name="project" value="LOCAL" />
       <updated>1790764587812</updated>
     </task>
-    <option name="localTasksCounter" value="46" />
+    <task id="LOCAL-00046" summary="add api v1_admin local_business">
+      <option name="closed" value="true" />
+      <created>1790765782306</created>
+      <option name="number" value="00046" />
+      <option name="presentableId" value="LOCAL-00046" />
+      <option name="project" value="LOCAL" />
+      <updated>1790765782306</updated>
+    </task>
+    <option name="localTasksCounter" value="47" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="add api v1_admin_building" />
     <MESSAGE value="add api v1_admin_chat" />
     <MESSAGE value="add api v1_admin_image" />
     <MESSAGE value="add api v1_admin_feed and user_notification" />
@@ -528,6 +539,7 @@
     <MESSAGE value="add api market_place" />
     <MESSAGE value="add api services_request and bug_fix api user_market_place" />
     <MESSAGE value="add api v1_admin_market_place" />
-    <option name="LAST_COMMIT_MESSAGE" value="add api v1_admin_market_place" />
+    <MESSAGE value="add api v1_admin local_business" />
+    <option name="LAST_COMMIT_MESSAGE" value="add api v1_admin local_business" />
   </component>
 </project>

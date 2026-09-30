@@ -156,12 +156,14 @@ class NeighborhoodNeighborAdmin(admin.ModelAdmin):
 class BusinessReferralAdmin(admin.ModelAdmin):
     list_display = (
         "id",
-        "business",
+        "business_id",
         "referrer_user_id",
         "referred_user_id",
         "points_awarded",
         "created_at",
     )
-    list_filter = ("business",)
+    list_filter = ("is_active",)
+    raw_id_fields = ("business",)
     list_per_page = 20
     show_full_result_count = False
+    list_display_links = list_display
