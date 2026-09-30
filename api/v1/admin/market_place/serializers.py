@@ -7,7 +7,9 @@ from apps.marketplace_app.models import (
     ServiceMessage,
     ServiceRequest,
     ScheduleProposal,
-    ServiceReview, NeighborhoodNeighbor, BusinessReferral,
+    ServiceReview,
+    NeighborhoodNeighbor,
+    BusinessReferral,
 )
 
 
@@ -82,4 +84,6 @@ class BusinessReferralSerializer(ModelSerializer):
 
     def create(self, validated_data):
         business_id = self.context.get("business_pk")
-        return BusinessReferral.objects.create(business_id=business_id, **validated_data)
+        return BusinessReferral.objects.create(
+            business_id=business_id, **validated_data
+        )

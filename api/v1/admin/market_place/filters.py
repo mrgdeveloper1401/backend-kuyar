@@ -1,6 +1,11 @@
 from django_filters.rest_framework import FilterSet
 
-from apps.marketplace_app.models import LocalBusiness, ServiceRequest, ScheduleProposal, ServiceReview
+from apps.marketplace_app.models import (
+    LocalBusiness,
+    ServiceRequest,
+    ScheduleProposal,
+    ServiceReview,
+)
 
 
 class LocalBusinessFilter(FilterSet):
@@ -18,7 +23,7 @@ class RequestFilter(FilterSet):
 class ScheduleProposalFilter(FilterSet):
     class Meta:
         model = ScheduleProposal
-        fields = ('kind', 'status')
+        fields = ("kind", "status")
 
 
 class RequestReviewFilter(FilterSet):

@@ -9,7 +9,11 @@ from rest_framework.mixins import (
 )
 
 from api.utils.paginations import CustomPagination
-from api.v1.admin.market_place.filters import LocalBusinessFilter, RequestFilter, ScheduleProposalFilter
+from api.v1.admin.market_place.filters import (
+    LocalBusinessFilter,
+    RequestFilter,
+    ScheduleProposalFilter,
+)
 from api.v1.admin.market_place.serializers import (
     LocalCategorySerializer,
     LocalBusinessSerializer,
@@ -18,7 +22,8 @@ from api.v1.admin.market_place.serializers import (
     ServiceRequestSerializer,
     ScheduleProposalSerializer,
     ServiceReviewSerializer,
-    NeighborhoodNeighborSerializer, BusinessReferralSerializer,
+    NeighborhoodNeighborSerializer,
+    BusinessReferralSerializer,
 )
 from apps.marketplace_app.models import (
     LocalServiceCategory,
@@ -28,7 +33,8 @@ from apps.marketplace_app.models import (
     ServiceRequest,
     ScheduleProposal,
     ServiceReview,
-    NeighborhoodNeighbor, BusinessReferral,
+    NeighborhoodNeighbor,
+    BusinessReferral,
 )
 
 
@@ -96,13 +102,11 @@ class ServiceRequestViewSet(ModelViewSet):
 
     def get_queryset(self):
         business_id = self.kwargs.get("business_pk")
-        return ServiceRequest.objects.filter(business_id=business_id).order_by(
-            "-id"
-        )
+        return ServiceRequest.objects.filter(business_id=business_id).order_by("-id")
 
     def get_serializer_context(self):
         context = super().get_serializer_context()
-        context['business_id'] = self.kwargs.get("business_pk")
+        context["business_id"] = self.kwargs.get("business_pk")
         return context
 
 
@@ -115,11 +119,11 @@ class ScheduleProposalViewSet(ModelViewSet):
 
     def get_queryset(self):
         request_id = self.kwargs.get("request_pk")
-        return ScheduleProposal.objects.filter(request_id=request_id).order_by('id')
+        return ScheduleProposal.objects.filter(request_id=request_id).order_by("id")
 
     def get_serializer_context(self):
         context = super().get_serializer_context()
-        context['request_id'] = self.kwargs.get("request_pk")
+        context["request_id"] = self.kwargs.get("request_pk")
         return context
 
 
@@ -135,7 +139,7 @@ class ServiceReviewViewSet(ModelViewSet):
 
     def get_serializer_context(self):
         context = super().get_serializer_context()
-        context['request_id'] = self.kwargs.get("request_pk")
+        context["request_id"] = self.kwargs.get("request_pk")
         return context
 
 
@@ -155,9 +159,9 @@ class BusinessReferralViewSet(ModelViewSet):
 
     def get_queryset(self):
         business_id = self.kwargs.get("business_pk")
-        return BusinessReferral.objects.filter(business_id=business_id).order_by('id')
+        return BusinessReferral.objects.filter(business_id=business_id).order_by("id")
 
     def get_serializer_context(self):
         context = super().get_serializer_context()
-        context['business_id'] = self.kwargs.get("business_pk")
+        context["business_id"] = self.kwargs.get("business_pk")
         return context
