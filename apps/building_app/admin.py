@@ -16,6 +16,7 @@ from .models import (
     ParkingReservation,
     BuildingParkingSetting,
     BuildingChargePeriod,
+    UnitCharge,
 )
 
 
@@ -331,3 +332,8 @@ class BuildingChargePeriodAdmin(admin.ModelAdmin):
     list_display = ("id", "title", "due_date", "is_active", "created_at", "updated_at")
     list_display_links = list_display
     list_filter = ("is_active",)
+
+
+@admin.register(UnitCharge)
+class UnitChargeAdmin(admin.ModelAdmin):
+    pass
