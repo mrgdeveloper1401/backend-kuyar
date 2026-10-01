@@ -4,15 +4,14 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('payment_app', '0002_userwallet_delete_financialledger'),
+        ("payment_app", "0002_userwallet_delete_financialledger"),
     ]
 
     operations = [
         migrations.AlterField(
-            model_name='userwallet',
-            name='user_id',
+            model_name="userwallet",
+            name="user_id",
             field=models.BigIntegerField(db_index=True),
         ),
     ]

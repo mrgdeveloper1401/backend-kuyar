@@ -21,6 +21,8 @@ from apps.building_app.models import (
     ParkingReservation,
     SupportTicket,
     SupportTicketMessage,
+    BuildingChargePeriod,
+    UnitCharge,
 )
 from .filters import (
     NeighborhoodFilter,
@@ -28,6 +30,8 @@ from .filters import (
     BuildingMembershipFilter,
     ParkingReservationFilter,
     SupportTicketFilter,
+    BuildingChargePeriodFilter,
+    UnitChargeFilter,
 )
 from .serializers import (
     RedFlagSerializer,
@@ -39,10 +43,12 @@ from .serializers import (
     ParkingReservationSerializer,
     SupportTicketSerializer,
     SupportTicketMessageSerializer,
+    BuildingChargePeriodSerializer,
+    UnitChargeSerializer,
 )
 
 
-@extend_schema(tags=["v1_building"])
+@extend_schema(tags=["v1_admin_building"])
 class RedFlagViewSet(ModelViewSet):
     queryset = RedFlag.objects.all().order_by("-id")
     serializer_class = RedFlagSerializer
@@ -66,7 +72,7 @@ class RedFlagViewSet(ModelViewSet):
         )
 
 
-@extend_schema(tags=["v1_building"])
+@extend_schema(tags=["v1_admin_building"])
 class NeighborhoodViewSet(ModelViewSet):
     queryset = Neighborhood.objects.all().order_by("-id")
     serializer_class = NeighborhoodSerializer
@@ -75,7 +81,7 @@ class NeighborhoodViewSet(ModelViewSet):
     filterset_class = NeighborhoodFilter
 
 
-@extend_schema(tags=["v1_building"])
+@extend_schema(tags=["v1_admin_building"])
 class BuildingViewSet(ModelViewSet):
     queryset = Building.objects.all().order_by("-id")
     serializer_class = BuildingSerializer
@@ -84,7 +90,7 @@ class BuildingViewSet(ModelViewSet):
     filterset_class = BuildingFilter
 
 
-@extend_schema(tags=["v1_building"])
+@extend_schema(tags=["v1_admin_building"])
 class BuildingUnitViewSet(ModelViewSet):
     serializer_class = BuildingUnitSerializer
     permission_classes = (IsAdminUser,)
@@ -102,7 +108,7 @@ class BuildingUnitViewSet(ModelViewSet):
         return context
 
 
-@extend_schema(tags=["v1_building"])
+@extend_schema(tags=["v1_admin_building"])
 class BuildingMembershipViewSet(ModelViewSet):
     serializer_class = BuildingMembershipSerializer
     permission_classes = (IsAdminUser,)
@@ -129,7 +135,7 @@ class BuildingMembershipViewSet(ModelViewSet):
         serializer.save()
 
 
-@extend_schema(tags=["v1_building"])
+@extend_schema(tags=["v1_admin_building"])
 class ParkingSettingViewSet(ModelViewSet):
     permission_classes = (IsAdminUser,)
     serializer_class = ParkingSettingSerializer
@@ -145,7 +151,7 @@ class ParkingSettingViewSet(ModelViewSet):
         return context
 
 
-@extend_schema(tags=["v1_building"])
+@extend_schema(tags=["v1_admin_building"])
 class ParkingReservationViewSet(
     ListModelMixin,
     RetrieveModelMixin,
@@ -168,7 +174,7 @@ class ParkingReservationViewSet(
         return context
 
 
-@extend_schema(tags=["v1_building"])
+@extend_schema(tags=["v1_admin_building"])
 class SupportTicketViewSet(ListModelMixin, RetrieveModelMixin, GenericViewSet):
     permission_classes = (IsAdminUser,)
     pagination_class = CustomPagination
@@ -177,7 +183,7 @@ class SupportTicketViewSet(ListModelMixin, RetrieveModelMixin, GenericViewSet):
     serializer_class = SupportTicketSerializer
 
 
-@extend_schema(tags=["v1_building"])
+@extend_schema(tags=["v1_admin_building"])
 class SupportTicketMessageViewSet(ModelViewSet):
     permission_classes = (IsAdminUser,)
     serializer_class = SupportTicketMessageSerializer
@@ -190,4 +196,30 @@ class SupportTicketMessageViewSet(ModelViewSet):
     def get_serializer_context(self):
         context = super().get_serializer_context()
         context["ticket_id"] = self.kwargs.get("support_ticket_pk")
+        return context
+
+
+@extend_schema(tags=["v1_admin_building"])
+class BuildingChargePeriodViewSet(ModelViewSet):
+    serializer_class = BuildingChargePeriodSerializer
+    permission_classes = (IsAdminUser,)
+    queryset = BuildingChargePeriod.objects.order_by("-id")
+    pagination_class = CustomPagination
+    filterset_class = BuildingChargePeriodFilter
+
+
+@extend_schema(tags=["v1_admin_building"])
+class UnitChargeViewSet(ModelViewSet):
+    serializer_class = UnitChargeSerializer
+    permission_classes = (IsAdminUser,)
+    filterset_class = UnitChargeFilter
+    pagination_class = CustomPagination
+
+    def get_queryset(self):
+        period_id = self.kwargs.get("period_pk")
+        return UnitCharge.objects.filter(period_id=period_id)
+
+    def get_serializer_context(self):
+        context = super().get_serializer_context()
+        context["period_id"] = self.kwargs.get("period_pk")
         return context

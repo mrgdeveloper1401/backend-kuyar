@@ -21,6 +21,7 @@ from apps.building_app.models import (
     SupportTicket,
     ParkingReservation,
     SupportTicketMessage,
+    UnitCharge,
 )
 
 
@@ -272,3 +273,8 @@ def subject_ticket_list_selector(*, unit_id: int, user_id: int):
 def message_ticket_list_selector(*, ticket_id: int):
     """نمایش پیام های تیکت"""
     return SupportTicketMessage.objects.filter(ticket_id=ticket_id)
+
+
+def unit_charge_selector(*, unit_id: int):
+    """نمایش قبض های هر واحد"""
+    return UnitCharge.objects.filter(unit_id=unit_id)

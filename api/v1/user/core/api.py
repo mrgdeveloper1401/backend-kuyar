@@ -2,18 +2,20 @@
 
 from typing import List
 
-from ninja import Router, Status
+from ninja import Router, Status, UploadedFile
 
-from .schemas import CitySchema, StateSchema
+from .schemas import CitySchema, StateSchema, UploadImageSchema
 from .selectors import (
     get_cities_by_state_service,
     get_states_selector,
 )
+from .services import upload_image_services
+from ..auth.api import extract_user_id
 
-state_city_router = Router(tags=["state_city"])
+router = Router(tags=["state_city"])
 
 
-@state_city_router.get(
+@router.get(
     "/states",
     response=List[StateSchema],
 )
@@ -22,10 +24,21 @@ def get_states(request):
     return Status(200, states)
 
 
-@state_city_router.get(
+@router.get(
     "/states/{state_id}/cities",
     response=List[CitySchema],
 )
 def get_cities_by_state(request, state_id: int):
     result = get_cities_by_state_service(state_id=state_id)
     return Status(200, result)
+
+
+@router.post(
+    "/upload_image",
+    response={201: UploadImageSchema},
+    summary="Upload Image",
+)
+def upload_image(request, image: UploadedFile):
+    user_id = extract_user_id(request)
+    res = upload_image_services(user_id=user_id, image=image)
+    return Status(201, res)

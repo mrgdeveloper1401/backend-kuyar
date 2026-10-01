@@ -1,5 +1,5 @@
 from drf_spectacular.utils import extend_schema_field
-from rest_framework.exceptions import ValidationError
+from rest_framework.exceptions import ValidationError, NotFound
 from rest_framework.fields import SerializerMethodField, DateTimeField
 from rest_framework.serializers import ModelSerializer
 
@@ -13,6 +13,8 @@ from apps.building_app.models import (
     ParkingReservation,
     SupportTicket,
     SupportTicketMessage,
+    BuildingChargePeriod,
+    UnitCharge,
 )
 
 
@@ -121,3 +123,26 @@ class SupportTicketMessageSerializer(ModelSerializer):
         return SupportTicketMessage.objects.create(
             ticket_id=ticket_id, author_user_id=author_user_id, **validated_data
         )
+
+
+class BuildingChargePeriodSerializer(ModelSerializer):
+    class Meta:
+        model = BuildingChargePeriod
+        exclude = ("is_deleted", "deleted_at")
+
+
+class UnitChargeSerializer(ModelSerializer):
+    class Meta:
+        model = UnitCharge
+        exclude = ("is_deleted", "deleted_at")
+        read_only_fields = ("period",)
+
+    def create(self, validated_data):
+        period_id = self.context.get("period_id")
+
+        if not BuildingChargePeriod.objects.filter(
+            id=period_id, is_active=True
+        ).exists():
+            raise NotFound()
+
+        return UnitCharge.objects.create(period_id=period_id, **validated_data)

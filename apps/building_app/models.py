@@ -11,18 +11,11 @@ class ParkingSpotKind(models.TextChoices):
     GUEST = "GUEST", _("پارکینگ مهمان")
 
 
-class ParkingQuotaRequestStatus(models.TextChoices):
-    PENDING = "PENDING", _("در انتظار مدیر")
-    APPROVED = "APPROVED", _("تایید مدیر")
-    REJECTED = "REJECTED", _("رد مدیر")
-    ESCALATED = "ESCALATED", _("ارجاع به پشتیبانی")
-
-
-class SupportTicketCategory(models.TextChoices):
-    PARKING_QUOTA = "PARKING_QUOTA", _("اعتراض به تعداد پارکینگ")
-    PARKING_RESERVATION = "PARKING_RESERVATION", _("اعتراض به رزرو")
-    PARKING_ISSUE = "PARKING_ISSUE", _("مشکل جایگاه پارک")
-    OTHER = "OTHER", _("سایر")
+class UnitChargeStatus(models.TextChoices):
+    UNPAID = "UNPAID", _("پرداخت نشده")
+    PARTIAL = "PARTIAL", _("پرداخت ناقص")
+    PAID = "PAID", _("پرداخت شده")
+    WAIVED = "WAIVED", _("بخشوده")
 
 
 class SupportTicketStatus(models.TextChoices):
@@ -31,14 +24,6 @@ class SupportTicketStatus(models.TextChoices):
     WAITING_USER = "WAITING_USER", _("منتظر کاربر")
     RESOLVED = "RESOLVED", _("حل شده")
     CLOSED = "CLOSED", _("بسته")
-
-
-class ParkingIssueChoices(models.TextChoices):
-    BAD_PARKING = "BAD_PARKING", _("بد پارک کرده")
-    OIL_LEAK = "OIL_LEAK", _("روغن‌ریزی خودرو")
-    BLOCKING = "BLOCKING", _("سد معبر / خروج")
-    WRONG_SPOT = "WRONG_SPOT", _("پارک در جایگاه دیگران")
-    OTHER = "OTHER", _("سایر")
 
 
 class ReservationStatus(models.TextChoices):
@@ -81,6 +66,11 @@ class SeverityChoices(models.IntegerChoices):
     MEDIUM = 2, _("متوسط")
     HIGH = 3, _("زیاد")
     CRITICAL = 4, _("بحرانی")
+
+
+class BuildingPeriodChoices(models.TextChoices):
+    MONTH = "month", _("ماهانه")
+    YEAR = "year", _("سالانه")
 
 
 class RedFlag(ModifyMixin, SoftDeleteMixin):
@@ -355,3 +345,38 @@ class SupportTicketMessage(ModifyMixin, SoftDeleteMixin, ActiveMixin):
         db_table = "support_ticket_message"
         verbose_name = _("پیام تیکت")
         verbose_name_plural = _("پیام‌های تیکت")
+
+
+class BuildingChargePeriod(ModifyMixin, SoftDeleteMixin, ActiveMixin):
+    title = models.CharField(max_length=120)
+    due_date = models.DateField()
+    period_type = models.CharField(
+        max_length=10,
+        choices=BuildingPeriodChoices.choices,
+        default=BuildingPeriodChoices.MONTH,
+    )
+    notes = models.TextField(blank=True, default="")
+
+    class Meta:
+        db_table = "building_charge_period"
+        verbose_name = _("دوره های شارژ ساختمان")
+        verbose_name_plural = _("دوره های شارژ ساختمان")
+
+
+class UnitCharge(ModifyMixin, SoftDeleteMixin, ActiveMixin):
+    period = models.ForeignKey(
+        BuildingChargePeriod, on_delete=models.DO_NOTHING, related_name="unit_charges"
+    )
+    unit_id = models.BigIntegerField(db_index=True)
+    billed_user_id = models.BigIntegerField(
+        db_index=True, help_text=_("ساکنی که باید بپردازد")
+    )
+    amount = models.FloatField(default=0, db_default=0)
+    paid_amount = models.FloatField(default=0, db_default=0)
+    status = models.CharField(
+        max_length=20, choices=UnitChargeStatus.choices, default=UnitChargeStatus.UNPAID
+    )
+    paid_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        db_table = "unit_charge"

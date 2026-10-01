@@ -22,6 +22,7 @@ from .schema import (
     SupportTicketMessageCreateSchema,
     ParkingReservationOutSchema,
     ParkingReservationCreateSchema,
+    UnitChargeSchema,
 )
 from .selectors import (
     get_building_by_id,
@@ -34,6 +35,7 @@ from .selectors import (
     parking_reservation_services,
     subject_ticket_list_selector,
     message_ticket_list_selector,
+    unit_charge_selector,
 )
 from .services import (
     create_building_service,
@@ -157,6 +159,17 @@ def get_building(request, building_id: int):
 def list_building_units(request, building_id: int):
     units = list_building_units_selector(building_id=building_id)
     return Status(200, units)
+
+
+@building_router.get(
+    "/units/{unit_id}/receipt",
+    response={200: List[UnitChargeSchema]},
+    summary="نمایش قبض های واحد",
+)
+@paginate(PageNumberPagination, page_size=20)
+def unit_receipt(request, unit_id: int):
+    res = unit_charge_selector(unit_id=unit_id)
+    return Status(200, res)
 
 
 @building_router.post(

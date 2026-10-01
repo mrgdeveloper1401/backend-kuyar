@@ -15,6 +15,7 @@ from .models import (
     SupportTicket,
     ParkingReservation,
     BuildingParkingSetting,
+    BuildingChargePeriod,
 )
 
 
@@ -319,5 +320,14 @@ class SupportTicketMessageAdmin(admin.ModelAdmin):
     list_per_page = 30
     raw_id_fields = ("ticket",)
     list_display = ("id", "ticket_id", "author_user_id", "created_at")
+    list_display_links = list_display
+    list_filter = ("is_active",)
+
+
+@admin.register(BuildingChargePeriod)
+class BuildingChargePeriodAdmin(admin.ModelAdmin):
+    list_per_page = 30
+    show_full_result_count = False
+    list_display = ("id", "title", "due_date", "is_active", "created_at", "updated_at")
     list_display_links = list_display
     list_filter = ("is_active",)

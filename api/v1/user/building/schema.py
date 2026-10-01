@@ -13,6 +13,7 @@ from apps.building_app.models import (
     SupportTicket,
     SupportTicketMessage,
     ParkingReservation,
+    UnitCharge,
 )
 
 
@@ -201,3 +202,9 @@ class ParkingReservationOutSchema(ModelSchema):
     @staticmethod
     def resolve_ends_at(obj):
         return obj.period.upper
+
+
+class UnitChargeSchema(ModelSchema):
+    class Meta:
+        model = UnitCharge
+        exclude = ("is_deleted", "deleted_at")
