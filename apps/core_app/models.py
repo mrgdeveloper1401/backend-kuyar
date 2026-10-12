@@ -148,3 +148,13 @@ class Image(ModifyMixin, ActiveMixin, SoftDeleteMixin):
 
     class Meta:
         db_table = "image"
+
+
+class SiteMap(ModifyMixin, ActiveMixin, SoftDeleteMixin):
+    slug_text = models.TextField()
+    changefreq = models.CharField(max_length=255)
+    priority = models.CharField(max_length=255)
+    last_modified = models.DateTimeField()
+
+    class Meta:
+        db_table = 'site_map'

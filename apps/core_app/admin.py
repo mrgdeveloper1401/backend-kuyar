@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from .models import State, City, Image
+from .models import State, City, Image, SiteMap
 
 
 @admin.register(State)
@@ -28,3 +28,12 @@ class ImageAdmin(admin.ModelAdmin):
     list_filter = ("created_at", "updated_at")
     list_display_links = list_display
     readonly_fields = ("converted_image",)
+
+
+@admin.register(SiteMap)
+class SiteMapAdmin(admin.ModelAdmin):
+    list_display = ("id", "priority", "last_modified", "created_at", 'updated_at', 'is_active')
+    list_display_links = list_display
+    list_per_page = 30
+    show_full_result_count = False
+    list_filter = ("is_active",)

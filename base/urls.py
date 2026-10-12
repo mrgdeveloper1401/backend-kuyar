@@ -64,7 +64,7 @@ register_exception_handlers(api)
 # ninja api router
 api.add_router("/auth/", auth_router)  # auth router
 api.add_router("/building/", building_router, auth=AuthBearer())
-api.add_router("/state_city/", core_router)
+api.add_router("/core/", core_router)
 api.add_router("/notification/", notification_router, auth=AuthBearer())
 api.add_router("/feed/", feed_router, auth=AuthBearer())
 api.add_router("/market_place/", market_place_router, auth=AuthBearer())

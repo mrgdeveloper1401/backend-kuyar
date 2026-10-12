@@ -2,7 +2,7 @@
 
 from ninja import Schema, ModelSchema
 
-from apps.core_app.models import Image
+from apps.core_app.models import Image, SiteMap
 
 
 class StateSchema(Schema):
@@ -20,3 +20,9 @@ class UploadImageSchema(ModelSchema):
     class Meta:
         model = Image
         fields = ("image", "id")
+
+
+class SiteMapSchema(ModelSchema):
+    class Meta:
+        model = SiteMap
+        exclude = ("is_deleted", "deleted_at")

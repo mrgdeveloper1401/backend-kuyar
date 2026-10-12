@@ -4,15 +4,15 @@ from typing import List
 
 from ninja import Router, Status, UploadedFile
 
-from .schemas import CitySchema, StateSchema, UploadImageSchema
+from .schemas import CitySchema, StateSchema, UploadImageSchema, SiteMapSchema
 from .selectors import (
     get_cities_by_state_service,
-    get_states_selector,
+    get_states_selector, site_map_selector,
 )
 from .services import upload_image_services
 from ..auth.api import extract_user_id
 
-router = Router(tags=["state_city"])
+router = Router(tags=["v1_user_core"])
 
 
 @router.get(
@@ -42,3 +42,13 @@ def upload_image(request, image: UploadedFile):
     user_id = extract_user_id(request)
     res = upload_image_services(user_id=user_id, image=image)
     return Status(201, res)
+
+
+@router.get(
+    "/site_map",
+    response={200: List[SiteMapSchema]},
+)
+def site_map(request):
+    # TODO, use caching
+    res = site_map_selector()
+    return Status(200, res)

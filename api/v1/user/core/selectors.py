@@ -5,7 +5,7 @@ from typing import List
 from django.core.cache import cache
 from ninja.errors import HttpError
 
-from apps.core_app.models import State, City
+from apps.core_app.models import State, City, SiteMap
 from .schemas import CitySchema, StateSchema
 
 
@@ -64,3 +64,8 @@ def get_cities_by_state_service(
     cache.set(cache_key, cities)
 
     return cities
+
+
+def site_map_selector():
+    """site map queryset"""
+    return SiteMap.objects.filter(is_active=True).defer("is_deleted", 'deleted_at')
