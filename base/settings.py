@@ -418,10 +418,15 @@ if USE_DJ_FILTER:
     )
 
 USE_CORS = config("USE_CORS", cast=bool, default=True)
+USE_DEV_LOCAL = config("USE_DEV_LOCAL", cast=bool, default=True)
 if USE_CORS:
     INSTALLED_APPS.append("corsheaders")
     MIDDLEWARE.insert(0, "corsheaders.middleware.CorsMiddleware")
     CORS_ALLOWED_ORIGINS = config("CORS_ALLOWED_ORIGINS", cast=Csv(), default=None)
+
+    if USE_DEV_LOCAL:
+        CORS_ALLOWED_ORIGINS.append("http://localhost:3000")
+
 
 USE_SECURE_HEADER = config("USE_SECURE_HEADER", cast=bool, default=True)
 if USE_SECURE_HEADER:

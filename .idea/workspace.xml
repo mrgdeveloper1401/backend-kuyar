@@ -4,7 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3ca307b8-8908-4450-95bb-11fd224714e9" name="Changes" comment="add wallet and transaction" />
+    <list default="true" id="3ca307b8-8908-4450-95bb-11fd224714e9" name="Changes" comment="add admin unit_charge">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -132,14 +134,6 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1787515495269</updated>
-    </task>
-    <task id="LOCAL-00002" summary="add other model and add api building">
-      <option name="closed" value="true" />
-      <created>1788122494532</created>
-      <option name="number" value="00002" />
-      <option name="presentableId" value="LOCAL-00002" />
-      <option name="project" value="LOCAL" />
-      <updated>1788122494532</updated>
     </task>
     <task id="LOCAL-00003" summary="add api state_city and notification">
       <option name="closed" value="true" />
@@ -525,14 +519,21 @@
       <option name="project" value="LOCAL" />
       <updated>1790886819009</updated>
     </task>
-    <option name="localTasksCounter" value="51" />
+    <task id="LOCAL-00051" summary="add admin unit_charge">
+      <option name="closed" value="true" />
+      <created>1790887804065</created>
+      <option name="number" value="00051" />
+      <option name="presentableId" value="LOCAL-00051" />
+      <option name="project" value="LOCAL" />
+      <updated>1790887804066</updated>
+    </task>
+    <option name="localTasksCounter" value="52" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="edit tag" />
     <MESSAGE value="add django production Dockerfile" />
     <MESSAGE value="edit mound" />
     <MESSAGE value="edit env POSTGRES_NAME into POSTGRES_DB" />
@@ -557,6 +558,7 @@
     <MESSAGE value="add api v1_admin referall, conversation, message, request, proposal" />
     <MESSAGE value="add api user_wallet" />
     <MESSAGE value="add wallet and transaction" />
-    <option name="LAST_COMMIT_MESSAGE" value="add wallet and transaction" />
+    <MESSAGE value="add admin unit_charge" />
+    <option name="LAST_COMMIT_MESSAGE" value="add admin unit_charge" />
   </component>
 </project>
