@@ -433,7 +433,7 @@ if USE_CORS:
 USE_SECURE_HEADER = config("USE_SECURE_HEADER", cast=bool, default=True)
 if USE_SECURE_HEADER:
     # Https/ssl settings
-    SECURE_SSL_REDIRECT = True  # redirect http request into https request
+    SECURE_SSL_REDIRECT = False  # redirect http request into https request
     USE_X_FORWARDED_HOST = True  # use header x-forwarded-host
     USE_X_FORWARDED_PORT = True  # use header x-forwarded-port
 
