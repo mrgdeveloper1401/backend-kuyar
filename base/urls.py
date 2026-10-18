@@ -104,8 +104,8 @@ urlpatterns = [
     ),
 ]
 
-# all project url path
-urlpatterns = [path("admin/", admin.site.urls), path("v1/", api.urls)] + urlpatterns
+# v1 project url path
+urlpatterns = [path("admin/", admin.site.urls), path("api/v1/", api.urls)] + urlpatterns
 
 # debug toolbar url
 USE_DEBUG_TOOLBAR = config("USE_DEBUG_TOOLBAR", cast=bool, default=True)
