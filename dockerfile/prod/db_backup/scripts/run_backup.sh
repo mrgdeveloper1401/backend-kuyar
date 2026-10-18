@@ -4,7 +4,7 @@ set -eu
 
 DB_NAME="${POSTGRES_DB}"
 DB_USER="${POSTGRES_USER}"
-DB_HOST="${POSTGRES_HOST}"
+DB_HOST="${POSTGRES_HOST:postgres}"
 BACKUP_DIR="/backups/db"
 DATE="$(date +%Y-%m-%d_%H-%M-%S)"
 BACKUP_FILE="${BACKUP_DIR}/backup_${DATE}.dump"

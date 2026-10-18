@@ -109,7 +109,9 @@ DATABASES = {
         "PASSWORD": config("DB_PASSWORD", default="postgres"),
         "HOST": config("DB_HOST", default="localhost"),
         "PORT": config("DB_PORT", default=6432, cast=int),
-        "OPTIONS": {"connect_timeout": config("CONNECT_TIMEOUT", cast=int, default=5)},
+        "CONN_MAX_AGE": config("CONN_MAX_AGE", default=60, cast=int),
+        "CONN_HEALTH_CHECKS": config("CONN_HEALTH_CHECKS", cast=bool, default=True),
+        "OPTIONS": {"connect_timeout": config("POSTDB_CONNECT_TIMEOUT", cast=int, default=5)},
     },
 }
 
@@ -229,7 +231,7 @@ CELERY_TASK_IGNORE_RESULT = config("CELERY_TASK_IGNORE_RESULT", cast=bool, defau
 CELERY_WORKER_PREFETCH_MULTIPLIER = config(
     "CELERY_WORKER_PREFETCH_MULTIPLIER", cast=int, default=1
 )
-CELERY_WORKER_CONCURRENCY = config("CELERY_WORKER_CONCURRENCY", cast=int, default=6)
+CELERY_WORKER_CONCURRENCY = config("CELERY_WORKER_CONCURRENCY", cast=int, default=4)
 
 # تعداد دفعاتی است که Celery هنگام قطع بودن یا در دسترس نبودن Broker (اینجا Redis) برای اتصال مجدد تلاش می‌کند.
 CELERY_BROKER_CONNECTION_MAX_RETRIES = config(
@@ -387,8 +389,8 @@ if USE_DRF_SPECTACULAR:
     INSTALLED_APPS.extend(lst)
     REST_FRAMEWORK["DEFAULT_SCHEMA_CLASS"] = "drf_spectacular.openapi.AutoSchema"
     SPECTACULAR_SETTINGS = {
-        "TITLE": "Your Project API",
-        "DESCRIPTION": "Your project description",
+        "TITLE": "kuyar",
+        "DESCRIPTION": "kuyar",
         "VERSION": "1.0.0",
         "SERVE_INCLUDE_SCHEMA": False,
         "SWAGGER_UI_DIST": "SIDECAR",  # shorthand to use the sidecar instead

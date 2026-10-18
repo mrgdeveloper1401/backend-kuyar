@@ -4,17 +4,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3ca307b8-8908-4450-95bb-11fd224714e9" name="Changes" comment="add dev cors">
+    <list default="true" id="3ca307b8-8908-4450-95bb-11fd224714e9" name="Changes" comment="add api user and admin site_map">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/v1/admin/core/serializers.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/admin/core/serializers.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/v1/admin/core/urls.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/admin/core/urls.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/v1/admin/core/views.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/admin/core/views.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/v1/user/core/api.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/user/core/api.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/v1/user/core/schemas.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/user/core/schemas.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/v1/user/core/selectors.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/user/core/selectors.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/core_app/admin.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/core_app/admin.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/core_app/models.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/core_app/models.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/base/urls.py" beforeDir="false" afterPath="$PROJECT_DIR$/base/urls.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/base/settings.py" beforeDir="false" afterPath="$PROJECT_DIR$/base/settings.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/docker-compose.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/docker-compose.yaml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -143,14 +136,6 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1787515495269</updated>
-    </task>
-    <task id="LOCAL-00004" summary="add model user_verify and update transaction services">
-      <option name="closed" value="true" />
-      <created>1789131847870</created>
-      <option name="number" value="00004" />
-      <option name="presentableId" value="LOCAL-00004" />
-      <option name="project" value="LOCAL" />
-      <updated>1789131847870</updated>
     </task>
     <task id="LOCAL-00005" summary="add send_otp and edit api">
       <option name="closed" value="true" />
@@ -536,14 +521,21 @@
       <option name="project" value="LOCAL" />
       <updated>1791831020325</updated>
     </task>
-    <option name="localTasksCounter" value="53" />
+    <task id="LOCAL-00053" summary="add api user and admin site_map">
+      <option name="closed" value="true" />
+      <created>1791832622907</created>
+      <option name="number" value="00053" />
+      <option name="presentableId" value="LOCAL-00053" />
+      <option name="project" value="LOCAL" />
+      <updated>1791832622907</updated>
+    </task>
+    <option name="localTasksCounter" value="54" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="edit mound" />
     <MESSAGE value="edit env POSTGRES_NAME into POSTGRES_DB" />
     <MESSAGE value="add env" />
     <MESSAGE value="add django-storages" />
@@ -568,6 +560,7 @@
     <MESSAGE value="add wallet and transaction" />
     <MESSAGE value="add admin unit_charge" />
     <MESSAGE value="add dev cors" />
-    <option name="LAST_COMMIT_MESSAGE" value="add dev cors" />
+    <MESSAGE value="add api user and admin site_map" />
+    <option name="LAST_COMMIT_MESSAGE" value="add api user and admin site_map" />
   </component>
 </project>

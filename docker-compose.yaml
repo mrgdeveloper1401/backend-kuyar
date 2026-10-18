@@ -15,6 +15,7 @@ services:
       retries: 2
       start_period: 10s
       timeout: 5s
+    mem_limit: 1024m
 
   redis:
     container_name: redis
@@ -25,7 +26,6 @@ services:
       --loglevel warning
       --appendonly no
       --save ""
-      --maxmemory 2048mb
       --maxmemory-policy allkeys-lru
       --tcp-keepalive 60
     expose:
@@ -36,6 +36,7 @@ services:
       retries: 2
       start_period: 10s
       timeout: 5s
+    mem_limit: 300m
 
   app:
     container_name: django
@@ -55,6 +56,7 @@ services:
         condition: service_started
       redis:
         condition: service_healthy
+    mem_limit: 1024m
 
   nginx:
     container_name: nginx
@@ -77,6 +79,7 @@ services:
       - static_files:/var/www/static
       - /etc/letsencrypt:/etc/letsencrypt:ro
       - /etc/ssl:/etc/ssl:ro
+    mem_limit: 300m
 
   nextjs:
     container_name: nextjs
@@ -88,6 +91,7 @@ services:
       app:
         condition: service_started
     env_file: "env_folder/nextjs.env"
+    mem_limit: 1024m
 
   bouncer:
     container_name: bouncer
@@ -99,6 +103,7 @@ services:
     depends_on:
       db:
         condition: service_healthy
+    mem_limit: 200m
 
   celery:
     container_name: celery
@@ -112,6 +117,7 @@ services:
     depends_on:
       app:
         condition: service_started
+    mem_limit: 1024m
 
   flower:
     container_name: flower
@@ -125,6 +131,7 @@ services:
     depends_on:
       celery:
         condition: service_started
+    mem_limit: 500m
 
   backup_db:
     container_name: olfati_backup_db
