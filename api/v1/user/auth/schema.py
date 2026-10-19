@@ -116,3 +116,15 @@ class TokenPayloadSchema(Schema):
 
 class TokenSchema(Schema):
     token: str
+
+
+class UserOutSchema(Schema):
+    id: int
+    phone: str
+    username: str
+    email: Optional[str] = None
+    first_name: Optional[str] = None
+    last_name: Optional[str] = None
+    role: str
+    is_verified: bool
+    is_staff: bool

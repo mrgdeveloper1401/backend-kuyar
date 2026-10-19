@@ -19,6 +19,7 @@ from api.v1.user.auth.schema import (
     TokenPayloadSchema,
     TokenSchema,
     UserVerifyCreateSchema,
+    UserOutSchema,
 )
 from api.v1.user.auth.seclectors import user_token_verify_selector
 from api.v1.user.auth.services import (
@@ -166,3 +167,12 @@ def user_verify(request, data: UserVerifyCreateSchema):
 def check_token_verify(request: HttpRequest, data: TokenSchema):
     result = user_token_verify_selector(token=data.token)
     return Status(200, result)
+
+@auth_router.get(
+    "/me",
+    response={200: UserOutSchema},
+    auth=AuthBearer(),
+)
+def get_current_user(request):
+    user = request.auth
+    return Status(200, user)
