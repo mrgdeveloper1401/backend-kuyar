@@ -128,3 +128,10 @@ class UserOutSchema(Schema):
     role: str
     is_verified: bool
     is_staff: bool
+
+
+class RefreshInputSchema(Schema):
+    refresh: str
+
+class TokenOutputSchema(Schema):
+    access: str

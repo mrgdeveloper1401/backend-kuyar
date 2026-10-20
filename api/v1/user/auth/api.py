@@ -1,5 +1,6 @@
 # api/v1/user/user/route.py
 from django.http import HttpRequest
+from ninja.errors import HttpError
 from ninja.throttling import AnonRateThrottle, AuthRateThrottle
 
 from ninja import Router, Status
@@ -20,6 +21,8 @@ from api.v1.user.auth.schema import (
     TokenSchema,
     UserVerifyCreateSchema,
     UserOutSchema,
+    TokenOutputSchema,
+    RefreshInputSchema,
 )
 from api.v1.user.auth.seclectors import user_token_verify_selector
 from api.v1.user.auth.services import (
@@ -34,7 +37,7 @@ from api.v1.user.auth.services import (
     user_verify_services,
 )
 from api.utils.authentication import AuthBearer
-from api.utils.token import build_token_response
+from api.utils.token import build_token_response, generate_access_token_by_refresh
 
 auth_router = Router(tags=["auth"])
 
@@ -176,3 +179,11 @@ def check_token_verify(request: HttpRequest, data: TokenSchema):
 def get_current_user(request):
     user = request.auth
     return Status(200, user)
+
+@auth_router.post('/token/refresh', response={200: TokenOutputSchema})
+def refresh_token_endpoint(request, data: RefreshInputSchema):
+    try:
+        token = generate_access_token_by_refresh(data.refresh)
+        return Status(200, token)
+    except ValueError as e:
+        raise HttpError(401, str(e))

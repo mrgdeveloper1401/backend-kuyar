@@ -1,5 +1,6 @@
 # api/utils/token.py
 from django.utils import timezone
+from rest_framework_simplejwt.exceptions import TokenError, InvalidToken
 from rest_framework_simplejwt.tokens import RefreshToken
 
 from apps.auth_app.models import User
@@ -22,3 +23,13 @@ def build_token_response(user: User) -> dict:
             "is_staff": user.is_staff,
         },
     }
+
+def generate_access_token_by_refresh(refresh_token_str: str) -> dict[str, str]:
+    try:
+        refresh = RefreshToken(refresh_token_str)
+        new_access_token = str(refresh.access_token)
+        return {
+            "access": new_access_token,
+        }
+    except (TokenError, InvalidToken) as e:
+        raise ValueError(f"توکن نامعتبر یا منقضی شده است: {str(e)}")
