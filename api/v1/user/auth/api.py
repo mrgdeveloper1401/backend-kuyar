@@ -88,7 +88,7 @@ def login_user(request, data: LoginSchema):
 @auth_router.post(
     "/request_otp_phone/",
     response={200: RequestOtpPhoneResponse},
-    throttle=AnonRateThrottle("101/h"),
+    throttle=AnonRateThrottle("10/h"),
 )
 def request_otp_phone(request, data: RequestOtpPhone):
     otp_time = request_otp(otp_type=data.otp_type, phone=data.phone)
@@ -171,6 +171,7 @@ def check_token_verify(request: HttpRequest, data: TokenSchema):
     result = user_token_verify_selector(token=data.token)
     return Status(200, result)
 
+
 @auth_router.get(
     "/me",
     response={200: UserOutSchema},
@@ -180,7 +181,8 @@ def get_current_user(request):
     user = request.auth
     return Status(200, user)
 
-@auth_router.post('/token/refresh', response={200: TokenOutputSchema})
+
+@auth_router.post("/token/refresh", response={200: TokenOutputSchema})
 def refresh_token_endpoint(request, data: RefreshInputSchema):
     try:
         token = generate_access_token_by_refresh(data.refresh)

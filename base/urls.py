@@ -73,20 +73,24 @@ api.add_router("/wallet/", wallet_router, auth=AuthBearer())
 # rest framework router
 urlpatterns = [
     path(
-        "api/v1/admin/auth/", include("api.v1.admin.auth.urls", namespace="v1_admin_auth")
+        "api/v1/admin/auth/",
+        include("api.v1.admin.auth.urls", namespace="v1_admin_auth"),
     ),
     path(
         "api/v1/admin/building/",
         include("api.v1.admin.building.urls", namespace="v1_admin_building"),
     ),
     path(
-        "api/v1/admin/chat/", include("api.v1.admin.chat.urls", namespace="v1_admin_chat")
+        "api/v1/admin/chat/",
+        include("api.v1.admin.chat.urls", namespace="v1_admin_chat"),
     ),
     path(
-        "api/v1/admin/core/", include("api.v1.admin.core.urls", namespace="v1_admin_core")
+        "api/v1/admin/core/",
+        include("api.v1.admin.core.urls", namespace="v1_admin_core"),
     ),
     path(
-        "api/v1/admin/feed/", include("api.v1.admin.feed.urls", namespace="v1_admin_feed")
+        "api/v1/admin/feed/",
+        include("api.v1.admin.feed.urls", namespace="v1_admin_feed"),
     ),
     path(
         "api/v1/admin/market_place/",

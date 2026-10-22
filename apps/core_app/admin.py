@@ -32,7 +32,14 @@ class ImageAdmin(admin.ModelAdmin):
 
 @admin.register(SiteMap)
 class SiteMapAdmin(admin.ModelAdmin):
-    list_display = ("id", "priority", "last_modified", "created_at", 'updated_at', 'is_active')
+    list_display = (
+        "id",
+        "priority",
+        "last_modified",
+        "created_at",
+        "updated_at",
+        "is_active",
+    )
     list_display_links = list_display
     list_per_page = 30
     show_full_result_count = False

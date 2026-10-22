@@ -4,28 +4,35 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('core_app', '0001_initial'),
+        ("core_app", "0001_initial"),
     ]
 
     operations = [
         migrations.CreateModel(
-            name='SiteMap',
+            name="SiteMap",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('is_active', models.BooleanField(default=True)),
-                ('is_deleted', models.BooleanField(default=False, editable=False)),
-                ('deleted_at', models.DateTimeField(editable=False, null=True)),
-                ('created_at', models.DateTimeField(auto_now_add=True)),
-                ('updated_at', models.DateTimeField(auto_now=True)),
-                ('slug_text', models.TextField()),
-                ('changefreq', models.CharField(max_length=255)),
-                ('priority', models.CharField(max_length=255)),
-                ('last_modified', models.DateTimeField()),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                ("is_active", models.BooleanField(default=True)),
+                ("is_deleted", models.BooleanField(default=False, editable=False)),
+                ("deleted_at", models.DateTimeField(editable=False, null=True)),
+                ("created_at", models.DateTimeField(auto_now_add=True)),
+                ("updated_at", models.DateTimeField(auto_now=True)),
+                ("slug_text", models.TextField()),
+                ("changefreq", models.CharField(max_length=255)),
+                ("priority", models.CharField(max_length=255)),
+                ("last_modified", models.DateTimeField()),
             ],
             options={
-                'db_table': 'site_map',
+                "db_table": "site_map",
             },
         ),
     ]

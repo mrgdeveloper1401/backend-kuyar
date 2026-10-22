@@ -111,7 +111,9 @@ DATABASES = {
         "PORT": config("DB_PORT", default=6432, cast=int),
         "CONN_MAX_AGE": config("CONN_MAX_AGE", default=60, cast=int),
         "CONN_HEALTH_CHECKS": config("CONN_HEALTH_CHECKS", cast=bool, default=True),
-        "OPTIONS": {"connect_timeout": config("POSTDB_CONNECT_TIMEOUT", cast=int, default=5)},
+        "OPTIONS": {
+            "connect_timeout": config("POSTDB_CONNECT_TIMEOUT", cast=int, default=5)
+        },
     },
 }
 

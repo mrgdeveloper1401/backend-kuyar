@@ -157,4 +157,4 @@ class SiteMap(ModifyMixin, ActiveMixin, SoftDeleteMixin):
     last_modified = models.DateTimeField()
 
     class Meta:
-        db_table = 'site_map'
+        db_table = "site_map"

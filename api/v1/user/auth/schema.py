@@ -133,5 +133,6 @@ class UserOutSchema(Schema):
 class RefreshInputSchema(Schema):
     refresh: str
 
+
 class TokenOutputSchema(Schema):
     access: str

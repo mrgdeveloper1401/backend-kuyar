@@ -1,4 +1,4 @@
-from rest_framework.serializers import ModelSerializer
+from rest_framework.serializers import ModelSerializer, Serializer, IntegerField
 
 from apps.core_app.models import Image, SiteMap
 
@@ -14,3 +14,10 @@ class SiteMapSerializer(ModelSerializer):
     class Meta:
         model = SiteMap
         exclude = ("is_deleted", "deleted_at")
+
+
+class DashboardCountSerializer(Serializer):
+    user_count = IntegerField(read_only=True)
+    payment_count = IntegerField(read_only=True)
+    post_count = IntegerField(read_only=True)
+    building_count = IntegerField(read_only=True)

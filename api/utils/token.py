@@ -24,6 +24,7 @@ def build_token_response(user: User) -> dict:
         },
     }
 
+
 def generate_access_token_by_refresh(refresh_token_str: str) -> dict[str, str]:
     try:
         refresh = RefreshToken(refresh_token_str)

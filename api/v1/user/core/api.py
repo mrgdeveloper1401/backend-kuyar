@@ -7,7 +7,8 @@ from ninja import Router, Status, UploadedFile
 from .schemas import CitySchema, StateSchema, UploadImageSchema, SiteMapSchema
 from .selectors import (
     get_cities_by_state_service,
-    get_states_selector, site_map_selector,
+    get_states_selector,
+    site_map_selector,
 )
 from .services import upload_image_services
 from ..auth.api import extract_user_id

@@ -68,4 +68,4 @@ def get_cities_by_state_service(
 
 def site_map_selector():
     """site map queryset"""
-    return SiteMap.objects.filter(is_active=True).defer("is_deleted", 'deleted_at')
+    return SiteMap.objects.filter(is_active=True).defer("is_deleted", "deleted_at")

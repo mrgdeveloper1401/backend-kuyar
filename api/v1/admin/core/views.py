@@ -1,10 +1,20 @@
 from drf_spectacular.utils import extend_schema
 from rest_framework.permissions import IsAdminUser
+from rest_framework.views import APIView
 from rest_framework.viewsets import ModelViewSet
+from rest_framework.response import Response
 
 from api.utils.paginations import CustomPagination
-from api.v1.admin.core.serializers import ImageSerializer, SiteMapSerializer
+from api.v1.admin.core.serializers import (
+    ImageSerializer,
+    SiteMapSerializer,
+    DashboardCountSerializer,
+)
+from apps.auth_app.models import User
+from apps.building_app.models import Building
 from apps.core_app.models import Image, SiteMap
+from apps.feed_app.models import Post
+from apps.payment_app.models import PaymentTransaction
 
 
 @extend_schema(tags=["v1_admin_core"])
@@ -24,3 +34,22 @@ class SiteMapViewSet(ModelViewSet):
     serializer_class = SiteMapSerializer
     permission_classes = (IsAdminUser,)
     pagination_class = CustomPagination
+
+
+@extend_schema(tags=["v1_admin_core"])
+class DashboardCountView(APIView):
+    serializer_class = DashboardCountSerializer
+    # permission_classes = (IsAdminUser,)
+
+    @property
+    def count_data(self):
+        return {
+            "user_count": User.objects.count(),
+            "payment_count": PaymentTransaction.objects.filter(status="SUCCESS").count(),
+            "post_count": Post.objects.count(),
+            "building_count": Building.objects.count(),
+        }
+
+    def get(self, request):
+        serializer = self.serializer_class(self.count_data)
+        return Response(serializer.data)
