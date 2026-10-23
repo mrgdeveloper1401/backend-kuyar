@@ -4,9 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3ca307b8-8908-4450-95bb-11fd224714e9" name="Changes" comment="add api get city">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-    </list>
+    <list default="true" id="3ca307b8-8908-4450-95bb-11fd224714e9" name="Changes" comment="add log error" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -134,14 +132,6 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1787515495269</updated>
-    </task>
-    <task id="LOCAL-00015" summary="add api v1_admin_image">
-      <option name="closed" value="true" />
-      <created>1790164937896</created>
-      <option name="number" value="00015" />
-      <option name="presentableId" value="LOCAL-00015" />
-      <option name="project" value="LOCAL" />
-      <updated>1790164937896</updated>
     </task>
     <task id="LOCAL-00016" summary="add api v1_admin_feed and user_notification">
       <option name="closed" value="true" />
@@ -527,14 +517,21 @@
       <option name="project" value="LOCAL" />
       <updated>1792756030113</updated>
     </task>
-    <option name="localTasksCounter" value="64" />
+    <task id="LOCAL-00064" summary="add log error">
+      <option name="closed" value="true" />
+      <created>1792756749546</created>
+      <option name="number" value="00064" />
+      <option name="presentableId" value="LOCAL-00064" />
+      <option name="project" value="LOCAL" />
+      <updated>1792756749546</updated>
+    </task>
+    <option name="localTasksCounter" value="65" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="edit api v1_building_user" />
     <MESSAGE value="add user_verify" />
     <MESSAGE value="add parking_reservatin" />
     <MESSAGE value="add field is_guest and add api park and ticket in role admin" />
@@ -559,6 +556,7 @@
     <MESSAGE value="add index and add search_filter in api building" />
     <MESSAGE value="add api user_list" />
     <MESSAGE value="add api get city" />
-    <option name="LAST_COMMIT_MESSAGE" value="add api get city" />
+    <MESSAGE value="add log error" />
+    <option name="LAST_COMMIT_MESSAGE" value="add log error" />
   </component>
 </project>
