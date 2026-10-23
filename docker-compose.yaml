@@ -93,6 +93,18 @@ services:
     env_file: "env_folder/nextjs.env"
     mem_limit: 1024m
 
+  adminJs:
+    container_name: pannel_admin
+    image: nextjs_admin
+    restart: always
+    expose:
+      - 3001
+    depends_on:
+      app:
+        condition: service_started
+    mem_limit: 1024m
+    env_file: "env_folder/admin.next.env"
+
   bouncer:
     container_name: bouncer
     restart: always

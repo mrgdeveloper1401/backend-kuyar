@@ -1,6 +1,6 @@
 from drf_spectacular.utils import extend_schema_field
 from rest_framework.exceptions import ValidationError, NotFound
-from rest_framework.fields import SerializerMethodField, DateTimeField
+from rest_framework.fields import SerializerMethodField, DateTimeField, BooleanField
 from rest_framework.serializers import ModelSerializer
 
 from apps.building_app.models import (
@@ -111,6 +111,7 @@ class SupportTicketSerializer(ModelSerializer):
 
 
 class SupportTicketMessageSerializer(ModelSerializer):
+    is_admin = BooleanField(read_only=True, source="")
     class Meta:
         model = SupportTicketMessage
         exclude = ("is_deleted", "deleted_at")
