@@ -53,7 +53,7 @@ class RedFlagViewSet(ModelViewSet):
     queryset = RedFlag.objects.all().order_by("-id")
     serializer_class = RedFlagSerializer
     permission_classes = (IsAdminUser,)
-    pagination_class = CustomPagination
+    # pagination_class = CustomPagination
 
     def get_queryset(self):
         building_id = int(self.kwargs.get("building_pk"))
@@ -94,7 +94,7 @@ class BuildingViewSet(ModelViewSet):
 class BuildingUnitViewSet(ModelViewSet):
     serializer_class = BuildingUnitSerializer
     permission_classes = (IsAdminUser,)
-    pagination_class = CustomPagination
+    # pagination_class = CustomPagination
 
     def get_queryset(self):
         building_id = int(self.kwargs.get("building_pk"))
@@ -112,7 +112,7 @@ class BuildingUnitViewSet(ModelViewSet):
 class BuildingMembershipViewSet(ModelViewSet):
     serializer_class = BuildingMembershipSerializer
     permission_classes = (IsAdminUser,)
-    pagination_class = CustomPagination
+    # pagination_class = CustomPagination
     filterset_class = BuildingMembershipFilter
 
     def get_queryset(self):
@@ -139,7 +139,7 @@ class BuildingMembershipViewSet(ModelViewSet):
 class ParkingSettingViewSet(ModelViewSet):
     permission_classes = (IsAdminUser,)
     serializer_class = ParkingSettingSerializer
-    pagination_class = CustomPagination
+    # pagination_class = CustomPagination
 
     def get_queryset(self):
         unit_id = self.kwargs.get("building_unit_pk")
