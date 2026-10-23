@@ -80,8 +80,10 @@ class UserNotificationViewSet(ModelViewSet):
 class UserPhoneView(ListAPIView):
     serializer_class = UserPhoneSerializer
     permission_classes = (IsAdminUser,)
-    queryset = User.objects.filter(is_active=True).only(
-        "phone", "first_name", "last_name"
+    queryset = (
+        User.objects.filter(is_active=True)
+        .only("phone", "first_name", "last_name")
+        .order_by("id")
     )
     filterset_class = UserPhoneFilter
     pagination_class = CustomPagination

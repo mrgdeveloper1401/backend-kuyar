@@ -4,15 +4,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3ca307b8-8908-4450-95bb-11fd224714e9" name="Changes" comment="add index and add search_filter in api building">
+    <list default="true" id="3ca307b8-8908-4450-95bb-11fd224714e9" name="Changes" comment="add api user_list">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/v1/admin/auth/filters.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/admin/auth/filters.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/v1/admin/auth/serializers.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/admin/auth/serializers.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/v1/admin/auth/urls.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/admin/auth/urls.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/v1/admin/auth/views.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/admin/auth/views.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/v1/admin/core/views.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/admin/core/views.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/building_app/migrations/0018_alter_building_name.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/building_app/migrations/0018_alter_building_name.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/building_app/models.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/building_app/models.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/v1/user/core/api.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/user/core/api.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/v1/user/core/selectors.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/user/core/selectors.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -141,14 +136,6 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1787515495269</updated>
-    </task>
-    <task id="LOCAL-00013" summary="add api v1_admin_building">
-      <option name="closed" value="true" />
-      <created>1790161613949</created>
-      <option name="number" value="00013" />
-      <option name="presentableId" value="LOCAL-00013" />
-      <option name="project" value="LOCAL" />
-      <updated>1790161613949</updated>
     </task>
     <task id="LOCAL-00014" summary="add api v1_admin_chat">
       <option name="closed" value="true" />
@@ -534,14 +521,21 @@
       <option name="project" value="LOCAL" />
       <updated>1792736578135</updated>
     </task>
-    <option name="localTasksCounter" value="62" />
+    <task id="LOCAL-00062" summary="add api user_list">
+      <option name="closed" value="true" />
+      <created>1792754894872</created>
+      <option name="number" value="00062" />
+      <option name="presentableId" value="LOCAL-00062" />
+      <option name="project" value="LOCAL" />
+      <updated>1792754894872</updated>
+    </task>
+    <option name="localTasksCounter" value="63" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="add secure header" />
     <MESSAGE value="edit permission api admin" />
     <MESSAGE value="edit api v1_building_user" />
     <MESSAGE value="add user_verify" />
@@ -566,6 +560,7 @@
     <MESSAGE value="add api token refresh" />
     <MESSAGE value="add api dashboard_count" />
     <MESSAGE value="add index and add search_filter in api building" />
-    <option name="LAST_COMMIT_MESSAGE" value="add index and add search_filter in api building" />
+    <MESSAGE value="add api user_list" />
+    <option name="LAST_COMMIT_MESSAGE" value="add api user_list" />
   </component>
 </project>

@@ -3,6 +3,7 @@
 from typing import List
 
 from django.core.cache import cache
+from django.shortcuts import get_object_or_404
 from ninja.errors import HttpError
 
 from apps.core_app.models import State, City, SiteMap
@@ -69,3 +70,8 @@ def get_cities_by_state_service(
 def site_map_selector():
     """site map queryset"""
     return SiteMap.objects.filter(is_active=True).defer("is_deleted", "deleted_at")
+
+
+def get_only_city(city_name: str):
+    """get city by search by name"""
+    return get_object_or_404(City, name=city_name, is_active=True)
