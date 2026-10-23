@@ -14,3 +14,9 @@ class NotificationFilter(FilterSet):
     class Meta:
         model = UserNotification
         fields = ("user_id",)
+
+
+class UserPhoneFilter(FilterSet):
+    class Meta:
+        model = User
+        fields = ("phone",)

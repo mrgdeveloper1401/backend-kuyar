@@ -4,10 +4,14 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3ca307b8-8908-4450-95bb-11fd224714e9" name="Changes" comment="add api dashboard_count">
+    <list default="true" id="3ca307b8-8908-4450-95bb-11fd224714e9" name="Changes" comment="add index and add search_filter in api building">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/v1/admin/building/filters.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/admin/building/filters.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/v1/admin/auth/filters.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/admin/auth/filters.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/v1/admin/auth/serializers.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/admin/auth/serializers.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/v1/admin/auth/urls.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/admin/auth/urls.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/v1/admin/auth/views.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/admin/auth/views.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/api/v1/admin/core/views.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/admin/core/views.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/apps/building_app/migrations/0018_alter_building_name.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/building_app/migrations/0018_alter_building_name.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/apps/building_app/models.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/building_app/models.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -137,14 +141,6 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1787515495269</updated>
-    </task>
-    <task id="LOCAL-00012" summary="ready for production">
-      <option name="closed" value="true" />
-      <created>1790109473585</created>
-      <option name="number" value="00012" />
-      <option name="presentableId" value="LOCAL-00012" />
-      <option name="project" value="LOCAL" />
-      <updated>1790109473585</updated>
     </task>
     <task id="LOCAL-00013" summary="add api v1_admin_building">
       <option name="closed" value="true" />
@@ -530,14 +526,21 @@
       <option name="project" value="LOCAL" />
       <updated>1792691379065</updated>
     </task>
-    <option name="localTasksCounter" value="61" />
+    <task id="LOCAL-00061" summary="add index and add search_filter in api building">
+      <option name="closed" value="true" />
+      <created>1792736578135</created>
+      <option name="number" value="00061" />
+      <option name="presentableId" value="LOCAL-00061" />
+      <option name="project" value="LOCAL" />
+      <updated>1792736578135</updated>
+    </task>
+    <option name="localTasksCounter" value="62" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="add manage UserManager" />
     <MESSAGE value="add secure header" />
     <MESSAGE value="edit permission api admin" />
     <MESSAGE value="edit api v1_building_user" />
@@ -562,6 +565,7 @@
     <MESSAGE value="edit route admin apis" />
     <MESSAGE value="add api token refresh" />
     <MESSAGE value="add api dashboard_count" />
-    <option name="LAST_COMMIT_MESSAGE" value="add api dashboard_count" />
+    <MESSAGE value="add index and add search_filter in api building" />
+    <option name="LAST_COMMIT_MESSAGE" value="add index and add search_filter in api building" />
   </component>
 </project>

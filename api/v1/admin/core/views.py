@@ -45,7 +45,9 @@ class DashboardCountView(APIView):
     def count_data(self):
         return {
             "user_count": User.objects.count(),
-            "payment_count": PaymentTransaction.objects.filter(status="SUCCESS").count(),
+            "payment_count": PaymentTransaction.objects.filter(
+                status="SUCCESS"
+            ).count(),
             "post_count": Post.objects.count(),
             "building_count": Building.objects.count(),
         }

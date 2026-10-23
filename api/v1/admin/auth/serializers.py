@@ -62,3 +62,9 @@ class UserNotificationSerializer(ModelSerializer):
         get_obj = get_object_or_404(User, id=user_id)
 
         return UserNotification.objects.create(user_id=get_obj.id, **validated_data)
+
+
+class UserPhoneSerializer(ModelSerializer):
+    class Meta:
+        model = User
+        fields = ("id", "phone", "first_name", "last_name")

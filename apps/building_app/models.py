@@ -115,7 +115,9 @@ class Neighborhood(ModifyMixin, ActiveMixin, SoftDeleteMixin):
 class Building(ModifyMixin, ActiveMixin, SoftDeleteMixin):
     """ساختمان"""
 
-    name = models.CharField(max_length=150, verbose_name=_("نام ساختمان/مجتمع"), db_index=True)
+    name = models.CharField(
+        max_length=150, verbose_name=_("نام ساختمان/مجتمع"), db_index=True
+    )
     creator_user_id = models.BigIntegerField(
         verbose_name=_("شناسه کاربر ایجادکننده"),
         db_index=True,

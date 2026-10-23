@@ -1,14 +1,16 @@
 from drf_spectacular.utils import extend_schema
+from rest_framework.generics import ListAPIView
 from rest_framework.permissions import IsAdminUser
 from rest_framework.viewsets import ModelViewSet
 
 from api.utils.paginations import CustomPagination
-from api.v1.admin.auth.filters import UserFilter, NotificationFilter
+from api.v1.admin.auth.filters import UserFilter, NotificationFilter, UserPhoneFilter
 from api.v1.admin.auth.serializers import (
     UserSerializer,
     UserAddressSerializer,
     UserVerifySerializer,
     UserNotificationSerializer,
+    UserPhoneSerializer,
 )
 from apps.auth_app.models import User, UserAddress, UserVerify
 from apps.notification_app.models import UserNotification
@@ -72,3 +74,14 @@ class UserNotificationViewSet(ModelViewSet):
         context = super().get_serializer_context()
         context["user_id"] = self.kwargs["user_pk"]
         return context
+
+
+@extend_schema(tags=["v1_users"])
+class UserPhoneView(ListAPIView):
+    serializer_class = UserPhoneSerializer
+    permission_classes = (IsAdminUser,)
+    queryset = User.objects.filter(is_active=True).only(
+        "phone", "first_name", "last_name"
+    )
+    filterset_class = UserPhoneFilter
+    pagination_class = CustomPagination

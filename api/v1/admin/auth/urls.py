@@ -1,11 +1,13 @@
 from rest_framework.routers import SimpleRouter
 from rest_framework_nested.routers import NestedSimpleRouter
+from django.urls import path
 
 from .views import (
     UserViewSet,
     UserAddressViewSet,
     UserVerifyViewSet,
     UserNotificationViewSet,
+    UserPhoneView,
 )
 
 router = SimpleRouter()
@@ -19,4 +21,10 @@ user_router.register(
 )
 
 app_name = "v1_admin_auth"
-urlpatterns = router.urls + user_router.urls
+urlpatterns = (
+    [
+        path("user_list", UserPhoneView.as_view(), name="user_list_by_phone"),
+    ]
+    + router.urls
+    + user_router.urls
+)

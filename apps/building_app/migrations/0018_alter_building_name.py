@@ -4,15 +4,16 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('building_app', '0017_alter_unitcharge_amount_alter_unitcharge_paid_amount'),
+        ("building_app", "0017_alter_unitcharge_amount_alter_unitcharge_paid_amount"),
     ]
 
     operations = [
         migrations.AlterField(
-            model_name='building',
-            name='name',
-            field=models.CharField(db_index=True, max_length=150, verbose_name='نام ساختمان/مجتمع'),
+            model_name="building",
+            name="name",
+            field=models.CharField(
+                db_index=True, max_length=150, verbose_name="نام ساختمان/مجتمع"
+            ),
         ),
     ]
