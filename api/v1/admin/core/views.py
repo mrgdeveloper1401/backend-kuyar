@@ -39,7 +39,7 @@ class SiteMapViewSet(ModelViewSet):
 @extend_schema(tags=["v1_admin_core"])
 class DashboardCountView(APIView):
     serializer_class = DashboardCountSerializer
-    # permission_classes = (IsAdminUser,)
+    permission_classes = (IsAdminUser,)
 
     @property
     def count_data(self):

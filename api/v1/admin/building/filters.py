@@ -23,7 +23,7 @@ class NeighborhoodFilter(FilterSet):
 class BuildingFilter(FilterSet):
     class Meta:
         model = Building
-        fields = ("creator_user_id", "city_id", "neighborhood_id")
+        fields = ("creator_user_id", "city_id", "neighborhood_id", "name")
 
 
 class BuildingMembershipFilter(FilterSet):
