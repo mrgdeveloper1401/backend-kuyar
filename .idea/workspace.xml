@@ -4,10 +4,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3ca307b8-8908-4450-95bb-11fd224714e9" name="Changes" comment="add api user_list">
+    <list default="true" id="3ca307b8-8908-4450-95bb-11fd224714e9" name="Changes" comment="add api get city">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/v1/user/core/api.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/user/core/api.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/v1/user/core/selectors.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/user/core/selectors.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -136,14 +134,6 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1787515495269</updated>
-    </task>
-    <task id="LOCAL-00014" summary="add api v1_admin_chat">
-      <option name="closed" value="true" />
-      <created>1790164452758</created>
-      <option name="number" value="00014" />
-      <option name="presentableId" value="LOCAL-00014" />
-      <option name="project" value="LOCAL" />
-      <updated>1790164452758</updated>
     </task>
     <task id="LOCAL-00015" summary="add api v1_admin_image">
       <option name="closed" value="true" />
@@ -529,14 +519,21 @@
       <option name="project" value="LOCAL" />
       <updated>1792754894872</updated>
     </task>
-    <option name="localTasksCounter" value="63" />
+    <task id="LOCAL-00063" summary="add api get city">
+      <option name="closed" value="true" />
+      <created>1792756030112</created>
+      <option name="number" value="00063" />
+      <option name="presentableId" value="LOCAL-00063" />
+      <option name="project" value="LOCAL" />
+      <updated>1792756030113</updated>
+    </task>
+    <option name="localTasksCounter" value="64" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="edit permission api admin" />
     <MESSAGE value="edit api v1_building_user" />
     <MESSAGE value="add user_verify" />
     <MESSAGE value="add parking_reservatin" />
@@ -561,6 +558,7 @@
     <MESSAGE value="add api dashboard_count" />
     <MESSAGE value="add index and add search_filter in api building" />
     <MESSAGE value="add api user_list" />
-    <option name="LAST_COMMIT_MESSAGE" value="add api user_list" />
+    <MESSAGE value="add api get city" />
+    <option name="LAST_COMMIT_MESSAGE" value="add api get city" />
   </component>
 </project>
