@@ -136,3 +136,4 @@ class RefreshInputSchema(Schema):
 
 class TokenOutputSchema(Schema):
     access: str
+    access_token_life_time: datetime

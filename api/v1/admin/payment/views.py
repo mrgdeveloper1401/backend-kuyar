@@ -47,7 +47,7 @@ class PaymentTransactionViewSet(ModelViewSet):
 
     def get_queryset(self):
         wallet_id = self.kwargs["wallet_pk"]
-        return PaymentTransaction.objects.filter(account_id=wallet_id)
+        return PaymentTransaction.objects.filter(account_id=wallet_id).order_by("id")
 
     def get_serializer_context(self):
         context = super().get_serializer_context()
