@@ -54,6 +54,7 @@ class PostReportSerializer(ModelSerializer):
     class Meta:
         model = PostReport
         exclude = ("is_deleted", "deleted_at")
+        read_only_fields = ("post",)
 
     def create(self, validated_data):
         post_id = self.context.get("post_id")

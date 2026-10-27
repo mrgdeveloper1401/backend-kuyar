@@ -4,15 +4,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3ca307b8-8908-4450-95bb-11fd224714e9" name="Changes" comment="addapi v1_admin public_notification">
+    <list default="true" id="3ca307b8-8908-4450-95bb-11fd224714e9" name="Changes" comment="add post_report">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/v1/admin/core/views.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/admin/core/views.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/api/v1/admin/feed/serializers.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/admin/feed/serializers.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/v1/admin/feed/urls.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/admin/feed/urls.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/api/v1/admin/feed/views.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/admin/feed/views.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/core_app/models.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/core_app/models.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/feed_app/admin.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/feed_app/admin.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/feed_app/models.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/feed_app/models.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -141,14 +136,6 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1787515495269</updated>
-    </task>
-    <task id="LOCAL-00022" summary=".">
-      <option name="closed" value="true" />
-      <created>1790173870634</created>
-      <option name="number" value="00022" />
-      <option name="presentableId" value="LOCAL-00022" />
-      <option name="project" value="LOCAL" />
-      <updated>1790173870634</updated>
     </task>
     <task id="LOCAL-00023" summary="add env">
       <option name="closed" value="true" />
@@ -534,14 +521,21 @@
       <option name="project" value="LOCAL" />
       <updated>1793121518709</updated>
     </task>
-    <option name="localTasksCounter" value="71" />
+    <task id="LOCAL-00071" summary="add post_report">
+      <option name="closed" value="true" />
+      <created>1793126587298</created>
+      <option name="number" value="00071" />
+      <option name="presentableId" value="LOCAL-00071" />
+      <option name="project" value="LOCAL" />
+      <updated>1793126587298</updated>
+    </task>
+    <option name="localTasksCounter" value="72" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="add api v1_admin_market_place" />
     <MESSAGE value="add api v1_admin local_business" />
     <MESSAGE value="add api v1_admin referall, conversation, message, request, proposal" />
     <MESSAGE value="add api user_wallet" />
@@ -566,6 +560,7 @@
     <MESSAGE value="edit upstream pannel_admin in nginx.conf" />
     <MESSAGE value="add fiel access_token_life_time in api refresh" />
     <MESSAGE value="addapi v1_admin public_notification" />
-    <option name="LAST_COMMIT_MESSAGE" value="addapi v1_admin public_notification" />
+    <MESSAGE value="add post_report" />
+    <option name="LAST_COMMIT_MESSAGE" value="add post_report" />
   </component>
 </project>

@@ -34,7 +34,7 @@ class PostReactionViewSet(ModelViewSet):
 
         get_obj = get_object_or_404(Post, id=post_id)
 
-        return PostReaction.objects.filter(post_id=get_obj.id)
+        return PostReaction.objects.filter(post_id=get_obj.id).order_by("id")
 
     def perform_create(self, serializer):
         serializer.save(user_id=self.request.user.id)
