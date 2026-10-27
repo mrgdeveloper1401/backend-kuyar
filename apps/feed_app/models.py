@@ -84,3 +84,13 @@ class PostReaction(ModifyMixin, SoftDeleteMixin, ActiveMixin):
 
     class Meta:
         db_table = "feed_reaction"
+
+
+class PostReport(ModifyMixin, ActiveMixin, SoftDeleteMixin):
+    post = models.ForeignKey(Post, on_delete=models.DO_NOTHING, related_name="reports")
+    user_id = models.BigIntegerField(db_index=True)
+    title = models.CharField(max_length=120)
+    description = models.TextField()
+
+    class Meta:
+        db_table = "post_report"

@@ -2,7 +2,7 @@ from rest_framework.exceptions import NotFound, ValidationError
 from rest_framework.generics import get_object_or_404
 from rest_framework.serializers import ModelSerializer
 
-from apps.feed_app.models import Post, PostReaction, Comment
+from apps.feed_app.models import Post, PostReaction, Comment, PostReport
 
 
 class PostSerializer(ModelSerializer):
@@ -48,3 +48,13 @@ class PostCommentSerializer(ModelSerializer):
         return Comment.objects.create(
             post_id=get_obj.id, author_user_id=user_id, **validated_data
         )
+
+
+class PostReportSerializer(ModelSerializer):
+    class Meta:
+        model = PostReport
+        exclude = ("is_deleted", "deleted_at")
+
+    def create(self, validated_data):
+        post_id = self.context.get("post_id")
+        return PostReport.objects.create(post_id=post_id, **validated_data)

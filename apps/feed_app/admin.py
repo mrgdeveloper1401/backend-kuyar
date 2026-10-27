@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from .models import Comment, Post, PostReaction
+from .models import Comment, Post, PostReaction, PostReport
 
 
 @admin.register(Comment)
@@ -48,4 +48,12 @@ class PostAdmin(admin.ModelAdmin):
 
 @admin.register(PostReaction)
 class PostReactionAdmin(admin.ModelAdmin):
+    raw_id_fields = ("post",)
+
+
+@admin.register(PostReport)
+class PostReportAdmin(admin.ModelAdmin):
+    list_per_page = 30
+    list_display = ("id", "post_id", "user_id", 'created_at', 'updated_at', "title", "is_active")
+    list_display_links = list_display
     raw_id_fields = ("post",)

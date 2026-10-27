@@ -60,6 +60,6 @@ class DashboardCountView(APIView):
 @extend_schema(tags=["v1_admin_core"])
 class PublicNotificationViewSet(ModelViewSet):
     serializer_class = PublicNotificationSerializer
-    # permission_classes = (IsAdminUser,)
+    permission_classes = (IsAdminUser,)
     pagination_class = CustomPagination
     queryset = PublicNotification.objects.order_by("-id")

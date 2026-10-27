@@ -22,7 +22,7 @@ class ActiveMixin(models.Model):
 
 
 class SoftDeleteMixin(models.Model):
-    is_deleted = models.BooleanField(default=False, editable=False)
+    is_deleted = models.BooleanField(default=False, editable=False, db_default=False)
     deleted_at = models.DateTimeField(null=True, editable=False)
 
     objects = SoftManager()
