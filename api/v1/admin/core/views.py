@@ -8,11 +8,11 @@ from api.utils.paginations import CustomPagination
 from api.v1.admin.core.serializers import (
     ImageSerializer,
     SiteMapSerializer,
-    DashboardCountSerializer,
+    DashboardCountSerializer, PublicNotificationSerializer,
 )
 from apps.auth_app.models import User
 from apps.building_app.models import Building
-from apps.core_app.models import Image, SiteMap
+from apps.core_app.models import Image, SiteMap, PublicNotification
 from apps.feed_app.models import Post
 from apps.payment_app.models import PaymentTransaction
 
@@ -55,3 +55,11 @@ class DashboardCountView(APIView):
     def get(self, request):
         serializer = self.serializer_class(self.count_data)
         return Response(serializer.data)
+
+
+@extend_schema(tags=["v1_admin_core"])
+class PublicNotificationViewSet(ModelViewSet):
+    serializer_class = PublicNotificationSerializer
+    # permission_classes = (IsAdminUser,)
+    pagination_class = CustomPagination
+    queryset = PublicNotification.objects.order_by("-id")

@@ -4,8 +4,13 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3ca307b8-8908-4450-95bb-11fd224714e9" name="Changes" comment="add service adminJs">
+    <list default="true" id="3ca307b8-8908-4450-95bb-11fd224714e9" name="Changes" comment="add fiel access_token_life_time in api refresh">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/v1/admin/core/serializers.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/admin/core/serializers.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/v1/admin/core/urls.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/admin/core/urls.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/v1/admin/core/views.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/admin/core/views.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/apps/core_app/admin.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/core_app/admin.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/apps/core_app/models.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/core_app/models.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -134,22 +139,6 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1787515495269</updated>
-    </task>
-    <task id="LOCAL-00019" summary=".">
-      <option name="closed" value="true" />
-      <created>1790173207430</created>
-      <option name="number" value="00019" />
-      <option name="presentableId" value="LOCAL-00019" />
-      <option name="project" value="LOCAL" />
-      <updated>1790173207430</updated>
-    </task>
-    <task id="LOCAL-00020" summary="edit mound">
-      <option name="closed" value="true" />
-      <created>1790173443606</created>
-      <option name="number" value="00020" />
-      <option name="presentableId" value="LOCAL-00020" />
-      <option name="project" value="LOCAL" />
-      <updated>1790173443606</updated>
     </task>
     <task id="LOCAL-00021" summary="edit env POSTGRES_NAME into POSTGRES_DB">
       <option name="closed" value="true" />
@@ -527,15 +516,29 @@
       <option name="project" value="LOCAL" />
       <updated>1792774159023</updated>
     </task>
-    <option name="localTasksCounter" value="68" />
+    <task id="LOCAL-00068" summary="edit upstream pannel_admin in nginx.conf">
+      <option name="closed" value="true" />
+      <created>1792775374326</created>
+      <option name="number" value="00068" />
+      <option name="presentableId" value="LOCAL-00068" />
+      <option name="project" value="LOCAL" />
+      <updated>1792775374326</updated>
+    </task>
+    <task id="LOCAL-00069" summary="add fiel access_token_life_time in api refresh">
+      <option name="closed" value="true" />
+      <created>1792827533547</created>
+      <option name="number" value="00069" />
+      <option name="presentableId" value="LOCAL-00069" />
+      <option name="project" value="LOCAL" />
+      <updated>1792827533548</updated>
+    </task>
+    <option name="localTasksCounter" value="70" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="add api show ticket and ticket_message" />
-    <MESSAGE value="add api market_place" />
     <MESSAGE value="add api services_request and bug_fix api user_market_place" />
     <MESSAGE value="add api v1_admin_market_place" />
     <MESSAGE value="add api v1_admin local_business" />
@@ -559,6 +562,8 @@
     <MESSAGE value="." />
     <MESSAGE value="comment pagination in api building" />
     <MESSAGE value="add service adminJs" />
-    <option name="LAST_COMMIT_MESSAGE" value="add service adminJs" />
+    <MESSAGE value="edit upstream pannel_admin in nginx.conf" />
+    <MESSAGE value="add fiel access_token_life_time in api refresh" />
+    <option name="LAST_COMMIT_MESSAGE" value="add fiel access_token_life_time in api refresh" />
   </component>
 </project>

@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from .models import State, City, Image, SiteMap
+from .models import State, City, Image, SiteMap, PublicNotification
 
 
 @admin.register(State)
@@ -43,4 +43,13 @@ class SiteMapAdmin(admin.ModelAdmin):
     list_display_links = list_display
     list_per_page = 30
     show_full_result_count = False
+    list_filter = ("is_active",)
+
+
+@admin.register(PublicNotification)
+class PublicNotificationAdmin(admin.ModelAdmin):
+    list_per_page = 30
+    list_display = ("id", "title", "is_active", "created_at", "updated_at")
+    list_display_links = ("id", "title")
+    list_editable = ("is_active",)
     list_filter = ("is_active",)

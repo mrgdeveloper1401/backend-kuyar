@@ -1,6 +1,6 @@
 from rest_framework.serializers import ModelSerializer, Serializer, IntegerField
 
-from apps.core_app.models import Image, SiteMap
+from apps.core_app.models import Image, SiteMap, PublicNotification
 
 
 class ImageSerializer(ModelSerializer):
@@ -21,3 +21,8 @@ class DashboardCountSerializer(Serializer):
     payment_count = IntegerField(read_only=True)
     post_count = IntegerField(read_only=True)
     building_count = IntegerField(read_only=True)
+
+class PublicNotificationSerializer(ModelSerializer):
+    class Meta:
+        model = PublicNotification
+        exclude = ("is_deleted", "deleted_at")

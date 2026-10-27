@@ -158,3 +158,12 @@ class SiteMap(ModifyMixin, ActiveMixin, SoftDeleteMixin):
 
     class Meta:
         db_table = "site_map"
+
+
+class PublicNotification(ModifyMixin, ActiveMixin, SoftDeleteMixin):
+    title = models.CharField(max_length=255)
+    description = models.TextField()
+    link = models.CharField(max_length=2048)
+
+    class Meta:
+        db_table = "public_notification"
