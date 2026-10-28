@@ -4,25 +4,24 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('auth_app', '0004_alter_user_managers'),
+        ("auth_app", "0004_alter_user_managers"),
     ]
 
     operations = [
         migrations.AlterField(
-            model_name='user',
-            name='is_deleted',
+            model_name="user",
+            name="is_deleted",
             field=models.BooleanField(db_default=False, default=False, editable=False),
         ),
         migrations.AlterField(
-            model_name='useraddress',
-            name='is_deleted',
+            model_name="useraddress",
+            name="is_deleted",
             field=models.BooleanField(db_default=False, default=False, editable=False),
         ),
         migrations.AlterField(
-            model_name='userverify',
-            name='is_deleted',
+            model_name="userverify",
+            name="is_deleted",
             field=models.BooleanField(db_default=False, default=False, editable=False),
         ),
     ]

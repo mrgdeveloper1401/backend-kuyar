@@ -4,35 +4,34 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('core_app', '0003_publicnotification'),
+        ("core_app", "0003_publicnotification"),
     ]
 
     operations = [
         migrations.AlterField(
-            model_name='city',
-            name='is_deleted',
+            model_name="city",
+            name="is_deleted",
             field=models.BooleanField(db_default=False, default=False, editable=False),
         ),
         migrations.AlterField(
-            model_name='image',
-            name='is_deleted',
+            model_name="image",
+            name="is_deleted",
             field=models.BooleanField(db_default=False, default=False, editable=False),
         ),
         migrations.AlterField(
-            model_name='publicnotification',
-            name='is_deleted',
+            model_name="publicnotification",
+            name="is_deleted",
             field=models.BooleanField(db_default=False, default=False, editable=False),
         ),
         migrations.AlterField(
-            model_name='sitemap',
-            name='is_deleted',
+            model_name="sitemap",
+            name="is_deleted",
             field=models.BooleanField(db_default=False, default=False, editable=False),
         ),
         migrations.AlterField(
-            model_name='state',
-            name='is_deleted',
+            model_name="state",
+            name="is_deleted",
             field=models.BooleanField(db_default=False, default=False, editable=False),
         ),
     ]

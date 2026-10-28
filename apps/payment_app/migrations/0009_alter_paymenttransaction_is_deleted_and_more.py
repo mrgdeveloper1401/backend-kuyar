@@ -4,20 +4,19 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('payment_app', '0008_alter_paymenttransaction_amount'),
+        ("payment_app", "0008_alter_paymenttransaction_amount"),
     ]
 
     operations = [
         migrations.AlterField(
-            model_name='paymenttransaction',
-            name='is_deleted',
+            model_name="paymenttransaction",
+            name="is_deleted",
             field=models.BooleanField(db_default=False, default=False, editable=False),
         ),
         migrations.AlterField(
-            model_name='walletaccount',
-            name='is_deleted',
+            model_name="walletaccount",
+            name="is_deleted",
             field=models.BooleanField(db_default=False, default=False, editable=False),
         ),
     ]

@@ -4,60 +4,59 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('marketplace_app', '0009_businessreferral_deleted_at_and_more'),
+        ("marketplace_app", "0009_businessreferral_deleted_at_and_more"),
     ]
 
     operations = [
         migrations.AlterField(
-            model_name='businessportfolioitem',
-            name='is_deleted',
+            model_name="businessportfolioitem",
+            name="is_deleted",
             field=models.BooleanField(db_default=False, default=False, editable=False),
         ),
         migrations.AlterField(
-            model_name='businessreferral',
-            name='is_deleted',
+            model_name="businessreferral",
+            name="is_deleted",
             field=models.BooleanField(db_default=False, default=False, editable=False),
         ),
         migrations.AlterField(
-            model_name='localbusiness',
-            name='is_deleted',
+            model_name="localbusiness",
+            name="is_deleted",
             field=models.BooleanField(db_default=False, default=False, editable=False),
         ),
         migrations.AlterField(
-            model_name='localservicecategory',
-            name='is_deleted',
+            model_name="localservicecategory",
+            name="is_deleted",
             field=models.BooleanField(db_default=False, default=False, editable=False),
         ),
         migrations.AlterField(
-            model_name='neighborhoodneighbor',
-            name='is_deleted',
+            model_name="neighborhoodneighbor",
+            name="is_deleted",
             field=models.BooleanField(db_default=False, default=False, editable=False),
         ),
         migrations.AlterField(
-            model_name='scheduleproposal',
-            name='is_deleted',
+            model_name="scheduleproposal",
+            name="is_deleted",
             field=models.BooleanField(db_default=False, default=False, editable=False),
         ),
         migrations.AlterField(
-            model_name='serviceconversation',
-            name='is_deleted',
+            model_name="serviceconversation",
+            name="is_deleted",
             field=models.BooleanField(db_default=False, default=False, editable=False),
         ),
         migrations.AlterField(
-            model_name='servicemessage',
-            name='is_deleted',
+            model_name="servicemessage",
+            name="is_deleted",
             field=models.BooleanField(db_default=False, default=False, editable=False),
         ),
         migrations.AlterField(
-            model_name='servicerequest',
-            name='is_deleted',
+            model_name="servicerequest",
+            name="is_deleted",
             field=models.BooleanField(db_default=False, default=False, editable=False),
         ),
         migrations.AlterField(
-            model_name='servicereview',
-            name='is_deleted',
+            model_name="servicereview",
+            name="is_deleted",
             field=models.BooleanField(db_default=False, default=False, editable=False),
         ),
     ]

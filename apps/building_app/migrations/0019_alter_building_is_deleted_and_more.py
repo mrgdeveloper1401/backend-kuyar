@@ -4,65 +4,64 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('building_app', '0018_alter_building_name'),
+        ("building_app", "0018_alter_building_name"),
     ]
 
     operations = [
         migrations.AlterField(
-            model_name='building',
-            name='is_deleted',
+            model_name="building",
+            name="is_deleted",
             field=models.BooleanField(db_default=False, default=False, editable=False),
         ),
         migrations.AlterField(
-            model_name='buildingchargeperiod',
-            name='is_deleted',
+            model_name="buildingchargeperiod",
+            name="is_deleted",
             field=models.BooleanField(db_default=False, default=False, editable=False),
         ),
         migrations.AlterField(
-            model_name='buildingmembership',
-            name='is_deleted',
+            model_name="buildingmembership",
+            name="is_deleted",
             field=models.BooleanField(db_default=False, default=False, editable=False),
         ),
         migrations.AlterField(
-            model_name='buildingparkingsetting',
-            name='is_deleted',
+            model_name="buildingparkingsetting",
+            name="is_deleted",
             field=models.BooleanField(db_default=False, default=False, editable=False),
         ),
         migrations.AlterField(
-            model_name='buildingunit',
-            name='is_deleted',
+            model_name="buildingunit",
+            name="is_deleted",
             field=models.BooleanField(db_default=False, default=False, editable=False),
         ),
         migrations.AlterField(
-            model_name='neighborhood',
-            name='is_deleted',
+            model_name="neighborhood",
+            name="is_deleted",
             field=models.BooleanField(db_default=False, default=False, editable=False),
         ),
         migrations.AlterField(
-            model_name='parkingreservation',
-            name='is_deleted',
+            model_name="parkingreservation",
+            name="is_deleted",
             field=models.BooleanField(db_default=False, default=False, editable=False),
         ),
         migrations.AlterField(
-            model_name='redflag',
-            name='is_deleted',
+            model_name="redflag",
+            name="is_deleted",
             field=models.BooleanField(db_default=False, default=False, editable=False),
         ),
         migrations.AlterField(
-            model_name='supportticket',
-            name='is_deleted',
+            model_name="supportticket",
+            name="is_deleted",
             field=models.BooleanField(db_default=False, default=False, editable=False),
         ),
         migrations.AlterField(
-            model_name='supportticketmessage',
-            name='is_deleted',
+            model_name="supportticketmessage",
+            name="is_deleted",
             field=models.BooleanField(db_default=False, default=False, editable=False),
         ),
         migrations.AlterField(
-            model_name='unitcharge',
-            name='is_deleted',
+            model_name="unitcharge",
+            name="is_deleted",
             field=models.BooleanField(db_default=False, default=False, editable=False),
         ),
     ]

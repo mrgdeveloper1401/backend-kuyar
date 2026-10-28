@@ -473,37 +473,37 @@ if USE_SECURE_HEADER:
 
 
 # مسیر ذخیره فایل‌های لاگ (مطمئن شوید پوشه logs وجود دارد و دسترسی نوشتن دارد)
-LOGGING_DIR = os.path.join(BASE_DIR, 'logs')
+LOGGING_DIR = os.path.join(BASE_DIR, "logs")
 if not os.path.exists(LOGGING_DIR):
     os.makedirs(LOGGING_DIR, exist_ok=True)
 
 LOGGING = {
-    'version': 1,
-    'disable_existing_loggers': False, # لاگ‌های پیش‌فرض جنگو غیرفعال نشوند
-    'formatters': {
-        'verbose': {
-            'format': '{levelname} {asctime} {module} {process:d} {thread:d} {message}',
-            'style': '{',
+    "version": 1,
+    "disable_existing_loggers": False,  # لاگ‌های پیش‌فرض جنگو غیرفعال نشوند
+    "formatters": {
+        "verbose": {
+            "format": "{levelname} {asctime} {module} {process:d} {thread:d} {message}",
+            "style": "{",
         },
-        'simple': {
-            'format': '{levelname} {asctime} {message}',
-            'style': '{',
-        },
-    },
-    'filters': {
-        'require_debug_false': {
-            '()': 'django.utils.log.RequireDebugFalse', # فقط زمانی که DEBUG = False است کار کند
+        "simple": {
+            "format": "{levelname} {asctime} {message}",
+            "style": "{",
         },
     },
-    'handlers': {
+    "filters": {
+        "require_debug_false": {
+            "()": "django.utils.log.RequireDebugFalse",  # فقط زمانی که DEBUG = False است کار کند
+        },
+    },
+    "handlers": {
         # ذخیره خطاها در فایل
-        'error_file': {
-            'level': 'ERROR',
-            'class': 'logging.handlers.RotatingFileHandler', # چرخش فایل برای جلوگیری از حجیم شدن بیش از حد
-            'filename': os.path.join(LOGGING_DIR, 'django_error.log'),
-            'maxBytes': 1024 * 1024 * 5, # 5 مگابایت
-            'backupCount': 5, # نگهداری ۵ فایل پشتیبان قبلی
-            'formatter': 'verbose',
+        "error_file": {
+            "level": "ERROR",
+            "class": "logging.handlers.RotatingFileHandler",  # چرخش فایل برای جلوگیری از حجیم شدن بیش از حد
+            "filename": os.path.join(LOGGING_DIR, "django_error.log"),
+            "maxBytes": 1024 * 1024 * 5,  # 5 مگابایت
+            "backupCount": 5,  # نگهداری ۵ فایل پشتیبان قبلی
+            "formatter": "verbose",
         },
         # (اختیاری) ارسال ایمیل در صورت بروز خطای 500 یا بالاتر
         # 'mail_admins': {
@@ -513,18 +513,25 @@ LOGGING = {
         #     'include_html': True, # ارسال جزئیات کامل درخواست (Traceback) به صورت HTML
         # },
     },
-    'loggers': {
+    "loggers": {
         # لاگر اصلی جنگو
-        'django': {
-            'handlers': ['error_file'],
-            'level': 'ERROR',
-            'propagate': True,
+        "django": {
+            "handlers": ["error_file"],
+            "level": "ERROR",
+            "propagate": True,
         },
         # لاگر درخواست‌های HTTP (اختیاری: اگر می‌خواهید خطاهای 4xx یا 5xx را هم داشته باشید)
-        'django.request': {
-            'handlers': ['error_file'],
-            'level': 'ERROR',
-            'propagate': False,
+        "django.request": {
+            "handlers": ["error_file"],
+            "level": "ERROR",
+            "propagate": False,
         },
     },
 }
+if DEBUG:
+    LOGGING["handlers"]["console"] = {
+        "level": "INFO",
+        "class": "logging.StreamHandler",
+    }
+    LOGGING["loggers"]["django"]["handlers"].append("console")
+    LOGGING["loggers"]["django"]["level"] = "INFO"

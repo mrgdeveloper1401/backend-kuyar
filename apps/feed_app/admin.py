@@ -54,6 +54,14 @@ class PostReactionAdmin(admin.ModelAdmin):
 @admin.register(PostReport)
 class PostReportAdmin(admin.ModelAdmin):
     list_per_page = 30
-    list_display = ("id", "post_id", "user_id", 'created_at', 'updated_at', "title", "is_active")
+    list_display = (
+        "id",
+        "post_id",
+        "user_id",
+        "created_at",
+        "updated_at",
+        "title",
+        "is_active",
+    )
     list_display_links = list_display
     raw_id_fields = ("post",)

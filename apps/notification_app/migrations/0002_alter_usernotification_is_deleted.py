@@ -4,15 +4,14 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('notification_app', '0001_initial'),
+        ("notification_app", "0001_initial"),
     ]
 
     operations = [
         migrations.AlterField(
-            model_name='usernotification',
-            name='is_deleted',
+            model_name="usernotification",
+            name="is_deleted",
             field=models.BooleanField(db_default=False, default=False, editable=False),
         ),
     ]

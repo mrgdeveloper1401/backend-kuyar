@@ -157,6 +157,9 @@ class Building(ModifyMixin, ActiveMixin, SoftDeleteMixin):
     rules_text = models.TextField(
         verbose_name=_("قوانین ساختمان"), blank=True, null=True
     )
+    is_accept = models.BooleanField(
+        default=False, db_default=False, verbose_name=_("ساختمان مورد تایید هست یا خیر")
+    )
 
     class Meta:
         db_table = "building"

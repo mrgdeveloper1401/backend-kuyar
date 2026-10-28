@@ -8,7 +8,8 @@ from api.utils.paginations import CustomPagination
 from api.v1.admin.core.serializers import (
     ImageSerializer,
     SiteMapSerializer,
-    DashboardCountSerializer, PublicNotificationSerializer,
+    DashboardCountSerializer,
+    PublicNotificationSerializer,
 )
 from apps.auth_app.models import User
 from apps.building_app.models import Building

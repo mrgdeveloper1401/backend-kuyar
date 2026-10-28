@@ -22,6 +22,7 @@ class DashboardCountSerializer(Serializer):
     post_count = IntegerField(read_only=True)
     building_count = IntegerField(read_only=True)
 
+
 class PublicNotificationSerializer(ModelSerializer):
     class Meta:
         model = PublicNotification

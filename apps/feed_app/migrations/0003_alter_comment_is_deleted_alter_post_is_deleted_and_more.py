@@ -5,43 +5,62 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('feed_app', '0002_alter_post_images'),
+        ("feed_app", "0002_alter_post_images"),
     ]
 
     operations = [
         migrations.AlterField(
-            model_name='comment',
-            name='is_deleted',
+            model_name="comment",
+            name="is_deleted",
             field=models.BooleanField(db_default=False, default=False, editable=False),
         ),
         migrations.AlterField(
-            model_name='post',
-            name='is_deleted',
+            model_name="post",
+            name="is_deleted",
             field=models.BooleanField(db_default=False, default=False, editable=False),
         ),
         migrations.AlterField(
-            model_name='postreaction',
-            name='is_deleted',
+            model_name="postreaction",
+            name="is_deleted",
             field=models.BooleanField(db_default=False, default=False, editable=False),
         ),
         migrations.CreateModel(
-            name='PostReport',
+            name="PostReport",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('is_active', models.BooleanField(default=True)),
-                ('is_deleted', models.BooleanField(db_default=False, default=False, editable=False)),
-                ('deleted_at', models.DateTimeField(editable=False, null=True)),
-                ('created_at', models.DateTimeField(auto_now_add=True)),
-                ('updated_at', models.DateTimeField(auto_now=True)),
-                ('user_id', models.BigIntegerField(db_index=True)),
-                ('title', models.CharField(max_length=120)),
-                ('description', models.TextField()),
-                ('post', models.ForeignKey(on_delete=django.db.models.deletion.DO_NOTHING, related_name='reports', to='feed_app.post')),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                ("is_active", models.BooleanField(default=True)),
+                (
+                    "is_deleted",
+                    models.BooleanField(
+                        db_default=False, default=False, editable=False
+                    ),
+                ),
+                ("deleted_at", models.DateTimeField(editable=False, null=True)),
+                ("created_at", models.DateTimeField(auto_now_add=True)),
+                ("updated_at", models.DateTimeField(auto_now=True)),
+                ("user_id", models.BigIntegerField(db_index=True)),
+                ("title", models.CharField(max_length=120)),
+                ("description", models.TextField()),
+                (
+                    "post",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.DO_NOTHING,
+                        related_name="reports",
+                        to="feed_app.post",
+                    ),
+                ),
             ],
             options={
-                'db_table': 'post_report',
+                "db_table": "post_report",
             },
         ),
     ]

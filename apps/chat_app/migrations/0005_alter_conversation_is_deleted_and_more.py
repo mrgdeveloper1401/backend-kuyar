@@ -4,35 +4,34 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('chat_app', '0004_alter_conversationparticipant_conversation_and_more'),
+        ("chat_app", "0004_alter_conversationparticipant_conversation_and_more"),
     ]
 
     operations = [
         migrations.AlterField(
-            model_name='conversation',
-            name='is_deleted',
+            model_name="conversation",
+            name="is_deleted",
             field=models.BooleanField(db_default=False, default=False, editable=False),
         ),
         migrations.AlterField(
-            model_name='conversationparticipant',
-            name='is_deleted',
+            model_name="conversationparticipant",
+            name="is_deleted",
             field=models.BooleanField(db_default=False, default=False, editable=False),
         ),
         migrations.AlterField(
-            model_name='message',
-            name='is_deleted',
+            model_name="message",
+            name="is_deleted",
             field=models.BooleanField(db_default=False, default=False, editable=False),
         ),
         migrations.AlterField(
-            model_name='messagefiles',
-            name='is_deleted',
+            model_name="messagefiles",
+            name="is_deleted",
             field=models.BooleanField(db_default=False, default=False, editable=False),
         ),
         migrations.AlterField(
-            model_name='userblock',
-            name='is_deleted',
+            model_name="userblock",
+            name="is_deleted",
             field=models.BooleanField(db_default=False, default=False, editable=False),
         ),
     ]

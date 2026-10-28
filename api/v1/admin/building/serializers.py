@@ -112,6 +112,7 @@ class SupportTicketSerializer(ModelSerializer):
 
 class SupportTicketMessageSerializer(ModelSerializer):
     is_admin = BooleanField(read_only=True, source="")
+
     class Meta:
         model = SupportTicketMessage
         exclude = ("is_deleted", "deleted_at")

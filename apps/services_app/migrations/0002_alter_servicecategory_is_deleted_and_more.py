@@ -4,25 +4,24 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('services_app', '0001_initial'),
+        ("services_app", "0001_initial"),
     ]
 
     operations = [
         migrations.AlterField(
-            model_name='servicecategory',
-            name='is_deleted',
+            model_name="servicecategory",
+            name="is_deleted",
             field=models.BooleanField(db_default=False, default=False, editable=False),
         ),
         migrations.AlterField(
-            model_name='serviceprovider',
-            name='is_deleted',
+            model_name="serviceprovider",
+            name="is_deleted",
             field=models.BooleanField(db_default=False, default=False, editable=False),
         ),
         migrations.AlterField(
-            model_name='servicereview',
-            name='is_deleted',
+            model_name="servicereview",
+            name="is_deleted",
             field=models.BooleanField(db_default=False, default=False, editable=False),
         ),
     ]
