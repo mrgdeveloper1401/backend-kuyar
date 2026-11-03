@@ -4,15 +4,18 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('building_app', '0019_alter_building_is_deleted_and_more'),
+        ("building_app", "0019_alter_building_is_deleted_and_more"),
     ]
 
     operations = [
         migrations.AddField(
-            model_name='building',
-            name='is_accept',
-            field=models.BooleanField(db_default=False, default=False, verbose_name='ساختمان مورد تایید هست یا خیر'),
+            model_name="building",
+            name="is_accept",
+            field=models.BooleanField(
+                db_default=False,
+                default=False,
+                verbose_name="ساختمان مورد تایید هست یا خیر",
+            ),
         ),
     ]

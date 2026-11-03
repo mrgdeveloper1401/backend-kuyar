@@ -164,6 +164,12 @@ class PublicNotification(ModifyMixin, ActiveMixin, SoftDeleteMixin):
     title = models.CharField(max_length=255)
     description = models.TextField()
     link = models.CharField(max_length=2048)
+    building_id = models.IntegerField(
+        _("Building ID"), db_index=True, blank=True, null=True
+    )
+    neighborhood_id = models.IntegerField(
+        _("Neighborhood ID"), db_index=True, blank=True, null=True
+    )
 
     class Meta:
         db_table = "public_notification"

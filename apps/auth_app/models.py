@@ -5,6 +5,7 @@ from django.db import models
 from django.utils.translation import gettext_lazy as _
 
 from apps.auth_app.managers import UserManager
+from apps.auth_app.validators import PhoneValidator
 from apps.core_app.models import SoftDeleteMixin, ActiveMixin, ModifyMixin
 
 
@@ -14,7 +15,7 @@ class UserRoleChoices(models.TextChoices):
 
 
 class User(AbstractUser, ActiveMixin, ModifyMixin, SoftDeleteMixin):
-    phone = models.CharField(max_length=11, unique=True)
+    phone = models.CharField(max_length=11, unique=True, validators=[PhoneValidator()])
     is_verified = models.BooleanField(
         default=False,
         help_text=_("این فیلد برای تایید  شماره موبایل هست هنگام ارسال د دریافت otp"),
@@ -24,6 +25,8 @@ class User(AbstractUser, ActiveMixin, ModifyMixin, SoftDeleteMixin):
         _("first name"), max_length=150, blank=True, null=True
     )
     last_name = models.CharField(_("last name"), max_length=150, blank=True, null=True)
+    block_description = models.TextField(_("علت بلاکی"), blank=True, null=True)
+    block_date = models.DateTimeField(_("block date"), blank=True, null=True)
 
     EMAIL_FIELD = "email"
     USERNAME_FIELD = "phone"

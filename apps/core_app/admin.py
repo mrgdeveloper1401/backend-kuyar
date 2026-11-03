@@ -49,7 +49,15 @@ class SiteMapAdmin(admin.ModelAdmin):
 @admin.register(PublicNotification)
 class PublicNotificationAdmin(admin.ModelAdmin):
     list_per_page = 30
-    list_display = ("id", "title", "is_active", "created_at", "updated_at")
+    list_display = (
+        "id",
+        "title",
+        "building_id",
+        "neighborhood_id",
+        "is_active",
+        "created_at",
+        "updated_at",
+    )
     list_display_links = ("id", "title")
     list_editable = ("is_active",)
     list_filter = ("is_active",)

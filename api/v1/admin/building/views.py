@@ -176,7 +176,7 @@ class ParkingReservationViewSet(
 
 # TODO, move into other app, for microservice
 @extend_schema(tags=["v1_admin_building"])
-class SupportTicketViewSet(ListModelMixin, RetrieveModelMixin, GenericViewSet):
+class SupportTicketViewSet(ModelViewSet):
     permission_classes = (IsAdminUser,)
     pagination_class = CustomPagination
     queryset = SupportTicket.objects.order_by("-id")

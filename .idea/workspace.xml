@@ -4,26 +4,14 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3ca307b8-8908-4450-95bb-11fd224714e9" name="Changes" comment="add scope in class PostFilter">
+    <list default="true" id="3ca307b8-8908-4450-95bb-11fd224714e9" name="Changes" comment="add is_accept field in model building">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/v1/admin/building/serializers.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/admin/building/serializers.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/v1/admin/core/serializers.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/admin/core/serializers.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/v1/admin/core/urls.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/admin/core/urls.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/v1/admin/core/views.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/admin/core/views.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/v1/admin/feed/urls.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/admin/feed/urls.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/auth_app/migrations/0005_alter_user_is_deleted_alter_useraddress_is_deleted_and_more.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/auth_app/migrations/0005_alter_user_is_deleted_alter_useraddress_is_deleted_and_more.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/building_app/migrations/0019_alter_building_is_deleted_and_more.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/building_app/migrations/0019_alter_building_is_deleted_and_more.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/building_app/models.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/building_app/models.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/chat_app/migrations/0005_alter_conversation_is_deleted_and_more.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/chat_app/migrations/0005_alter_conversation_is_deleted_and_more.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/core_app/migrations/0003_publicnotification.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/core_app/migrations/0003_publicnotification.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/core_app/migrations/0004_alter_city_is_deleted_alter_image_is_deleted_and_more.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/core_app/migrations/0004_alter_city_is_deleted_alter_image_is_deleted_and_more.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/feed_app/admin.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/feed_app/admin.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/feed_app/migrations/0003_alter_comment_is_deleted_alter_post_is_deleted_and_more.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/feed_app/migrations/0003_alter_comment_is_deleted_alter_post_is_deleted_and_more.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/marketplace_app/migrations/0010_alter_businessportfolioitem_is_deleted_and_more.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/marketplace_app/migrations/0010_alter_businessportfolioitem_is_deleted_and_more.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/notification_app/migrations/0002_alter_usernotification_is_deleted.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/notification_app/migrations/0002_alter_usernotification_is_deleted.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/payment_app/migrations/0009_alter_paymenttransaction_is_deleted_and_more.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/payment_app/migrations/0009_alter_paymenttransaction_is_deleted_and_more.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/services_app/migrations/0002_alter_servicecategory_is_deleted_and_more.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/services_app/migrations/0002_alter_servicecategory_is_deleted_and_more.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/base/settings.py" beforeDir="false" afterPath="$PROJECT_DIR$/base/settings.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/v1/admin/auth/filters.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/admin/auth/filters.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/v1/admin/building/views.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/admin/building/views.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/apps/auth_app/models.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/auth_app/models.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/apps/building_app/migrations/0020_building_is_accept.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/building_app/migrations/0020_building_is_accept.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/apps/core_app/admin.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/core_app/admin.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/apps/core_app/models.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/core_app/models.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -152,14 +140,6 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1787515495269</updated>
-    </task>
-    <task id="LOCAL-00025" summary=".">
-      <option name="closed" value="true" />
-      <created>1790174465657</created>
-      <option name="number" value="00025" />
-      <option name="presentableId" value="LOCAL-00025" />
-      <option name="project" value="LOCAL" />
-      <updated>1790174465657</updated>
     </task>
     <task id="LOCAL-00026" summary=".">
       <option name="closed" value="true" />
@@ -545,14 +525,21 @@
       <option name="project" value="LOCAL" />
       <updated>1793129565051</updated>
     </task>
-    <option name="localTasksCounter" value="74" />
+    <task id="LOCAL-00074" summary="add is_accept field in model building">
+      <option name="closed" value="true" />
+      <created>1793173194619</created>
+      <option name="number" value="00074" />
+      <option name="presentableId" value="LOCAL-00074" />
+      <option name="project" value="LOCAL" />
+      <updated>1793173194620</updated>
+    </task>
+    <option name="localTasksCounter" value="75" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="add api user_wallet" />
     <MESSAGE value="add wallet and transaction" />
     <MESSAGE value="add admin unit_charge" />
     <MESSAGE value="add dev cors" />
@@ -577,6 +564,7 @@
     <MESSAGE value="add post_report" />
     <MESSAGE value="add read_only_file in serializer PostReportSerializer" />
     <MESSAGE value="add scope in class PostFilter" />
-    <option name="LAST_COMMIT_MESSAGE" value="add scope in class PostFilter" />
+    <MESSAGE value="add is_accept field in model building" />
+    <option name="LAST_COMMIT_MESSAGE" value="add is_accept field in model building" />
   </component>
 </project>
