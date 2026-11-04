@@ -1,9 +1,8 @@
-from django_filters.rest_framework import FilterSet
+from django_filters.rest_framework import FilterSet, CharFilter
 
 from apps.building_app.models import (
     Neighborhood,
     Building,
-    BuildingUnit,
     BuildingMembership,
     ParkingReservation,
     SupportTicket,
@@ -13,11 +12,11 @@ from apps.building_app.models import (
 
 
 class NeighborhoodFilter(FilterSet):
+    name = CharFilter(field_name="name", lookup_expr="startswith")
+
     class Meta:
         model = Neighborhood
-        fields = {
-            "name": ["icontains"],
-        }
+        fields = ("name",)
 
 
 class BuildingFilter(FilterSet):
