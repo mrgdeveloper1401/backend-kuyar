@@ -20,6 +20,8 @@ class NotificationFilter(FilterSet):
 
 
 class UserPhoneFilter(FilterSet):
+    phone = CharFilter(field_name="phone", lookup_expr="startswith")
+
     class Meta:
         model = User
         fields = ("phone",)
