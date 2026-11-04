@@ -1,4 +1,5 @@
 from drf_spectacular.utils import extend_schema
+from rest_framework.status import HTTP_201_CREATED
 from rest_framework.permissions import IsAdminUser
 from rest_framework.views import APIView
 from rest_framework.viewsets import ModelViewSet
@@ -10,6 +11,7 @@ from api.v1.admin.core.serializers import (
     SiteMapSerializer,
     DashboardCountSerializer,
     PublicNotificationSerializer,
+    SendUserGroupNotificationSerializer,
 )
 from apps.auth_app.models import User
 from apps.building_app.models import Building
@@ -64,3 +66,15 @@ class PublicNotificationViewSet(ModelViewSet):
     permission_classes = (IsAdminUser,)
     pagination_class = CustomPagination
     queryset = PublicNotification.objects.order_by("-id")
+
+
+@extend_schema(tags=["v1_admin_core"])
+class SendUserGroupNotificationView(APIView):
+    permission_classes = (IsAdminUser,)
+    serializer_class = SendUserGroupNotificationSerializer
+
+    def post(self, request):
+        serializer = self.serializer_class(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        created = serializer.save()
+        return Response({"created_count": len(created)}, status=HTTP_201_CREATED)

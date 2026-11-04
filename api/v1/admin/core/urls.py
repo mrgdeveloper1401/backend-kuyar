@@ -6,6 +6,7 @@ from .views import (
     SiteMapViewSet,
     DashboardCountView,
     PublicNotificationViewSet,
+    SendUserGroupNotificationView,
 )
 
 app_name = "v1_admin_core"
@@ -18,4 +19,9 @@ router.register(
 
 urlpatterns = [
     path("dashboard_count", DashboardCountView.as_view(), name="dashboard_count"),
+    path(
+        "create_user_group_notification",
+        SendUserGroupNotificationView.as_view(),
+        name="user_group_notification",
+    ),
 ] + router.urls

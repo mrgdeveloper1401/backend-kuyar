@@ -4,14 +4,13 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3ca307b8-8908-4450-95bb-11fd224714e9" name="Changes" comment="add is_accept field in model building">
+    <list default="true" id="3ca307b8-8908-4450-95bb-11fd224714e9" name="Changes" comment="update filter neighborhood">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/v1/admin/auth/filters.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/admin/auth/filters.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/v1/admin/building/views.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/admin/building/views.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/auth_app/models.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/auth_app/models.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/building_app/migrations/0020_building_is_accept.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/building_app/migrations/0020_building_is_accept.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/core_app/admin.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/core_app/admin.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/core_app/models.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/core_app/models.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/v1/admin/core/serializers.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/admin/core/serializers.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/v1/admin/core/urls.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/admin/core/urls.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/v1/admin/core/views.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/admin/core/views.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/apps/auth_app/migrations/0008_alter_user_phone.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/auth_app/migrations/0008_alter_user_phone.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/apps/notification_app/models.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/notification_app/models.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -140,22 +139,6 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1787515495269</updated>
-    </task>
-    <task id="LOCAL-00026" summary=".">
-      <option name="closed" value="true" />
-      <created>1790175394162</created>
-      <option name="number" value="00026" />
-      <option name="presentableId" value="LOCAL-00026" />
-      <option name="project" value="LOCAL" />
-      <updated>1790175394163</updated>
-    </task>
-    <task id="LOCAL-00027" summary=".">
-      <option name="closed" value="true" />
-      <created>1790175791903</created>
-      <option name="number" value="00027" />
-      <option name="presentableId" value="LOCAL-00027" />
-      <option name="project" value="LOCAL" />
-      <updated>1790175791903</updated>
     </task>
     <task id="LOCAL-00028" summary=".">
       <option name="closed" value="true" />
@@ -533,15 +516,29 @@
       <option name="project" value="LOCAL" />
       <updated>1793173194620</updated>
     </task>
-    <option name="localTasksCounter" value="75" />
+    <task id="LOCAL-00075" summary="edit search and api">
+      <option name="closed" value="true" />
+      <created>1793738445574</created>
+      <option name="number" value="00075" />
+      <option name="presentableId" value="LOCAL-00075" />
+      <option name="project" value="LOCAL" />
+      <updated>1793738445574</updated>
+    </task>
+    <task id="LOCAL-00076" summary="update filter neighborhood">
+      <option name="closed" value="true" />
+      <created>1793774662504</created>
+      <option name="number" value="00076" />
+      <option name="presentableId" value="LOCAL-00076" />
+      <option name="project" value="LOCAL" />
+      <updated>1793774662506</updated>
+    </task>
+    <option name="localTasksCounter" value="77" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="add wallet and transaction" />
-    <MESSAGE value="add admin unit_charge" />
     <MESSAGE value="add dev cors" />
     <MESSAGE value="add api user and admin site_map" />
     <MESSAGE value="update settings.py and edit run_backup.sh" />
@@ -565,6 +562,8 @@
     <MESSAGE value="add read_only_file in serializer PostReportSerializer" />
     <MESSAGE value="add scope in class PostFilter" />
     <MESSAGE value="add is_accept field in model building" />
-    <option name="LAST_COMMIT_MESSAGE" value="add is_accept field in model building" />
+    <MESSAGE value="edit search and api" />
+    <MESSAGE value="update filter neighborhood" />
+    <option name="LAST_COMMIT_MESSAGE" value="update filter neighborhood" />
   </component>
 </project>

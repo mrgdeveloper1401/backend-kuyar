@@ -14,7 +14,7 @@ class UserNotification(ActiveMixin, ModifyMixin, SoftDeleteMixin):
     )
     title = models.CharField(max_length=256)
     content = models.TextField()
-    url_link = models.CharField(max_length=512)
+    url_link = models.CharField(max_length=512, blank=True, null=True)
     is_read = models.BooleanField(default=False)
 
     class Meta:

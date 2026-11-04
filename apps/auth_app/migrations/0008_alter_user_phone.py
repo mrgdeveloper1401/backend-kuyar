@@ -5,15 +5,18 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('auth_app', '0007_user_block_date'),
+        ("auth_app", "0007_user_block_date"),
     ]
 
     operations = [
         migrations.AlterField(
-            model_name='user',
-            name='phone',
-            field=models.CharField(max_length=11, unique=True, validators=[apps.auth_app.validators.PhoneValidator()]),
+            model_name="user",
+            name="phone",
+            field=models.CharField(
+                max_length=11,
+                unique=True,
+                validators=[apps.auth_app.validators.PhoneValidator()],
+            ),
         ),
     ]
