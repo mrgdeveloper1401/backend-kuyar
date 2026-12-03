@@ -128,7 +128,7 @@ class Building(ModifyMixin, ActiveMixin, SoftDeleteMixin):
     city_id = models.IntegerField(verbose_name=_("شناسه شهر"), db_index=True)
 
     neighborhood = models.ForeignKey(
-        Neighborhood, on_delete=models.DO_NOTHING, related_name="neighbor_buildings"
+        Neighborhood, on_delete=models.DO_NOTHING, related_name="neighbor_buildings", blank=True, null=True
     )
 
     address = models.CharField(verbose_name=_("آدرس"), max_length=255)

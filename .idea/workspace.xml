@@ -4,9 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3ca307b8-8908-4450-95bb-11fd224714e9" name="Changes" comment="update id">
-      <change beforePath="$PROJECT_DIR$/api/v1/admin/auth/filters.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/admin/auth/filters.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/auth_app/models.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/auth_app/models.py" afterDir="false" />
+    <list default="true" id="3ca307b8-8908-4450-95bb-11fd224714e9" name="Changes" comment="edit filter UserFilter">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/apps/building_app/models.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/building_app/models.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -34,29 +34,29 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "ASKED_MARK_IGNORED_FILES_AS_EXCLUDED": "true",
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "Python.django.executor": "Run",
-    "Python.selectors.executor": "Debug",
-    "Python.services.executor": "Run",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "codeWithMe.voiceChat.enabledByDefault": "false",
-    "git-widget-placeholder": "master",
-    "last_opened_file_path": "/home/mg/Desktop/django-projects/nextdoor/apps/core_app/management/commands",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.jshint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.jshint": "",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "settings.editor.selected.configurable": "editor.preferences.completion.inline"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ASKED_MARK_IGNORED_FILES_AS_EXCLUDED&quot;: &quot;true&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;Python.django.executor&quot;: &quot;Run&quot;,
+    &quot;Python.selectors.executor&quot;: &quot;Debug&quot;,
+    &quot;Python.services.executor&quot;: &quot;Run&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
+    &quot;last_opened_file_path&quot;: &quot;/home/mg/Desktop/django-projects/nextdoor/apps/core_app/management/commands&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;editor.preferences.completion.inline&quot;
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="$PROJECT_DIR$/apps/core_app/management/commands" />
@@ -110,38 +110,6 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1787515495269</updated>
-    </task>
-    <task id="LOCAL-00034" summary="edit asgi for bug fix app not ready">
-      <option name="closed" value="true" />
-      <created>1790187260214</created>
-      <option name="number" value="00034" />
-      <option name="presentableId" value="LOCAL-00034" />
-      <option name="project" value="LOCAL" />
-      <updated>1790187260214</updated>
-    </task>
-    <task id="LOCAL-00035" summary="add manage UserManager">
-      <option name="closed" value="true" />
-      <created>1790232867073</created>
-      <option name="number" value="00035" />
-      <option name="presentableId" value="LOCAL-00035" />
-      <option name="project" value="LOCAL" />
-      <updated>1790232867073</updated>
-    </task>
-    <task id="LOCAL-00036" summary="add secure header">
-      <option name="closed" value="true" />
-      <created>1790239092885</created>
-      <option name="number" value="00036" />
-      <option name="presentableId" value="LOCAL-00036" />
-      <option name="project" value="LOCAL" />
-      <updated>1790239092885</updated>
-    </task>
-    <task id="LOCAL-00037" summary="edit permission api admin">
-      <option name="closed" value="true" />
-      <created>1790243916583</created>
-      <option name="number" value="00037" />
-      <option name="presentableId" value="LOCAL-00037" />
-      <option name="project" value="LOCAL" />
-      <updated>1790243916583</updated>
     </task>
     <task id="LOCAL-00038" summary="edit api v1_building_user">
       <option name="closed" value="true" />
@@ -503,14 +471,45 @@
       <option name="project" value="LOCAL" />
       <updated>1796291542327</updated>
     </task>
-    <option name="localTasksCounter" value="83" />
+    <task id="LOCAL-00083" summary="edit filter UserFilter">
+      <option name="closed" value="true" />
+      <created>1796304877291</created>
+      <option name="number" value="00083" />
+      <option name="presentableId" value="LOCAL-00083" />
+      <option name="project" value="LOCAL" />
+      <updated>1796304877291</updated>
+    </task>
+    <task id="LOCAL-00084" summary="edit filter UserFilter">
+      <option name="closed" value="true" />
+      <created>1796305567020</created>
+      <option name="number" value="00084" />
+      <option name="presentableId" value="LOCAL-00084" />
+      <option name="project" value="LOCAL" />
+      <updated>1796305567020</updated>
+    </task>
+    <task id="LOCAL-00085" summary="edit filter UserFilter">
+      <option name="closed" value="true" />
+      <created>1796305682070</created>
+      <option name="number" value="00085" />
+      <option name="presentableId" value="LOCAL-00085" />
+      <option name="project" value="LOCAL" />
+      <updated>1796305682070</updated>
+    </task>
+    <task id="LOCAL-00086" summary="edit filter UserFilter">
+      <option name="closed" value="true" />
+      <created>1796305875823</created>
+      <option name="number" value="00086" />
+      <option name="presentableId" value="LOCAL-00086" />
+      <option name="project" value="LOCAL" />
+      <updated>1796305875823</updated>
+    </task>
+    <option name="localTasksCounter" value="87" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="add api me" />
     <MESSAGE value="edit route admin apis" />
     <MESSAGE value="add api token refresh" />
     <MESSAGE value="add api dashboard_count" />
@@ -535,6 +534,7 @@
     <MESSAGE value="edit admin user_address and user and user_verif" />
     <MESSAGE value="add management state and city" />
     <MESSAGE value="update id" />
-    <option name="LAST_COMMIT_MESSAGE" value="update id" />
+    <MESSAGE value="edit filter UserFilter" />
+    <option name="LAST_COMMIT_MESSAGE" value="edit filter UserFilter" />
   </component>
 </project>
