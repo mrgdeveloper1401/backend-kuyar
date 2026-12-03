@@ -20,6 +20,8 @@ class NeighborhoodFilter(FilterSet):
 
 
 class BuildingFilter(FilterSet):
+    name = CharFilter(field_name="name", lookup_expr="startswith")
+
     class Meta:
         model = Building
         fields = ("creator_user_id", "city_id", "neighborhood_id", "name")
