@@ -70,7 +70,9 @@ class Command(BaseCommand):
             cid = c["id"]
             if cid in seen:
                 self.stdout.write(
-                    self.style.WARNING(f"Duplicate city id skipped: {cid} ({c['name']})")
+                    self.style.WARNING(
+                        f"Duplicate city id skipped: {cid} ({c['name']})"
+                    )
                 )
                 continue
             seen.add(cid)
@@ -141,7 +143,9 @@ class Command(BaseCommand):
                 City.objects.bulk_create(to_create, batch_size=1000)
             if to_update:
                 City.objects.bulk_update(
-                    to_update, ["name", "state_id", "is_active", "updated_at"], batch_size=1000
+                    to_update,
+                    ["name", "state_id", "is_active", "updated_at"],
+                    batch_size=1000,
                 )
 
         self.stdout.write(

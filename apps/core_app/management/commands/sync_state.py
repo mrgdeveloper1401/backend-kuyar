@@ -43,7 +43,9 @@ class Command(BaseCommand):
         to_update = []
 
         # همه id های موجود را یک‌جا بگیر
-        existing = {s.id: s for s in State.objects.filter(id__in=[p["id"] for p in data])}
+        existing = {
+            s.id: s for s in State.objects.filter(id__in=[p["id"] for p in data])
+        }
 
         for item in data:
             sid = item["id"]

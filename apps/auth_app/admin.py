@@ -72,7 +72,16 @@ class UserAdmin(BaseUserAdmin):
 @admin.register(UserAddress)
 class UserAddressAdmin(admin.ModelAdmin):
     show_full_result_count = False
-    list_display = ("id", "city_id", "state_id", "user_id", "title", "postal_code", "latitude", "longitude")
+    list_display = (
+        "id",
+        "city_id",
+        "state_id",
+        "user_id",
+        "title",
+        "postal_code",
+        "latitude",
+        "longitude",
+    )
     list_per_page = 30
     list_display_links = list_display
 
@@ -101,6 +110,7 @@ class UserVerifyAdmin(admin.ModelAdmin):
 
     def user_phone(self, obj):
         return obj.user.phone
+
     user_phone.short_description = _("Phone Number")
 
     def get_queryset(self, request: HttpRequest) -> QuerySet:

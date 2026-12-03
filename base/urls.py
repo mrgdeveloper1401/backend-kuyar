@@ -9,6 +9,7 @@ from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView
 from ninja import NinjaAPI, Swagger
 from ninja.parser import Parser
 from ninja.renderers import BaseRenderer
+
 # from ninja.throttling import AuthRateThrottle, AnonRateThrottle
 from ninja.types import DictStrAny
 

@@ -4,8 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3ca307b8-8908-4450-95bb-11fd224714e9" name="Changes" comment="add management state and city">
-      <change beforePath="$PROJECT_DIR$/apps/core_app/management/commands/sync_state_cities.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/core_app/management/commands/sync_state_cities.py" afterDir="false" />
+    <list default="true" id="3ca307b8-8908-4450-95bb-11fd224714e9" name="Changes" comment="update id">
+      <change beforePath="$PROJECT_DIR$/api/v1/admin/auth/filters.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/admin/auth/filters.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/apps/auth_app/models.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/auth_app/models.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -109,22 +110,6 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1787515495269</updated>
-    </task>
-    <task id="LOCAL-00032" summary="edit import in asgi.py">
-      <option name="closed" value="true" />
-      <created>1790186107916</created>
-      <option name="number" value="00032" />
-      <option name="presentableId" value="LOCAL-00032" />
-      <option name="project" value="LOCAL" />
-      <updated>1790186107916</updated>
-    </task>
-    <task id="LOCAL-00033" summary=".">
-      <option name="closed" value="true" />
-      <created>1790186785624</created>
-      <option name="number" value="00033" />
-      <option name="presentableId" value="LOCAL-00033" />
-      <option name="project" value="LOCAL" />
-      <updated>1790186785625</updated>
     </task>
     <task id="LOCAL-00034" summary="edit asgi for bug fix app not ready">
       <option name="closed" value="true" />
@@ -502,14 +487,29 @@
       <option name="project" value="LOCAL" />
       <updated>1796290260901</updated>
     </task>
-    <option name="localTasksCounter" value="81" />
+    <task id="LOCAL-00081" summary="update id">
+      <option name="closed" value="true" />
+      <created>1796290851651</created>
+      <option name="number" value="00081" />
+      <option name="presentableId" value="LOCAL-00081" />
+      <option name="project" value="LOCAL" />
+      <updated>1796290851652</updated>
+    </task>
+    <task id="LOCAL-00082" summary="update id">
+      <option name="closed" value="true" />
+      <created>1796291542327</created>
+      <option name="number" value="00082" />
+      <option name="presentableId" value="LOCAL-00082" />
+      <option name="project" value="LOCAL" />
+      <updated>1796291542327</updated>
+    </task>
+    <option name="localTasksCounter" value="83" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="add api in all urls" />
     <MESSAGE value="add api me" />
     <MESSAGE value="edit route admin apis" />
     <MESSAGE value="add api token refresh" />
@@ -534,6 +534,7 @@
     <MESSAGE value="edit filter UserPhoneFilter" />
     <MESSAGE value="edit admin user_address and user and user_verif" />
     <MESSAGE value="add management state and city" />
-    <option name="LAST_COMMIT_MESSAGE" value="add management state and city" />
+    <MESSAGE value="update id" />
+    <option name="LAST_COMMIT_MESSAGE" value="update id" />
   </component>
 </project>
