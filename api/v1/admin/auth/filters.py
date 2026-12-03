@@ -21,7 +21,7 @@ class UserFilter(FilterSet):
             return queryset
 
         if values.isdigit():
-            return queryset.filter(phone__startswith=int(values))
+            return queryset.filter(phone__startswith=values)
 
         return queryset.filter(
             Q(first_name__startswith=value) | Q(last_name__startswith=value)
