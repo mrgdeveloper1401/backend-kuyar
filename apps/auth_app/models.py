@@ -15,6 +15,7 @@ class UserRoleChoices(models.TextChoices):
 
 
 class User(AbstractUser, ActiveMixin, ModifyMixin, SoftDeleteMixin):
+    # TODO, use index gin in field (phone, first_name, last_name)
     phone = models.CharField(max_length=11, unique=True, validators=[PhoneValidator()])
     is_verified = models.BooleanField(
         default=False,

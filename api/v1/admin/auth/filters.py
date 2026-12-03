@@ -7,10 +7,11 @@ from apps.notification_app.models import UserNotification
 class UserFilter(FilterSet):
     phone = CharFilter(field_name="phone", lookup_expr="startswith")
     first_name = CharFilter(field_name="first_name", lookup_expr="startswith")
+    last_name = CharFilter(field_name="last_name", lookup_expr="startswith")
 
     class Meta:
         model = User
-        fields = ("phone", "username", "email", "first_name")
+        fields = ("phone", "first_name", "last_name")
 
 
 class NotificationFilter(FilterSet):
