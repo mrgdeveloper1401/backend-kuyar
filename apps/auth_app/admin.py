@@ -16,7 +16,7 @@ class UserAdmin(BaseUserAdmin):
         "username",
         "email",
         "is_active",
-        "is_deleted",
+        "is_verified",
         "id",
         "last_login",
         "created_at",
@@ -25,6 +25,8 @@ class UserAdmin(BaseUserAdmin):
     list_display_links = ("phone", "username", "email")
     list_per_page = 30
     ordering = ("-id",)
+    readonly_fields = ("last_login", "date_joined")
+    list_editable = ("is_active", "is_verified")
     fieldsets = (
         (None, {"fields": ("username", "password")}),
         (_("Personal info"), {"fields": ("first_name", "last_name", "email", "phone")}),
@@ -70,6 +72,9 @@ class UserAdmin(BaseUserAdmin):
 @admin.register(UserAddress)
 class UserAddressAdmin(admin.ModelAdmin):
     show_full_result_count = False
+    list_display = ("id", "city_id", "state_id", "user_id", "title", "postal_code", "latitude", "longitude")
+    list_per_page = 30
+    list_display_links = list_display
 
 
 @admin.register(UserVerify)
@@ -92,10 +97,10 @@ class UserVerifyAdmin(admin.ModelAdmin):
     search_help_text = _(
         "برای جست و جو میتوانید از شماره تلفن یا ای دی کاربر استفاده کنید"
     )
+    list_select_related = ("user",)
 
     def user_phone(self, obj):
         return obj.user.phone
-
     user_phone.short_description = _("Phone Number")
 
     def get_queryset(self, request: HttpRequest) -> QuerySet:
@@ -106,6 +111,4 @@ class UserVerifyAdmin(admin.ModelAdmin):
             "created_at",
             "updated_at",
         )
-        if "change_list" in request.resolver_match.url_name:
-            return super().get_queryset(request).select_related("user").only(*fields)
-        return super().get_queryset(request)
+        return super().get_queryset(request).only(*fields)

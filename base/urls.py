@@ -6,10 +6,10 @@ from django.contrib import admin
 from django.http import HttpRequest
 from django.urls import path, include
 from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView
-from ninja import NinjaAPI
+from ninja import NinjaAPI, Swagger
 from ninja.parser import Parser
 from ninja.renderers import BaseRenderer
-from ninja.throttling import AuthRateThrottle, AnonRateThrottle
+# from ninja.throttling import AuthRateThrottle, AnonRateThrottle
 from ninja.types import DictStrAny
 
 # router
@@ -48,13 +48,14 @@ api = NinjaAPI(
     title="Ninja API",
     description="Ninja API",
     docs_url="/docs",
+    docs=Swagger(),
     openapi_url="/openapi.json",
     parser=ORJSONParser(),
     renderer=ORJSONRenderer(),
-    throttle=[
-        AuthRateThrottle("60/m"),
-        AnonRateThrottle("30/m"),
-    ],
+    # throttle=[
+    #     AuthRateThrottle("60/m"),
+    #     AnonRateThrottle("30/m"),
+    # ],
 )
 
 

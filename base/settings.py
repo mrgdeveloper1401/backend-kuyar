@@ -75,32 +75,6 @@ TEMPLATES = [
     },
 ]
 
-# Database
-# https://docs.djangoproject.com/en/6.1/ref/settings/#databases
-# MIN_SIZE = config("MIN_SIZE", cast=int, default=4)
-# MAX_SIZE = config("MAX_SIZE", cast=int, default=10)  # for 5 worker --> 5 * 10 = 50
-# MAX_IDLE = config("MAX_IDLE", cast=int, default=300)
-# MAX_LIFETIME = config("MAX_LIFETIME", cast=int, default=3600)
-# TIME_OUT = config("TIME_OUT", cast=int, default=10)
-
-# DATABASES = {
-#     "default": {
-#         "ENGINE": "django.db.backends.postgresql",
-#         "NAME": config("DB_NAME", default="nextdoor"),
-#         "USER": config("DB_USER", default="postgres"),
-#         "PASSWORD": config("DB_PASSWORD", default="postgres"),
-#         "HOST": config("DB_HOST", default="localhost"),
-#         "PORT": config("DB_PORT", default=6432, cast=int),
-#         "OPTIONS": {
-#             "pool": {
-#                 "min_size": MIN_SIZE,  # حداقل 4 کانکشن همیشه باز و آماده (به ازای هر ورکر)
-#                 "max_size": MAX_SIZE,  # اجازه رشد تا 10 کانکشن در پیک ترافیک (به ازای هر ورکر)
-#                 "max_idle": MAX_IDLE,  # بستن کانکشن‌های اضافی پس از 5 دقیقه (300 ثانیه) بیکاری
-#                 "max_lifetime": MAX_LIFETIME,  # نوسازی هر کانکشن پس از 1 ساعت (جلوگیری از کانکشن‌های زامبی)
-#                 "timeout": TIME_OUT,  # حداکثر 10 ثانیه انتظار برای گرفتن کانکشن (جلوگیری از قفل شدن ورکر)
-#             }
-#         },
-#     }
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.postgresql",
@@ -111,8 +85,12 @@ DATABASES = {
         "PORT": config("DB_PORT", default=6432, cast=int),
         "CONN_MAX_AGE": config("CONN_MAX_AGE", default=60, cast=int),
         "CONN_HEALTH_CHECKS": config("CONN_HEALTH_CHECKS", cast=bool, default=True),
+        "DISABLE_SERVER_SIDE_CURSORS": config(
+            "DISABLE_SERVER_SIDE_CURSORS", cast=bool, default=True
+        ),
         "OPTIONS": {
-            "connect_timeout": config("POSTDB_CONNECT_TIMEOUT", cast=int, default=5)
+            "connect_timeout": config("POSTDB_CONNECT_TIMEOUT", cast=int, default=5),
+            "prepare_threshold": None,  # when using # psycopg3 + pgBouncer transaction mode
         },
     },
 }
@@ -200,7 +178,7 @@ REST_FRAMEWORK = {
 }
 
 # jwt
-ACCESS_TOKEN_LIFETIME = config("ACCESS_TOKEN_LIFETIME", cast=int, default=60)
+ACCESS_TOKEN_LIFETIME = config("ACCESS_TOKEN_LIFETIME", cast=int, default=300)
 REFRESH_TOKEN_LIFETIME = config("REFRESH_TOKEN_LIFETIME", cast=int, default=365)
 SIMPLE_JWT = {
     "ACCESS_TOKEN_LIFETIME": timedelta(minutes=ACCESS_TOKEN_LIFETIME),
@@ -215,16 +193,11 @@ CELERY_TASK_SERIALIZER = "json"
 CELERY_RESULT_SERIALIZER = "json"
 CELERY_ACCEPT_CONTENT = ["json"]
 CELERY_TIMEZONE = "Asia/Tehran"
-CELERY_ENABLE_UTC = True
 CELERY_TASK_ACKS_LATE = False  # تسک وقتی از صف حذف می‌شود که واقعاً اجرا شده باشد.
 if CELERY_TASK_ACKS_LATE:
     # اگر worker هنگام اجرای تسک از بین برود، تسک دوباره به صف برگردد.
     CELERY_TASK_REJECT_ON_WORKER_LOST = True
 
-# قبل از kill شدن، یک exception می‌دهد
-CELERY_TASK_SOFT_TIME_LIMIT = config(
-    "CELERY_TASK_SOFT_TIME_LIMIT", cast=int, default=30
-)
 # بعد از این زمان، تسک به زور قطع می‌شود
 CELERY_TASK_TIME_LIMIT = config("CELERY_TASK_TIME_LIMIT", cast=int, default=45)
 # اگر نتیجه تسک لازم نیست، ذخیره نشود
@@ -285,7 +258,7 @@ CACHES = {
             "CLIENT_CLASS": "django_redis.client.DefaultClient",
             "CONNECTION_POOL_KWARGS": {
                 "max_connections": config(
-                    "REDIS_MAX_CONNECTION", cast=int, default=20
+                    "REDIS_MAX_CONNECTION", cast=int, default=15
                 ),  # Total: 5 workers × 20 = 100 connections maximum
                 "retry_on_timeout": config(
                     "REDIS_DEFAULT_POOL_RETRY_TIMEOUT", default=True, cast=bool
