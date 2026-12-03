@@ -9,10 +9,11 @@ class UserFilter(FilterSet):
     phone = CharFilter(field_name="phone", lookup_expr="startswith")
     first_name = CharFilter(field_name="first_name", lookup_expr="startswith")
     last_name = CharFilter(field_name="last_name", lookup_expr="startswith")
+    search = CharFilter(method="filter_search")
 
     class Meta:
         model = User
-        fields = ("phone", "first_name", "last_name")
+        fields = ("phone", "first_name", "last_name", "search")
 
     def filter_search(self, queryset, name, value):
         values = value.strip()
