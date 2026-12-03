@@ -64,7 +64,6 @@ class Command(BaseCommand):
             else:
                 to_create.append(
                     State(
-                        id=sid,
                         name=name,
                         is_active=True,
                         is_deleted=False,

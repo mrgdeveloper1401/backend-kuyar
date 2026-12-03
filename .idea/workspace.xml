@@ -4,17 +4,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3ca307b8-8908-4450-95bb-11fd224714e9" name="Changes" comment="edit admin user_address and user and user_verif">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/base/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/base/asgi.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/base/handler.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/base/settings.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/base/urls.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/base/utils/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/base/utils/dj_celery.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/base/utils/kavenegar.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/base/wsgi.py" beforeDir="false" />
+    <list default="true" id="3ca307b8-8908-4450-95bb-11fd224714e9" name="Changes" comment="add management state and city">
+      <change beforePath="$PROJECT_DIR$/apps/core_app/management/commands/sync_state_cities.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/core_app/management/commands/sync_state_cities.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -118,14 +109,6 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1787515495269</updated>
-    </task>
-    <task id="LOCAL-00031" summary="add gunicorn and django-cors-header">
-      <option name="closed" value="true" />
-      <created>1790177612024</created>
-      <option name="number" value="00031" />
-      <option name="presentableId" value="LOCAL-00031" />
-      <option name="project" value="LOCAL" />
-      <updated>1790177612025</updated>
     </task>
     <task id="LOCAL-00032" summary="edit import in asgi.py">
       <option name="closed" value="true" />
@@ -511,14 +494,21 @@
       <option name="project" value="LOCAL" />
       <updated>1796288064035</updated>
     </task>
-    <option name="localTasksCounter" value="80" />
+    <task id="LOCAL-00080" summary="add management state and city">
+      <option name="closed" value="true" />
+      <created>1796290260901</created>
+      <option name="number" value="00080" />
+      <option name="presentableId" value="LOCAL-00080" />
+      <option name="project" value="LOCAL" />
+      <updated>1796290260901</updated>
+    </task>
+    <option name="localTasksCounter" value="81" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="update SECURE_SSL_REDIRECT" />
     <MESSAGE value="add api in all urls" />
     <MESSAGE value="add api me" />
     <MESSAGE value="edit route admin apis" />
@@ -543,6 +533,7 @@
     <MESSAGE value="add api send notification group serializer" />
     <MESSAGE value="edit filter UserPhoneFilter" />
     <MESSAGE value="edit admin user_address and user and user_verif" />
-    <option name="LAST_COMMIT_MESSAGE" value="edit admin user_address and user and user_verif" />
+    <MESSAGE value="add management state and city" />
+    <option name="LAST_COMMIT_MESSAGE" value="add management state and city" />
   </component>
 </project>

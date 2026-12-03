@@ -119,7 +119,6 @@ class Command(BaseCommand):
             else:
                 to_create.append(
                     City(
-                        id=cid,
                         name=name,
                         state_id=state_id,
                         is_active=True,
