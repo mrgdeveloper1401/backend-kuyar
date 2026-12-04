@@ -2,12 +2,16 @@
 import orjson
 from channels.generic.websocket import AsyncWebsocketConsumer
 
-from apps.chat_app.services import is_user_participant, create_chat_message
+from apps.chat_app.services import (
+    is_user_participant,
+    create_chat_message,
+    is_staff_user,
+)
 
 
 class ChatConsumer(AsyncWebsocketConsumer):
     async def connect(self):
-        self.conversation_id = self.scope["url_route"]["kwargs"]["conversation_id"]
+        self.conversation_id = int(self.scope["url_route"]["kwargs"]["conversation_id"])
         self.room_group_name = f"chat_{self.conversation_id}"
         self.user_id = self.scope.get("user_id")
 
@@ -15,8 +19,9 @@ class ChatConsumer(AsyncWebsocketConsumer):
             await self.close(code=4001)  # Unauthorized
             return
 
-        has_access = await is_user_participant(self.conversation_id, self.user_id)
-        if not has_access:
+        # has_access = await is_user_participant(self.conversation_id, self.user_id)
+        staff_user = await is_staff_user(user_id=self.user_id)
+        if not staff_user:
             await self.close(code=4003)  # Forbidden
             return
 

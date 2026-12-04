@@ -42,13 +42,13 @@ class ChatMessageViewSet(ModelViewSet):
     """
 
     serializer_class = AdminMessageSerializer
-    # pagination_class = CustomPagination
+    pagination_class = CustomPagination
 
     def get_queryset(self):
         conversation_id = self.kwargs["conversation_pk"]
         return Message.objects.filter(conversation_id=conversation_id).prefetch_related(
             "message_files"
-        )
+        ).order_by('id')
 
     def get_serializer_class(self):
         if self.action in ("update", "partial_update"):

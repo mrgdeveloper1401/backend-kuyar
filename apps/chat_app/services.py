@@ -1,12 +1,10 @@
 # apps/chat_app/services.py
 from channels.db import database_sync_to_async
-from django.db.models import Q
 
+from apps.auth_app.models import User
 from apps.chat_app.models import (
     ConversationParticipant,
     Message,
-    # UserBlock,
-    Conversation,
 )
 
 
@@ -19,16 +17,24 @@ def is_user_participant(conversation_id: int, user_id: int) -> bool:
 
 
 @database_sync_to_async
+def is_staff_user(user_id: int) -> bool:
+    return User.objects.filter(id=user_id, is_staff=True).exists()
+
+
+@database_sync_to_async
 def create_chat_message(conversation_id: int, sender_user_id, content):
     message = Message.objects.create(
         conversation_id=conversation_id, sender_user_id=sender_user_id, content=content
     )
     return {
         "id": message.id,
-        "conversation_id": message.conversation_id,
+        "conversation": int(conversation_id),
         "sender_user_id": message.sender_user_id,
         "content": message.content,
+        "is_active": message.is_active,
         "created_at": message.created_at.isoformat(),
+        "updated_at": message.updated_at.isoformat(),
+        "message_files": [],
     }
 
 
