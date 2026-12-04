@@ -9,7 +9,7 @@ router = SimpleRouter()
 router.register(
     "conversation", ChatConversationViewSet, basename="building_conversation"
 )
-router.register('upload_file_chat', UploadFileChatViewSet, basename="upload_file_chat")
+router.register("upload_file_chat", UploadFileChatViewSet, basename="upload_file_chat")
 
 conversation_router = NestedSimpleRouter(router, r"conversation", lookup="conversation")
 conversation_router.register("message", ChatMessageViewSet, basename="message")

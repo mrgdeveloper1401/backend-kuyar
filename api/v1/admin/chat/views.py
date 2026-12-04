@@ -10,7 +10,8 @@ from api.v1.admin.chat.serializers import (
     AdminConversationSerializer,
     AdminMessageSerializer,
     UpdateConversationSerializer,
-    AdminUpdateMessageSerializer, UploadFileSerializer,
+    AdminUpdateMessageSerializer,
+    UploadFileSerializer,
 )
 from apps.chat_app.models import Conversation, Message, UploadFile
 
@@ -57,13 +58,19 @@ class ChatMessageViewSet(ModelViewSet):
 
     def get_serializer_context(self):
         context = super().get_serializer_context()
-        context['conversation_id'] = self.kwargs["conversation_pk"]
+        context["conversation_id"] = self.kwargs["conversation_pk"]
         return context
 
 
 @extend_schema(tags=["v1_chat"])
-class UploadFileChatViewSet(CreateModelMixin, ListModelMixin, RetrieveModelMixin, GenericViewSet):
+class UploadFileChatViewSet(
+    CreateModelMixin, ListModelMixin, RetrieveModelMixin, GenericViewSet
+):
     serializer_class = UploadFileSerializer
     permission_classes = (IsAdminUser,)
-    queryset = UploadFile.objects.filter(is_active=True).defer("is_deleted", "deleted_at").order_by('-id')
+    queryset = (
+        UploadFile.objects.filter(is_active=True)
+        .defer("is_deleted", "deleted_at")
+        .order_by("-id")
+    )
     pagination_class = CustomPagination

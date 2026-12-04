@@ -28,9 +28,7 @@ def create_chat_message(conversation_id: int, sender_user_id, content):
         "conversation_id": message.conversation_id,
         "sender_user_id": message.sender_user_id,
         "content": message.content,
-        "created_at": message.created_at.isoformat()
-        if hasattr(message, "created_at")
-        else None,
+        "created_at": message.created_at.isoformat(),
     }
 
 

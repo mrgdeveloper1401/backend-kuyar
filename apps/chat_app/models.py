@@ -69,18 +69,3 @@ class Message(ModifyMixin, SoftDeleteMixin, ActiveMixin):
         indexes = [
             models.Index(fields=["conversation", "-created_at"]),
         ]
-
-
-# class UserBlock(ModifyMixin, SoftDeleteMixin):
-#     blocker_user_id = models.BigIntegerField(
-#         db_index=True, help_text=_("آیدی کاربری که بلاک می‌کند")
-#     )
-#     blocked_user_id = models.BigIntegerField(
-#         db_index=True, help_text=_("آیدی کاربری که بلاک شده است")
-#     )
-#
-#     class Meta:
-#         db_table = "chat_user_block"
-#         indexes = [
-#             models.Index(fields=["blocker_user_id", "blocked_user_id"]),
-#         ]

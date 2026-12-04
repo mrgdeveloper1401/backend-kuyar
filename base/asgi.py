@@ -11,7 +11,7 @@ django_asgi_application = get_asgi_application()
 
 from channels.routing import ProtocolTypeRouter, URLRouter
 import apps.chat_app.routing
-from apps.chat_app.middleware import JwtAuthMiddleware
+from base.utils.jwt_auth import JwtAuthMiddleware
 
 application = ProtocolTypeRouter(
     {

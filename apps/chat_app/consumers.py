@@ -1,13 +1,8 @@
 # apps/chat_app/consumer.py
 import orjson
-from channels.db import database_sync_to_async
 from channels.generic.websocket import AsyncWebsocketConsumer
 
-from apps.chat_app.services import (
-    is_user_participant,
-    create_chat_message,
-    # can_send_message_in_conversation,
-)
+from apps.chat_app.services import is_user_participant, create_chat_message
 
 
 class ChatConsumer(AsyncWebsocketConsumer):
@@ -75,13 +70,4 @@ class ChatConsumer(AsyncWebsocketConsumer):
             await self.send(text_data=orjson.dumps({"error": str(e)}))
 
     async def chat_message_broadcast(self, event):
-        """این متد زمانی صدا زده می‌شود که پیامی از لایه ردیس دریافت شود"""
-        message_data = event["message_data"]
-        await self.send(
-            text_data=orjson.dumps(
-                {
-                    "type": "new_message",
-                    "data": message_data,
-                }
-            )
-        )
+        await self.send(text_data=orjson.dumps(event["message_data"]).decode())
