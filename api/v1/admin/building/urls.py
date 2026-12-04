@@ -9,8 +9,6 @@ from .views import (
     BuildingMembershipViewSet,
     ParkingSettingViewSet,
     ParkingReservationViewSet,
-    SupportTicketViewSet,
-    SupportTicketMessageViewSet,
     BuildingChargePeriodViewSet,
     UnitChargeViewSet,
 )
@@ -19,7 +17,6 @@ router = SimpleRouter()
 
 router.register("neighborhood", NeighborhoodViewSet, basename="neighborhood")
 router.register("building", BuildingViewSet, basename="building")
-router.register("support_ticket", SupportTicketViewSet, basename="support_ticket")
 router.register(
     "buildign_charge_period",
     BuildingChargePeriodViewSet,
@@ -43,13 +40,6 @@ building_unit_router.register(
     "parking_reservation", ParkingReservationViewSet, basename="parking_reservation"
 )
 
-support_ticket_router = NestedSimpleRouter(
-    router, "support_ticket", lookup="support_ticket"
-)
-support_ticket_router.register(
-    "ticket_message", SupportTicketMessageViewSet, basename="support_ticket_message"
-)
-
 building_charge_period_router = NestedSimpleRouter(
     router, "buildign_charge_period", lookup="period"
 )
@@ -61,6 +51,5 @@ urlpatterns = (
     router.urls
     + building_router.urls
     + building_unit_router.urls
-    + support_ticket_router.urls
     + building_charge_period_router.urls
 )

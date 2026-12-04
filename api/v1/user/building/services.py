@@ -12,15 +12,9 @@ from apps.building_app.models import (
     ResidentRoleChoices,
     ResidentStatusChoices,
     RedFlag,
-    SupportTicket,
-    SupportTicketMessage,
     ParkingReservation,
 )
-from .schema import (
-    SupportTicketCreateSchema,
-    SupportTicketMessageCreateSchema,
-    ParkingReservationCreateSchema,
-)
+from .schema import ParkingReservationCreateSchema
 from .selectors import (
     get_building_by_id,
     is_building_manager,
@@ -28,7 +22,6 @@ from .selectors import (
     check_ref_flag_exists,
     check_neighborhood_selector,
     check_unit_selector,
-    check_ticket_subject_selector,
     check_parking_reservation_exists_selector,
     check_capacity_parking_reservation_services,
 )
@@ -255,38 +248,6 @@ def create_red_flag(
         raise ValueError("شما قبلاً با همین دلیل این مورد را گزارش کرده‌اید.")
 
     return red_flag
-
-
-def create_ticket_subject_services(
-    *, user_id: int, unit_id: int, data: SupportTicketCreateSchema
-):
-    check_unit = check_unit_selector(unit_id=unit_id)
-
-    payload_data = data.model_dump()
-    return SupportTicket.objects.create(
-        requester_user_id=user_id, unit_id=check_unit.id, **payload_data
-    )
-
-
-def create_ticket_message_services(
-    *,
-    user_id: int,
-    unit_id: int,
-    subject_id: int,
-    data: SupportTicketMessageCreateSchema,
-):
-    check_unit = check_unit_selector(unit_id=unit_id)
-
-    check_subject_ticket = check_ticket_subject_selector(
-        subject_id=subject_id, unit_id=check_unit.id
-    )
-
-    payload_data = data.model_dump()
-    return SupportTicketMessage.objects.create(
-        author_user_id=user_id,
-        ticket_id=check_subject_ticket.id,
-        **payload_data,
-    )
 
 
 def create_parking_reservation_services(

@@ -10,8 +10,6 @@ from apps.building_app.models import (
     FlagReasonChoices,
     SeverityChoices,
     BuildingParkingSetting,
-    SupportTicket,
-    SupportTicketMessage,
     ParkingReservation,
     UnitCharge,
 )
@@ -154,30 +152,6 @@ class BuildingParkingSettingSchema(ModelSchema):
     class Meta:
         model = BuildingParkingSetting
         fields = ("id", "unit", "default_spots_per_unit", "guest_spot_count")
-
-
-class SupportTicketCreateSchema(ModelSchema):
-    class Meta:
-        model = SupportTicket
-        fields = ("category", "subject")
-
-
-class SupportTicketOutSchema(ModelSchema):
-    class Meta:
-        model = SupportTicket
-        exclude = ("is_deleted", "deleted_at", "is_active")
-
-
-class SupportTicketMessageCreateSchema(ModelSchema):
-    class Meta:
-        model = SupportTicketMessage
-        fields = ("body",)
-
-
-class SupportTicketMessageOutSchema(ModelSchema):
-    class Meta:
-        model = SupportTicketMessage
-        exclude = ("is_deleted", "deleted_at", "is_active")
 
 
 class ParkingReservationCreateSchema(Schema):

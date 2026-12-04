@@ -19,8 +19,6 @@ from apps.building_app.models import (
     BuildingMembership,
     BuildingParkingSetting,
     ParkingReservation,
-    SupportTicket,
-    SupportTicketMessage,
     BuildingChargePeriod,
     UnitCharge,
 )
@@ -29,7 +27,6 @@ from .filters import (
     BuildingFilter,
     BuildingMembershipFilter,
     ParkingReservationFilter,
-    SupportTicketFilter,
     BuildingChargePeriodFilter,
     UnitChargeFilter,
 )
@@ -41,8 +38,6 @@ from .serializers import (
     BuildingMembershipSerializer,
     ParkingSettingSerializer,
     ParkingReservationSerializer,
-    SupportTicketSerializer,
-    SupportTicketMessageSerializer,
     BuildingChargePeriodSerializer,
     UnitChargeSerializer,
 )
@@ -171,32 +166,6 @@ class ParkingReservationViewSet(
     def get_serializer_context(self):
         context = super().get_serializer_context()
         context["unit_id"] = self.kwargs.get("building_unit_pk")
-        return context
-
-
-# TODO, move into other app, for microservice
-@extend_schema(tags=["v1_admin_building"])
-class SupportTicketViewSet(ModelViewSet):
-    permission_classes = (IsAdminUser,)
-    pagination_class = CustomPagination
-    queryset = SupportTicket.objects.order_by("-id")
-    filterset_class = SupportTicketFilter
-    serializer_class = SupportTicketSerializer
-
-
-@extend_schema(tags=["v1_admin_building"])
-class SupportTicketMessageViewSet(ModelViewSet):
-    permission_classes = (IsAdminUser,)
-    serializer_class = SupportTicketMessageSerializer
-    pagination_class = CustomPagination
-
-    def get_queryset(self):
-        ticket_id = self.kwargs.get("support_ticket_pk")
-        return SupportTicketMessage.objects.filter(ticket_id=ticket_id)
-
-    def get_serializer_context(self):
-        context = super().get_serializer_context()
-        context["ticket_id"] = self.kwargs.get("support_ticket_pk")
         return context
 
 

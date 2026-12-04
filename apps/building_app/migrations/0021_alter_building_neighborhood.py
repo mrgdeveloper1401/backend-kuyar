@@ -5,15 +5,20 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('building_app', '0020_building_is_accept'),
+        ("building_app", "0020_building_is_accept"),
     ]
 
     operations = [
         migrations.AlterField(
-            model_name='building',
-            name='neighborhood',
-            field=models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.DO_NOTHING, related_name='neighbor_buildings', to='building_app.neighborhood'),
+            model_name="building",
+            name="neighborhood",
+            field=models.ForeignKey(
+                blank=True,
+                null=True,
+                on_delete=django.db.models.deletion.DO_NOTHING,
+                related_name="neighbor_buildings",
+                to="building_app.neighborhood",
+            ),
         ),
     ]

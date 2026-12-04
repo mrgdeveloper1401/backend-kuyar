@@ -18,25 +18,10 @@ class UnitChargeStatus(models.TextChoices):
     WAIVED = "WAIVED", _("بخشوده")
 
 
-class SupportTicketStatus(models.TextChoices):
-    OPEN = "OPEN", _("باز")
-    IN_PROGRESS = "IN_PROGRESS", _("در حال بررسی")
-    WAITING_USER = "WAITING_USER", _("منتظر کاربر")
-    RESOLVED = "RESOLVED", _("حل شده")
-    CLOSED = "CLOSED", _("بسته")
-
-
 class ReservationStatus(models.TextChoices):
     CONFIRMED = "CONFIRMED", _("رزرو شده")
     CANCELLED = "CANCELLED", _("لغو شده")
     COMPLETED = "COMPLETED", _("پایان یافته")
-
-
-class SupportTicketCategory(models.TextChoices):
-    PARKING_QUOTA = "PARKING_QUOTA", _("اعتراض به تعداد پارکینگ")
-    PARKING_RESERVATION = "PARKING_RESERVATION", _("اعتراض به رزرو")
-    PARKING_ISSUE = "PARKING_ISSUE", _("مشکل جایگاه پارک")
-    OTHER = "OTHER", _("سایر")
 
 
 class ResidentStatusChoices(models.TextChoices):
@@ -102,6 +87,7 @@ class RedFlag(ModifyMixin, SoftDeleteMixin):
 class Neighborhood(ModifyMixin, ActiveMixin, SoftDeleteMixin):
     """محله"""
 
+    # TODO, write architecture
     name = models.CharField(_("نام محله"), max_length=255)
     lat = models.CharField(max_length=30)
     lng = models.CharField(max_length=30)
@@ -128,7 +114,11 @@ class Building(ModifyMixin, ActiveMixin, SoftDeleteMixin):
     city_id = models.IntegerField(verbose_name=_("شناسه شهر"), db_index=True)
 
     neighborhood = models.ForeignKey(
-        Neighborhood, on_delete=models.DO_NOTHING, related_name="neighbor_buildings", blank=True, null=True
+        Neighborhood,
+        on_delete=models.DO_NOTHING,
+        related_name="neighbor_buildings",
+        blank=True,
+        null=True,
     )
 
     address = models.CharField(verbose_name=_("آدرس"), max_length=255)
@@ -309,47 +299,6 @@ class ParkingReservation(ModifyMixin, SoftDeleteMixin, ActiveMixin):
         db_table = "parking_reservation"
         verbose_name = _("رزرو پارکینگ")
         verbose_name_plural = _("رزروهای پارکینگ")
-
-
-class SupportTicket(ModifyMixin, SoftDeleteMixin, ActiveMixin):
-    """مسیر پشتیبان؛ وابسته به تأیید یا حتی پاسخ مدیر نیست."""
-
-    requester_user_id = models.BigIntegerField(db_index=True)
-    unit = models.ForeignKey(
-        "BuildingUnit",
-        on_delete=models.DO_NOTHING,
-        related_name="support_tickets",
-        null=True,
-        blank=True,
-    )
-    category = models.CharField(max_length=30, choices=SupportTicketCategory.choices)
-    subject = models.CharField(max_length=160)
-    status = models.CharField(
-        max_length=20,
-        choices=SupportTicketStatus.choices,
-        default=SupportTicketStatus.OPEN,
-        db_index=True,
-    )
-    assigned_staff_user_id = models.BigIntegerField(null=True, blank=True)
-    resolved_at = models.DateTimeField(null=True, blank=True)
-
-    class Meta:
-        db_table = "support_ticket"
-        verbose_name = _("تیکت پشتیبانی")
-        verbose_name_plural = _("تیکت‌های پشتیبانی")
-
-
-class SupportTicketMessage(ModifyMixin, SoftDeleteMixin, ActiveMixin):
-    ticket = models.ForeignKey(
-        SupportTicket, on_delete=models.DO_NOTHING, related_name="messages"
-    )
-    author_user_id = models.BigIntegerField(db_index=True)
-    body = models.TextField()
-
-    class Meta:
-        db_table = "support_ticket_message"
-        verbose_name = _("پیام تیکت")
-        verbose_name_plural = _("پیام‌های تیکت")
 
 
 class BuildingChargePeriod(ModifyMixin, SoftDeleteMixin, ActiveMixin):

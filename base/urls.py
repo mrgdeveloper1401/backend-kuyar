@@ -20,6 +20,7 @@ from api.v1.user.notification.api import notification_router
 from api.v1.user.feed.apis import router as feed_router
 from api.v1.user.market_place.apis import router as market_place_router
 from api.v1.user.wallet.apis import router as wallet_router
+from api.v1.user.ticket.api import ticket_router
 
 # common
 from api.utils.authentication import AuthBearer
@@ -71,6 +72,7 @@ api.add_router("/notification/", notification_router, auth=AuthBearer())
 api.add_router("/feed/", feed_router, auth=AuthBearer())
 api.add_router("/market_place/", market_place_router, auth=AuthBearer())
 api.add_router("/wallet/", wallet_router, auth=AuthBearer())
+api.add_router("/ticket/", ticket_router, auth=AuthBearer())
 
 # rest framework router
 urlpatterns = [
@@ -101,6 +103,10 @@ urlpatterns = [
     path(
         "api/v1/admin/payment/",
         include("api.v1.admin.payment.urls", namespace="v1_admin_payment"),
+    ),
+    path(
+        "api/v1/admin/ticket/",
+        include("api.v1.admin.ticket.urls", namespace="v1_admin_ticket"),
     ),
     path("api/schema/", SpectacularAPIView.as_view(), name="schema"),
     path(

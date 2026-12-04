@@ -18,9 +18,7 @@ from apps.building_app.models import (
     RedFlag,
     Neighborhood,
     BuildingParkingSetting,
-    SupportTicket,
     ParkingReservation,
-    SupportTicketMessage,
     UnitCharge,
 )
 
@@ -197,16 +195,6 @@ def show_parking_setting_selector(*, unit_id: int):
         raise ObjectNotFound("parking dose not found")
 
 
-def check_ticket_subject_selector(*, subject_id: int, unit_id: int):
-    try:
-        get_obj = get_object_or_404(
-            SupportTicket, id=subject_id, is_active=True, unit_id=unit_id
-        )
-        return get_obj
-    except SupportTicket.DoesNotExist:
-        raise ObjectNotFound("subject ticket_id not found")
-
-
 def check_parking_reservation_exists_selector(
     *, user_id: int, unit_id: int, is_guest: bool
 ):
@@ -261,18 +249,6 @@ def parking_reservation_services(*, unit_id: int, user_id: int):
     return ParkingReservation.objects.filter(
         reserver_user_id=user_id, unit_id=unit_id, status="CONFIRMED"
     )
-
-
-def subject_ticket_list_selector(*, unit_id: int, user_id: int):
-    """نمایش لیست تیکت ها"""
-    return SupportTicket.objects.filter(
-        unit_id=unit_id, requester_user_id=user_id, is_active=True
-    )
-
-
-def message_ticket_list_selector(*, ticket_id: int):
-    """نمایش پیام های تیکت"""
-    return SupportTicketMessage.objects.filter(ticket_id=ticket_id)
 
 
 def unit_charge_selector(*, unit_id: int):

@@ -11,8 +11,6 @@ from apps.building_app.models import (
     BuildingMembership,
     BuildingParkingSetting,
     ParkingReservation,
-    SupportTicket,
-    SupportTicketMessage,
     BuildingChargePeriod,
     UnitCharge,
 )
@@ -101,30 +99,6 @@ class ParkingReservationSerializer(ModelSerializer):
     @extend_schema_field(DateTimeField())
     def get_ends_at(self, obj):
         return obj.period.upper if obj.period else None
-
-
-class SupportTicketSerializer(ModelSerializer):
-    class Meta:
-        model = SupportTicket
-        exclude = ("is_deleted", "deleted_at")
-        read_only_fields = ("unit",)
-
-
-class SupportTicketMessageSerializer(ModelSerializer):
-    is_admin = BooleanField(read_only=True, source="")
-
-    class Meta:
-        model = SupportTicketMessage
-        exclude = ("is_deleted", "deleted_at")
-        read_only_fields = ("ticket", "author_user_id")
-
-    def create(self, validated_data):
-        ticket_id = self.context.get("ticket_id")
-        author_user_id = self.context.get("request").user.id
-
-        return SupportTicketMessage.objects.create(
-            ticket_id=ticket_id, author_user_id=author_user_id, **validated_data
-        )
 
 
 class BuildingChargePeriodSerializer(ModelSerializer):
