@@ -7,7 +7,7 @@ from .models import (
     ConversationParticipant,
     Conversation,
     MessageFiles,
-    UserBlock,
+    UploadFile,
 )
 
 
@@ -52,7 +52,7 @@ class ConversationParticipantAdmin(admin.ModelAdmin):
 @admin.register(Conversation)
 class ConversationAdmin(admin.ModelAdmin):
     show_full_result_count = False
-    list_display = ("id", "title", "building_id", "chat_type", "created_at")
+    list_display = ("id", "title", "building_id", "created_at")
     list_display_links = list_display
     list_per_page = 20
     list_filter = ("created_at",)
@@ -71,8 +71,16 @@ class MessageFilesAdmin(admin.ModelAdmin):
     search_help_text = _("برای جست و جو میتوانید از ایدی مسیج استفاده کنید")
 
 
-@admin.register(UserBlock)
-class UserBlockAdmin(admin.ModelAdmin):
-    list_display = ("id", "blocker_user_id", "blocked_user_id", "created_at")
+# @admin.register(UserBlock)
+# class UserBlockAdmin(admin.ModelAdmin):
+#     list_display = ("id", "blocker_user_id", "blocked_user_id", "created_at")
+#     list_display_links = list_display
+#     list_per_page = 30
+
+
+@admin.register(UploadFile)
+class UploadFileAdmin(admin.ModelAdmin):
+    show_full_result_count = False
+    list_display = ("id", "media_type", "media_size")
     list_display_links = list_display
-    list_per_page = 30
+    list_per_page = 20

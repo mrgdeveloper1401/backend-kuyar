@@ -6,7 +6,7 @@ from channels.generic.websocket import AsyncWebsocketConsumer
 from apps.chat_app.services import (
     is_user_participant,
     create_chat_message,
-    can_send_message_in_conversation,
+    # can_send_message_in_conversation,
 )
 
 
@@ -46,16 +46,16 @@ class ChatConsumer(AsyncWebsocketConsumer):
                 return
 
             # بررسی وضعیت بلاک قبل از ذخیره پیام
-            can_send_message = await database_sync_to_async(
-                can_send_message_in_conversation
-            )(self.conversation_id, self.user_id)
-            if not can_send_message:
-                await self.send(
-                    text_data=orjson.dumps(
-                        {"error": "امکان ارسال پیام به این کاربر وجود ندارد"}
-                    )
-                )
-                return
+            # can_send_message = await database_sync_to_async(
+            #     can_send_message_in_conversation
+            # )(self.conversation_id, self.user_id)
+            # if not can_send_message:
+            #     await self.send(
+            #         text_data=orjson.dumps(
+            #             {"error": "امکان ارسال پیام به این کاربر وجود ندارد"}
+            #         )
+            #     )
+            #     return
 
             # ارسال پیام
             saved_message = await create_chat_message(

@@ -5,9 +5,8 @@ from django.db.models import Q
 from apps.chat_app.models import (
     ConversationParticipant,
     Message,
-    UserBlock,
+    # UserBlock,
     Conversation,
-    ChatTypeChoices,
 )
 
 
@@ -35,28 +34,28 @@ def create_chat_message(conversation_id: int, sender_user_id, content):
     }
 
 
-def is_blocked_between(user_a_id: int, user_b_id: int) -> bool:
-    """بررسی اینکه آیا ارتباط بلاکی دوطرفه بین دو کاربر وجود دارد یا خیر"""
-    return UserBlock.objects.filter(
-        Q(blocker_user_id=user_a_id, blocked_user_id=user_b_id)
-        | Q(blocker_user_id=user_b_id, blocked_user_id=user_a_id)
-    ).exists()
+# def is_blocked_between(user_a_id: int, user_b_id: int) -> bool:
+#     """بررسی اینکه آیا ارتباط بلاکی دوطرفه بین دو کاربر وجود دارد یا خیر"""
+#     return UserBlock.objects.filter(
+#         Q(blocker_user_id=user_a_id, blocked_user_id=user_b_id)
+#         | Q(blocker_user_id=user_b_id, blocked_user_id=user_a_id)
+#     ).exists()
 
 
-def can_send_message_in_conversation(conversation_id: int, sender_user_id: int) -> bool:
-    """بررسی مجاز بودن ارسال پیام با توجه به نوع گفت‌وگو و وضعیت بلاک"""
-    conversation = Conversation.objects.get(id=conversation_id)
-
-    # در چت مستقیم (DIRECT) نباید هیچ‌کدام دیگری را بلاک کرده باشند
-    if conversation.chat_type == ChatTypeChoices.DIRECT:
-        other_participant = (
-            ConversationParticipant.objects.filter(conversation_id=conversation.id)
-            .exclude(user=sender_user_id)
-            .first()
-        )
-
-        if other_participant and is_blocked_between(
-            sender_user_id, other_participant.user_id
-        ):
-            return False
-    return True
+# def can_send_message_in_conversation(conversation_id: int, sender_user_id: int) -> bool:
+#     """بررسی مجاز بودن ارسال پیام با توجه به نوع گفت‌وگو و وضعیت بلاک"""
+#     conversation = Conversation.objects.get(id=conversation_id)
+#
+#     # در چت  نباید هیچ‌کدام دیگری را بلاک کرده باشند
+#
+#     other_participant = (
+#         ConversationParticipant.objects.filter(conversation_id=conversation.id)
+#         .exclude(user=sender_user_id)
+#         .first()
+#     )
+#
+#     if is_blocked_between(
+#             sender_user_id, other_participant.user_id
+#         ):
+#             return False
+#     return True

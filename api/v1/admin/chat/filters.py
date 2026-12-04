@@ -6,4 +6,4 @@ from apps.chat_app.models import Conversation
 class ChatConversationFilter(FilterSet):
     class Meta:
         model = Conversation
-        fields = ("chat_type", "building_id")
+        fields = ("building_id",)
