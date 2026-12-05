@@ -47,7 +47,12 @@ def create_chat_message(
                 )
                 files_data.append({
                     "id": uf.id,
-                    "message_file": uf.message_file.url if uf.message_file else None,
+                    "message_file": {
+                        "id": uf.id,
+                        "message_file": uf.message_file.url if uf.message_file else None,
+                        "media_type": uf.media_type,
+                        "media_size": uf.media_size,
+                    },
                     "media_type": uf.media_type,
                     "media_size": uf.media_size,
                 })

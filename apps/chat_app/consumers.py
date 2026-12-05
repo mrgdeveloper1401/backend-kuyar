@@ -3,7 +3,6 @@ import orjson
 from channels.generic.websocket import AsyncWebsocketConsumer
 
 from apps.chat_app.services import (
-    is_user_participant,
     create_chat_message,
     is_staff_user,
 )
@@ -43,7 +42,7 @@ class ChatConsumer(AsyncWebsocketConsumer):
             content = data.get("content", "").strip()
             message_file_ids = data.get("message_file_ids") or []
 
-            if not content or not message_file_ids:
+            if not content and not message_file_ids:
                 return
 
             # ارسال پیام

@@ -63,7 +63,7 @@ class ConversationAdmin(admin.ModelAdmin):
 @admin.register(MessageFiles)
 class MessageFilesAdmin(admin.ModelAdmin):
     show_full_result_count = False
-    raw_id_fields = ("message",)
+    raw_id_fields = ("message", "message_file")
     list_display = ("id", "message_id", "created_at")
     list_display_links = list_display
     list_per_page = 20
@@ -81,6 +81,6 @@ class MessageFilesAdmin(admin.ModelAdmin):
 @admin.register(UploadFile)
 class UploadFileAdmin(admin.ModelAdmin):
     show_full_result_count = False
-    list_display = ("id", "media_type", "media_size")
+    list_display = ("id", "media_type", "media_size", "upload_by_id")
     list_display_links = list_display
     list_per_page = 20

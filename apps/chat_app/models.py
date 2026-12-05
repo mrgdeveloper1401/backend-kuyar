@@ -31,6 +31,7 @@ class UploadFile(ModifyMixin, ActiveMixin, SoftDeleteMixin):
         max_length=50, blank=True, null=True, help_text=_("نوع فایل")
     )
     media_size = models.PositiveIntegerField(help_text=_("حجم عکس"), blank=True)
+    upload_by_id = models.BigIntegerField(blank=True, null=True, db_index=True, help_text=_("توسط چه کسی اپلود شده هست"))
 
     def save(self, *args, **kwargs):
         self.media_size = self.message_file.size

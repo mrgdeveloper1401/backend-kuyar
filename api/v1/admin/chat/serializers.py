@@ -67,3 +67,7 @@ class UploadFileSerializer(ModelSerializer):
         model = UploadFile
         exclude = ("is_deleted", "deleted_at")
         read_only_fields = ("media_type", "media_size", "is_active")
+
+    def create(self, validated_data):
+        user_id = self.context["request"].user.id
+        return UploadFile.objects.create(upload_by_id=user_id, **validated_data)
