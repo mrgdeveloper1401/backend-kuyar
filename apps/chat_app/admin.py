@@ -64,7 +64,7 @@ class ConversationAdmin(admin.ModelAdmin):
 class MessageFilesAdmin(admin.ModelAdmin):
     show_full_result_count = False
     raw_id_fields = ("message",)
-    list_display = ("id", "message_id", "media_size", "created_at")
+    list_display = ("id", "message_id", "created_at")
     list_display_links = list_display
     list_per_page = 20
     search_fields = ("=message_id",)
