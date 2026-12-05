@@ -48,10 +48,6 @@ class MessageFiles(ModifyMixin, ActiveMixin, SoftDeleteMixin):
     message = models.ForeignKey(
         "Message", on_delete=models.DO_NOTHING, related_name="message_files"
     )
-    media_type = models.CharField(
-        max_length=50, blank=True, null=True, help_text=_("نوع فایل")
-    )
-    media_size = models.PositiveIntegerField(help_text=_("حجم عکس"), blank=True)
 
     class Meta:
         db_table = "chat_message_files"

@@ -41,27 +41,17 @@ class ChatConsumer(AsyncWebsocketConsumer):
         try:
             data = orjson.loads(text_data)
             content = data.get("content", "").strip()
+            message_file_ids = data.get("message_file_ids") or []
 
-            if not content:
+            if not content or not message_file_ids:
                 return
-
-            # بررسی وضعیت بلاک قبل از ذخیره پیام
-            # can_send_message = await database_sync_to_async(
-            #     can_send_message_in_conversation
-            # )(self.conversation_id, self.user_id)
-            # if not can_send_message:
-            #     await self.send(
-            #         text_data=orjson.dumps(
-            #             {"error": "امکان ارسال پیام به این کاربر وجود ندارد"}
-            #         )
-            #     )
-            #     return
 
             # ارسال پیام
             saved_message = await create_chat_message(
                 conversation_id=self.conversation_id,
                 sender_user_id=self.user_id,
                 content=content,
+                message_file_ids=message_file_ids,
             )
 
             await self.channel_layer.group_send(
