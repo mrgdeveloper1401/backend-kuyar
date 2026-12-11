@@ -137,3 +137,9 @@ class RefreshInputSchema(Schema):
 class TokenOutputSchema(Schema):
     access: str
     access_token_life_time: datetime
+
+
+class UpdateProfileSchema(ModelSchema):
+    class Meta:
+        model = User
+        fields = ("email", "username")

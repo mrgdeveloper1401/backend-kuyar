@@ -5,7 +5,9 @@ from django.db import transaction
 from apps.auth_app.models import User
 from apps.chat_app.models import (
     ConversationParticipant,
-    Message, UploadFile, MessageFiles,
+    Message,
+    UploadFile,
+    MessageFiles,
 )
 
 
@@ -39,23 +41,29 @@ def create_chat_message(
         # اتصال فایل‌ها (اگر آپلود شده باشند)
         files_data = []
         if message_file_ids:
-            upload_files = UploadFile.objects.filter(id__in=message_file_ids, is_active=True)
+            upload_files = UploadFile.objects.filter(
+                id__in=message_file_ids, is_active=True
+            )
             for uf in upload_files:
                 MessageFiles.objects.create(
                     message_id=message.id,
                     message_file_id=uf.id,
                 )
-                files_data.append({
-                    "id": uf.id,
-                    "message_file": {
+                files_data.append(
+                    {
                         "id": uf.id,
-                        "message_file": uf.message_file.url if uf.message_file else None,
+                        "message_file": {
+                            "id": uf.id,
+                            "message_file": uf.message_file.url
+                            if uf.message_file
+                            else None,
+                            "media_type": uf.media_type,
+                            "media_size": uf.media_size,
+                        },
                         "media_type": uf.media_type,
                         "media_size": uf.media_size,
-                    },
-                    "media_type": uf.media_type,
-                    "media_size": uf.media_size,
-                })
+                    }
+                )
 
         return {
             "id": message.id,

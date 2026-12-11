@@ -24,7 +24,7 @@ from api.v1.user.auth.schema import (
     TokenOutputSchema,
     RefreshInputSchema,
 )
-from api.v1.user.auth.seclectors import user_token_verify_selector
+from api.v1.user.auth.seclectors import user_token_verify_selector, get_user_verify
 from api.v1.user.auth.services import (
     user_register,
     user_login,
@@ -45,8 +45,6 @@ auth_router = Router(tags=["auth"])
 def extract_user_id(request) -> int | None:
     if hasattr(request, "user"):
         return request.user.id
-    elif hasattr(request.auth, "id"):
-        return request.auth.id
     else:
         return None
 
@@ -54,8 +52,6 @@ def extract_user_id(request) -> int | None:
 def _extract_user(request):
     if hasattr(request, "user"):
         return request.user
-    elif hasattr(request.auth, "id"):
-        return request.auth
     else:
         return None
 
@@ -162,6 +158,17 @@ def user_verify(request, data: UserVerifyCreateSchema):
         user_id=user.id, nation_code=data.nation_code, phone=user.phone
     )
     return Status(201, res)
+
+
+@auth_router.get(
+    "/user_verify",
+    response={200: UserVerifySchema},
+    auth=AuthBearer(),
+)
+def show_user_verify(request):
+    user_id = extract_user_id(request)
+    res = get_user_verify(user_id=user_id)
+    return Status(200, res)
 
 
 @auth_router.post(

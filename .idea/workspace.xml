@@ -4,13 +4,12 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3ca307b8-8908-4450-95bb-11fd224714e9" name="Changes" comment="add service send file">
+    <list default="true" id="3ca307b8-8908-4450-95bb-11fd224714e9" name="Changes" comment="edit send file in chat">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/v1/admin/chat/serializers.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/admin/chat/serializers.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/chat_app/admin.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/chat_app/admin.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/chat_app/consumers.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/chat_app/consumers.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/chat_app/models.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/chat_app/models.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/chat_app/services.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/chat_app/services.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/v1/user/auth/api.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/user/auth/api.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/v1/user/auth/schema.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/user/auth/schema.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/v1/user/auth/seclectors.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/user/auth/seclectors.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/docker-compose.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/docker-compose.yaml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -114,14 +113,6 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1787515495269</updated>
-    </task>
-    <task id="LOCAL-00046" summary="add api v1_admin local_business">
-      <option name="closed" value="true" />
-      <created>1790765782306</created>
-      <option name="number" value="00046" />
-      <option name="presentableId" value="LOCAL-00046" />
-      <option name="project" value="LOCAL" />
-      <updated>1790765782306</updated>
     </task>
     <task id="LOCAL-00047" summary="add api v1_admin referall, conversation, message, request, proposal">
       <option name="closed" value="true" />
@@ -507,14 +498,21 @@
       <option name="project" value="LOCAL" />
       <updated>1796488566481</updated>
     </task>
-    <option name="localTasksCounter" value="95" />
+    <task id="LOCAL-00095" summary="edit send file in chat">
+      <option name="closed" value="true" />
+      <created>1796490116034</created>
+      <option name="number" value="00095" />
+      <option name="presentableId" value="LOCAL-00095" />
+      <option name="project" value="LOCAL" />
+      <updated>1796490116034</updated>
+    </task>
+    <option name="localTasksCounter" value="96" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="." />
     <MESSAGE value="comment pagination in api building" />
     <MESSAGE value="add service adminJs" />
     <MESSAGE value="edit upstream pannel_admin in nginx.conf" />
@@ -539,6 +537,7 @@
     <MESSAGE value="add chat_message_broadcast in consumer ChatConsumer" />
     <MESSAGE value="update routing" />
     <MESSAGE value="add service send file" />
-    <option name="LAST_COMMIT_MESSAGE" value="add service send file" />
+    <MESSAGE value="edit send file in chat" />
+    <option name="LAST_COMMIT_MESSAGE" value="edit send file in chat" />
   </component>
 </project>

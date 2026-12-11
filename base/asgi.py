@@ -16,8 +16,6 @@ from base.utils.jwt_auth import JwtAuthMiddleware
 application = ProtocolTypeRouter(
     {
         "http": django_asgi_application,
-        "websocket": JwtAuthMiddleware(
-            URLRouter(websocket_urlpatterns)
-        ),
+        "websocket": JwtAuthMiddleware(URLRouter(websocket_urlpatterns)),
     }
 )

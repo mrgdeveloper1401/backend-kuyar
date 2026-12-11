@@ -4,23 +4,27 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('chat_app', '0006_uploadfile_and_more'),
+        ("chat_app", "0006_uploadfile_and_more"),
     ]
 
     operations = [
         migrations.RemoveField(
-            model_name='messagefiles',
-            name='media_size',
+            model_name="messagefiles",
+            name="media_size",
         ),
         migrations.RemoveField(
-            model_name='messagefiles',
-            name='media_type',
+            model_name="messagefiles",
+            name="media_type",
         ),
         migrations.AddField(
-            model_name='uploadfile',
-            name='upload_by_id',
-            field=models.BigIntegerField(blank=True, db_index=True, help_text='توسط چه کسی اپلود شده هست', null=True),
+            model_name="uploadfile",
+            name="upload_by_id",
+            field=models.BigIntegerField(
+                blank=True,
+                db_index=True,
+                help_text="توسط چه کسی اپلود شده هست",
+                null=True,
+            ),
         ),
     ]

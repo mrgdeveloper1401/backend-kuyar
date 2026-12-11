@@ -146,7 +146,7 @@ services:
     mem_limit: 500m
 
   backup_db:
-    container_name: olfati_backup_db
+    container_name: backup_db
     build:
       context: dockerfile/prod/db_backup
       dockerfile: Dockerfile

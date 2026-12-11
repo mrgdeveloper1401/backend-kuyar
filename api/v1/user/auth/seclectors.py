@@ -53,3 +53,13 @@ def is_verify_selector(phone: str, nation_code: str) -> bool:
             return False
     except requests.exceptions.ConnectionError as c:
         raise ValidationError(str(c))
+
+
+def get_user_verify(*, user_id: int) -> UserVerify:
+    obj = UserVerify.objects.filter(user_id=user_id).only(
+        "user_id", "nation_code", "is_verify_phone_and_nation_code"
+    )
+    if obj:
+        return obj.last()
+    else:
+        raise ObjectNotFound("User Verify not found")
