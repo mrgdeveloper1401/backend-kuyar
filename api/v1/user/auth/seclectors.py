@@ -61,11 +61,12 @@ def get_user_verify(*, user_id: int) -> UserVerify:
     get_value = cache.get(cache_key)
     if get_value:
         return get_value
-    obj = UserVerify.objects.filter(user_id=user_id).only(
+    obj = UserVerify.objects.filter(user_id=user_id).values(
         "user_id", "nation_code", "is_verify_phone_and_nation_code"
     )
     if obj:
-        cache.set(cache_key, obj, 60 * 60 * 24 * 365)
-        return obj.last()
+        data = obj.last()
+        cache.set(cache_key, data, 60 * 60 * 24 * 365)
+        return data
     else:
         raise ObjectNotFound("User Verify not found")

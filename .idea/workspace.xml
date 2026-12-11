@@ -4,9 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3ca307b8-8908-4450-95bb-11fd224714e9" name="Changes" comment="add api user_verify">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-    </list>
+    <list default="true" id="3ca307b8-8908-4450-95bb-11fd224714e9" name="Changes" comment="add cache into api user_verify" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -109,14 +107,6 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1787515495269</updated>
-    </task>
-    <task id="LOCAL-00048" summary="add api v1_admin referall, conversation, message, request, proposal">
-      <option name="closed" value="true" />
-      <created>1790769897747</created>
-      <option name="number" value="00048" />
-      <option name="presentableId" value="LOCAL-00048" />
-      <option name="project" value="LOCAL" />
-      <updated>1790769897747</updated>
     </task>
     <task id="LOCAL-00049" summary="add api user_wallet">
       <option name="closed" value="true" />
@@ -502,14 +492,21 @@
       <option name="project" value="LOCAL" />
       <updated>1797016450124</updated>
     </task>
-    <option name="localTasksCounter" value="97" />
+    <task id="LOCAL-00097" summary="add cache into api user_verify">
+      <option name="closed" value="true" />
+      <created>1797017333547</created>
+      <option name="number" value="00097" />
+      <option name="presentableId" value="LOCAL-00097" />
+      <option name="project" value="LOCAL" />
+      <updated>1797017333547</updated>
+    </task>
+    <option name="localTasksCounter" value="98" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="add service adminJs" />
     <MESSAGE value="edit upstream pannel_admin in nginx.conf" />
     <MESSAGE value="add fiel access_token_life_time in api refresh" />
     <MESSAGE value="addapi v1_admin public_notification" />
@@ -534,6 +531,7 @@
     <MESSAGE value="add service send file" />
     <MESSAGE value="edit send file in chat" />
     <MESSAGE value="add api user_verify" />
-    <option name="LAST_COMMIT_MESSAGE" value="add api user_verify" />
+    <MESSAGE value="add cache into api user_verify" />
+    <option name="LAST_COMMIT_MESSAGE" value="add cache into api user_verify" />
   </component>
 </project>
