@@ -3,11 +3,12 @@ import jwt
 import requests
 from decouple import config
 from django.core.cache import cache
+from django.shortcuts import get_object_or_404
 from orjson import orjson
 
 from api.utils.exceptions import AuthenticationFailed, ValidationError
 from api.utils.exceptions import ObjectNotFound
-from apps.auth_app.models import UserVerify
+from apps.auth_app.models import UserVerify, User
 from base import settings
 
 SATURN_API_KEY = config("ZOHAL_API_KEY", default="")
@@ -70,3 +71,10 @@ def get_user_verify(*, user_id: int) -> UserVerify:
         return data
     else:
         raise ObjectNotFound("User Verify not found")
+
+
+def get_user_obj_selector(user_id: int) -> User:
+    user = User.objects.filter(user_id=user_id)
+    if not user.exists():
+        raise ObjectNotFound("User Verify not found")
+    return user.first()

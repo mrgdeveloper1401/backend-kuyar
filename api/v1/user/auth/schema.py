@@ -121,13 +121,19 @@ class TokenSchema(Schema):
 class UserOutSchema(Schema):
     id: int
     phone: str
-    username: str
+    username: Optional[str] = None
     email: Optional[str] = None
     first_name: Optional[str] = None
     last_name: Optional[str] = None
     role: str
     is_verified: bool
     is_staff: bool
+
+
+class UpdateUserSchema(ModelSchema):
+    class Meta:
+        model = User
+        fields = ("email", "first_name", "last_name", "username")
 
 
 class RefreshInputSchema(Schema):

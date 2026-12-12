@@ -4,15 +4,19 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('auth_app', '0008_alter_user_phone'),
+        ("auth_app", "0008_alter_user_phone"),
     ]
 
     operations = [
         migrations.AlterField(
-            model_name='user',
-            name='role',
-            field=models.CharField(choices=[('Resident', 'ساکن/کاربر'), ('Manager', 'مدیر ساختمان')], default='Resident', max_length=10, verbose_name='نقش های یوزر'),
+            model_name="user",
+            name="role",
+            field=models.CharField(
+                choices=[("Resident", "ساکن/کاربر"), ("Manager", "مدیر ساختمان")],
+                default="Resident",
+                max_length=10,
+                verbose_name="نقش های یوزر",
+            ),
         ),
     ]

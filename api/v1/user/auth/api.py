@@ -23,6 +23,7 @@ from api.v1.user.auth.schema import (
     UserOutSchema,
     TokenOutputSchema,
     RefreshInputSchema,
+    UpdateUserSchema,
 )
 from api.v1.user.auth.seclectors import user_token_verify_selector, get_user_verify
 from api.v1.user.auth.services import (
@@ -35,6 +36,8 @@ from api.v1.user.auth.services import (
     verify_register_otp_phone_service,
     reset_password_service,
     user_verify_services,
+    update_me_services,
+    cache_user_information,
 )
 from api.utils.authentication import AuthBearer
 from api.utils.token import build_token_response, generate_access_token_by_refresh
@@ -185,8 +188,27 @@ def check_token_verify(request: HttpRequest, data: TokenSchema):
     auth=AuthBearer(),
 )
 def get_current_user(request):
-    user = request.auth
-    return Status(200, user)
+    user = request.user
+    user_data = {
+        "id": user.id,
+        "username": user.username,
+        "first_name": user.first_name,
+        "last_name": user.last_name,
+        "role": user.role,
+        "is_verified": user.is_verified,
+        "is_staff": user.is_staff,
+        "phone": user.phone,
+        "email": user.email,
+    }
+    res = cache_user_information(user_data=user_data)
+    return Status(200, res)
+
+
+@auth_router.patch("/me", response={200: UserOutSchema}, auth=AuthBearer())
+def update_me(request, data: UpdateUserSchema):
+    user_id = extract_user_id(request)
+    res = update_me_services(user_id=user_id, data=data)
+    return Status(200, res)
 
 
 @auth_router.post("/token/refresh", response={200: TokenOutputSchema})

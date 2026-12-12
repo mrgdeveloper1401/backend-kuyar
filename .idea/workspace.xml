@@ -4,8 +4,15 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3ca307b8-8908-4450-95bb-11fd224714e9" name="Changes" comment="add signal create_verify_user">
-      <change beforePath="$PROJECT_DIR$/apps/auth_app/apps.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/auth_app/apps.py" afterDir="false" />
+    <list default="true" id="3ca307b8-8908-4450-95bb-11fd224714e9" name="Changes" comment="edit UserRoleChoices">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/v1/user/auth/api.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/user/auth/api.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/v1/user/auth/schema.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/user/auth/schema.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/v1/user/auth/seclectors.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/user/auth/seclectors.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/v1/user/auth/services.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/user/auth/services.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/apps/auth_app/migrations/0009_alter_user_role.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/auth_app/migrations/0009_alter_user_role.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/apps/auth_app/models.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/auth_app/models.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/apps/auth_app/signals.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/auth_app/signals.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -109,14 +116,6 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1787515495269</updated>
-    </task>
-    <task id="LOCAL-00051" summary="add admin unit_charge">
-      <option name="closed" value="true" />
-      <created>1790887804065</created>
-      <option name="number" value="00051" />
-      <option name="presentableId" value="LOCAL-00051" />
-      <option name="project" value="LOCAL" />
-      <updated>1790887804066</updated>
     </task>
     <task id="LOCAL-00052" summary="add dev cors">
       <option name="closed" value="true" />
@@ -502,14 +501,21 @@
       <option name="project" value="LOCAL" />
       <updated>1797065532191</updated>
     </task>
-    <option name="localTasksCounter" value="100" />
+    <task id="LOCAL-00100" summary="edit UserRoleChoices">
+      <option name="closed" value="true" />
+      <created>1797066520741</created>
+      <option name="number" value="00100" />
+      <option name="presentableId" value="LOCAL-00100" />
+      <option name="project" value="LOCAL" />
+      <updated>1797066520741</updated>
+    </task>
+    <option name="localTasksCounter" value="101" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="addapi v1_admin public_notification" />
     <MESSAGE value="add post_report" />
     <MESSAGE value="add read_only_file in serializer PostReportSerializer" />
     <MESSAGE value="add scope in class PostFilter" />
@@ -534,6 +540,7 @@
     <MESSAGE value="add cache into api user_verify" />
     <MESSAGE value="bug_fix cache into api user_verify" />
     <MESSAGE value="add signal create_verify_user" />
-    <option name="LAST_COMMIT_MESSAGE" value="add signal create_verify_user" />
+    <MESSAGE value="edit UserRoleChoices" />
+    <option name="LAST_COMMIT_MESSAGE" value="edit UserRoleChoices" />
   </component>
 </project>

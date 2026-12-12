@@ -1,10 +1,7 @@
 # apps/auth_app/models.py
-from typing import Iterable
-
 from django.contrib.auth.models import AbstractUser
 from django.core.validators import MinValueValidator
 from django.db import models
-from django.db.models.base import ModelBase
 from django.utils.translation import gettext_lazy as _
 
 from apps.auth_app.managers import UserManager

@@ -9,7 +9,7 @@ from ninja.errors import HttpError
 
 from api.utils.config import generate_code
 from api.utils.validators import normalize_phone
-from api.v1.user.auth.seclectors import is_verify_selector
+from api.v1.user.auth.seclectors import is_verify_selector, get_user_obj_selector
 from apps.auth_app.tasks import (
     send_otp_phone_task,
     send_otp_forget_password_task,
@@ -28,6 +28,7 @@ from apps.auth_app.models import User, UserVerify
 INVALID_CREDENTIALS = "شماره موبایل یا رمز عبور اشتباه است"
 OTP_TTL = 120
 OTP_COOLDOWN = 60
+USER_ME_TTL = 60 * 60 * 24 * 30
 
 
 def _otp_cache_key(otp_type: OtpType, phone: str, code: str) -> str:
@@ -233,3 +234,23 @@ def user_verify_services(*, user_id, nation_code, phone):
         nation_code=nation_code,
         is_verify_phone_and_nation_code=is_verify,
     )
+
+
+def update_me_services(user_id: int, data: dict) -> User:
+    user = get_user_obj_selector(user_id=user_id)
+    for field, value in data.items():
+        if hasattr(user, field):
+            if value is not None and hasattr(user, field):
+                setattr(user, field, value)
+    user.save()
+    return user
+
+
+def cache_user_information(user_data: dict):
+    cache_key = f"user_me_{user_data['id']}"
+    cache_value = cache.get(cache_key)
+    if cache_value:
+        return cache_value
+    else:
+        cache.set(cache_key, user_data, timeout=USER_ME_TTL)
+        return user_data
