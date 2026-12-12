@@ -74,7 +74,7 @@ def get_user_verify(*, user_id: int) -> UserVerify:
 
 
 def get_user_obj_selector(user_id: int) -> User:
-    user = User.objects.filter(user_id=user_id)
+    user = User.objects.filter(id=user_id)
     if not user.exists():
         raise ObjectNotFound("User Verify not found")
     return user.first()

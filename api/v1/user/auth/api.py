@@ -207,7 +207,7 @@ def get_current_user(request):
 @auth_router.patch("/me", response={200: UserOutSchema}, auth=AuthBearer())
 def update_me(request, data: UpdateUserSchema):
     user_id = extract_user_id(request)
-    res = update_me_services(user_id=user_id, data=data)
+    res = update_me_services(user_id=user_id, data=data.model_dump())
     return Status(200, res)
 
 
