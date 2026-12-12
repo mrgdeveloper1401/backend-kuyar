@@ -4,9 +4,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3ca307b8-8908-4450-95bb-11fd224714e9" name="Changes" comment="bug_fix cache into api user_verify">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/auth_app/models.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/auth_app/models.py" afterDir="false" />
+    <list default="true" id="3ca307b8-8908-4450-95bb-11fd224714e9" name="Changes" comment="add signal create_verify_user">
+      <change beforePath="$PROJECT_DIR$/apps/auth_app/apps.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/auth_app/apps.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -110,14 +109,6 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1787515495269</updated>
-    </task>
-    <task id="LOCAL-00050" summary="add wallet and transaction">
-      <option name="closed" value="true" />
-      <created>1790886819009</created>
-      <option name="number" value="00050" />
-      <option name="presentableId" value="LOCAL-00050" />
-      <option name="project" value="LOCAL" />
-      <updated>1790886819009</updated>
     </task>
     <task id="LOCAL-00051" summary="add admin unit_charge">
       <option name="closed" value="true" />
@@ -503,14 +494,21 @@
       <option name="project" value="LOCAL" />
       <updated>1797017784646</updated>
     </task>
-    <option name="localTasksCounter" value="99" />
+    <task id="LOCAL-00099" summary="add signal create_verify_user">
+      <option name="closed" value="true" />
+      <created>1797065532190</created>
+      <option name="number" value="00099" />
+      <option name="presentableId" value="LOCAL-00099" />
+      <option name="project" value="LOCAL" />
+      <updated>1797065532191</updated>
+    </task>
+    <option name="localTasksCounter" value="100" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="add fiel access_token_life_time in api refresh" />
     <MESSAGE value="addapi v1_admin public_notification" />
     <MESSAGE value="add post_report" />
     <MESSAGE value="add read_only_file in serializer PostReportSerializer" />
@@ -535,6 +533,7 @@
     <MESSAGE value="add api user_verify" />
     <MESSAGE value="add cache into api user_verify" />
     <MESSAGE value="bug_fix cache into api user_verify" />
-    <option name="LAST_COMMIT_MESSAGE" value="bug_fix cache into api user_verify" />
+    <MESSAGE value="add signal create_verify_user" />
+    <option name="LAST_COMMIT_MESSAGE" value="add signal create_verify_user" />
   </component>
 </project>

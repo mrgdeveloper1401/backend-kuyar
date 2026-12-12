@@ -14,7 +14,7 @@ from apps.core_app.models import SoftDeleteMixin, ActiveMixin, ModifyMixin
 
 class UserRoleChoices(models.TextChoices):
     resident = "Resident", _("ساکن/کاربر")
-    manager = "manager", _("مدیر ساختمان")
+    manager = "Manager", _("مدیر ساختمان")
 
 
 class User(AbstractUser, ActiveMixin, ModifyMixin, SoftDeleteMixin):
