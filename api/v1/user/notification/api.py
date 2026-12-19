@@ -2,6 +2,7 @@
 from typing import List
 
 from ninja import Router, Status
+from ninja.pagination import paginate, PageNumberPagination
 
 from .schemas import (
     NotificationMessageSchema,
@@ -21,6 +22,7 @@ notification_router = Router(tags=["Notifications"])
     "/notifications",
     response=List[UserNotificationSchema],
 )
+@paginate(PageNumberPagination, page_size=20)
 def get_user_notifications(
     request,
     only_unread: bool = False,

@@ -7,8 +7,9 @@ class UserNotificationSchema(Schema):
     id: int
     title: str
     content: str
-    url_link: str
+    url_link: str | None
     is_read: bool
+    user_id: int
 
 
 class UnreadNotificationCountSchema(Schema):

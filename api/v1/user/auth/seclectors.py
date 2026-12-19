@@ -2,8 +2,8 @@
 import jwt
 import requests
 from decouple import config
-from django.core.cache import cache
-from django.shortcuts import get_object_or_404
+# from django.core.cache import cache
+# from django.shortcuts import get_object_or_404
 from orjson import orjson
 
 from api.utils.exceptions import AuthenticationFailed, ValidationError
@@ -57,17 +57,28 @@ def is_verify_selector(phone: str, nation_code: str) -> bool:
         raise ValidationError(str(c))
 
 
+# def get_user_verify(*, user_id: int) -> UserVerify:
+#     cache_key = "user_verify_{}".format(user_id)
+#     get_value = cache.get(cache_key)
+#     if get_value:
+#         return get_value
+#     obj = UserVerify.objects.filter(user_id=user_id).values(
+#         "user_id", "nation_code", "is_verify_phone_and_nation_code"
+#     )
+#     if obj:
+#         data = obj.last()
+#         cache.set(cache_key, data, 60 * 60 * 24 * 365)
+#         return data
+#     else:
+#         raise ObjectNotFound("User Verify not found")
+
+
 def get_user_verify(*, user_id: int) -> UserVerify:
-    cache_key = "user_verify_{}".format(user_id)
-    get_value = cache.get(cache_key)
-    if get_value:
-        return get_value
     obj = UserVerify.objects.filter(user_id=user_id).values(
         "user_id", "nation_code", "is_verify_phone_and_nation_code"
     )
     if obj:
         data = obj.last()
-        cache.set(cache_key, data, 60 * 60 * 24 * 365)
         return data
     else:
         raise ObjectNotFound("User Verify not found")
