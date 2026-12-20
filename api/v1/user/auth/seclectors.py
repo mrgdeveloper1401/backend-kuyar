@@ -2,14 +2,14 @@
 import jwt
 import requests
 from decouple import config
-# from django.core.cache import cache
-# from django.shortcuts import get_object_or_404
+
 from orjson import orjson
 
 from api.utils.exceptions import AuthenticationFailed, ValidationError
 from api.utils.exceptions import ObjectNotFound
 from apps.auth_app.models import UserVerify, User
 from base import settings
+from typ.address import PostalInquiryResponse
 
 SATURN_API_KEY = config("ZOHAL_API_KEY", default="")
 
@@ -55,6 +55,24 @@ def is_verify_selector(phone: str, nation_code: str) -> bool:
             return False
     except requests.exceptions.ConnectionError as c:
         raise ValidationError(str(c))
+
+
+def verify_postal_code(postal_code: str) -> PostalInquiryResponse:
+    """چک کردن کد پستی"""
+    try:
+        url = "https://service.zohal.io/api/v0/services/inquiry/postal_code_inquiry"
+        headers = {
+            "Content-Type": "application/json",
+            "Authorization": f"Bearer {SATURN_API_KEY}",
+        }
+        req_json = {"postal_code": postal_code}
+        response = requests.post(url=url, json=req_json, headers=headers, timeout=10)
+        response.raise_for_status()
+    except requests.exceptions.ConnectionError as exc:
+        raise ValidationError(str(exc)) from exc
+
+    payload: PostalInquiryResponse = response.json()
+    return payload
 
 
 # def get_user_verify(*, user_id: int) -> UserVerify:

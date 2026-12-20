@@ -46,7 +46,7 @@ building_router = Router(tags=["Building"])
 
 
 @building_router.post(
-    "/create", response={201: BuildingDetailOut}, summary="ایجاد ساختمان جدید"
+    "/owner-create", response={201: BuildingDetailOut}, summary="ایجاد ساختمان جدید"
 )
 def create_building(request, data: BuildingCreateIn):
     user_id = extract_user_id(request)
@@ -55,7 +55,7 @@ def create_building(request, data: BuildingCreateIn):
 
 
 @building_router.get(
-    "/owner-create/",
+    "/owner-create",
     response={200: list[BuildingDetailOut]},
     summary="لیست ساختمان های که توسط کاربر ایجاد شده است",
 )
@@ -66,7 +66,7 @@ def owner_create(request):
 
 
 @building_router.get(
-    "/owner-create-building/{id}/",
+    "/owner-create/{id}",
     response={200: BuildingDetailOut},
     summary="جزییات ساختمان های که توسط کاربر ایجاد شده است",
 )
@@ -77,7 +77,7 @@ def detail_owner_create(request, id: int):
 
 
 @building_router.patch(
-    "/owner-create-building/{id}/",
+    "/owner-create/{id}",
     response={200: BuildingDetailOut},
     summary="اپدیت ساختمان های که توسط کاربر ایجاد شده است",
 )
@@ -90,7 +90,7 @@ def detail_owner_create_update(request, id: int, data: BuildingUpdateIn):
 
 
 @building_router.delete(
-    "/owner-create_building/{id}",
+    "/owner-create/{id}",
     response={204: None},
     summary="حذف ساختمان توسط کاربر که ایجاد شده هست",
 )

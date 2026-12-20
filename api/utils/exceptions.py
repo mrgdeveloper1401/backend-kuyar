@@ -64,3 +64,9 @@ class ObjectAlreadyExists(APIError):
     status_code = 400
     code = "object_already_exists"
     message = "ابجکت از قبل وجود دارد"
+
+
+class ParamsRequired(APIError):
+    status_code = 400
+    code = "params_required"
+    message = "پارامتر اجباری هست"

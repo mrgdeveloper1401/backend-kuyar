@@ -4,15 +4,27 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3ca307b8-8908-4450-95bb-11fd224714e9" name="Changes" comment="edit UserRoleChoices">
+    <list default="true" id="3ca307b8-8908-4450-95bb-11fd224714e9" name="Changes" comment="edit api user_notification">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/utils/exceptions.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/utils/exceptions.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/utils/paginations.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/utils/paginations.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/utils/schemas.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/utils/schemas.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/api/v1/user/auth/api.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/user/auth/api.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/v1/user/auth/schema.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/user/auth/schema.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/api/v1/user/auth/seclectors.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/user/auth/seclectors.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/api/v1/user/auth/services.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/user/auth/services.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/auth_app/migrations/0009_alter_user_role.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/auth_app/migrations/0009_alter_user_role.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/auth_app/models.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/auth_app/models.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/auth_app/signals.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/auth_app/signals.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/v1/user/building/api.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/user/building/api.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/v1/user/building/schema.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/user/building/schema.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/v1/user/building/services.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/user/building/services.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/v1/user/chat/api.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/user/chat/api.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/v1/user/chat/schemas.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/user/chat/schemas.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/v1/user/chat/services.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/user/chat/services.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/v1/user/core/api.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/user/core/api.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/v1/user/core/selectors.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/user/core/selectors.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/apps/building_app/signals.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/building_app/signals.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/apps/core_app/admin.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/core_app/admin.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/base/settings.py" beforeDir="false" afterPath="$PROJECT_DIR$/base/settings.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/locustfile.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/main.py" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -40,29 +52,31 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;ASKED_MARK_IGNORED_FILES_AS_EXCLUDED&quot;: &quot;true&quot;,
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;Python.django.executor&quot;: &quot;Run&quot;,
-    &quot;Python.selectors.executor&quot;: &quot;Debug&quot;,
-    &quot;Python.services.executor&quot;: &quot;Run&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
-    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
-    &quot;last_opened_file_path&quot;: &quot;/home/mg/Desktop/django-projects/nextdoor/apps/core_app/management/commands&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;editor.preferences.completion.inline&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ASKED_MARK_IGNORED_FILES_AS_EXCLUDED": "true",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "Python.celery.executor": "Run",
+    "Python.django.executor": "Run",
+    "Python.manage.executor": "Run",
+    "Python.selectors.executor": "Debug",
+    "Python.services.executor": "Run",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "git-widget-placeholder": "master",
+    "last_opened_file_path": "/home/mg/Desktop/django-projects/nextdoor/manage.py",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.jshint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.jshint": "",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "settings.editor.selected.configurable": "editor.preferences.completion.inline"
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="$PROJECT_DIR$/apps/core_app/management/commands" />
@@ -75,8 +89,33 @@
       <recent name="$PROJECT_DIR$/api/utils" />
     </key>
   </component>
-  <component name="RunManager">
-    <configuration name="django" type="PythonConfigurationType" factoryName="Python">
+  <component name="RunManager" selected="Python.manage">
+    <configuration name="celery" type="PythonConfigurationType" factoryName="Python">
+      <module name="nextdoor" />
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <envs>
+        <env name="PYTHONUNBUFFERED" value="1" />
+      </envs>
+      <option name="SDK_HOME" value="" />
+      <option name="SDK_NAME" value="~/Desktop/django-projects/nextdoor/.venv" />
+      <option name="WORKING_DIRECTORY" value="" />
+      <option name="IS_MODULE_SDK" value="false" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <option name="DEBUG_JUST_MY_CODE" value="false" />
+      <option name="RUN_TOOL" value="" />
+      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/.venv/bin/celery" />
+      <option name="PARAMETERS" value="-A base worker -l INFO" />
+      <option name="SHOW_COMMAND_LINE" value="false" />
+      <option name="EMULATE_TERMINAL" value="false" />
+      <option name="MODULE_MODE" value="false" />
+      <option name="REDIRECT_INPUT" value="false" />
+      <option name="INPUT_FILE" value="" />
+      <method v="2" />
+    </configuration>
+    <configuration name="manage" type="PythonConfigurationType" factoryName="Python" nameIsGenerated="true">
       <module name="nextdoor" />
       <option name="ENV_FILES" value="" />
       <option name="INTERPRETER_OPTIONS" value="" />
@@ -101,6 +140,10 @@
       <option name="INPUT_FILE" value="" />
       <method v="2" />
     </configuration>
+    <list>
+      <item itemvalue="Python.manage" />
+      <item itemvalue="Python.celery" />
+    </list>
   </component>
   <component name="SharedIndexes">
     <attachedChunks>

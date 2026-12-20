@@ -9,6 +9,9 @@ from ninja.errors import HttpError
 from apps.core_app.models import State, City, SiteMap
 from .schemas import CitySchema, StateSchema
 
+CITY_LIST_KEY = "cities:active:v1"
+CITY_LIST_TTL = 60 * 60 * 24  # یک روز
+
 
 def get_states_selector() -> list[StateSchema]:
     cache_key = "state_list"
@@ -72,6 +75,26 @@ def site_map_selector():
     return SiteMap.objects.filter(is_active=True).defer("is_deleted", "deleted_at")
 
 
-def get_only_city(city_name: str):
+def get_only_city(city_name: str, city_id):
     """get city by search by name"""
-    return get_object_or_404(City, name=city_name, is_active=True)
+    if city_name:
+        return get_object_or_404(City, name=city_name, is_active=True)
+    elif city_id:
+        return get_object_or_404(City, id=city_id, is_active=True)
+    else:
+        return get_object_or_404(State, id=city_id, is_active=True, name=city_name)
+
+
+def get_city_selector() -> list[dict]:
+    cached = cache.get(CITY_LIST_KEY)
+    if cached is not None:
+        return cached
+
+    cities = list(
+        City.objects.filter(is_active=True)
+        .defer("is_deleted", "deleted_at")
+        .values("id", "name", "state_id")
+        .order_by('name')
+    )
+    cache.set(CITY_LIST_KEY, cities, CITY_LIST_TTL)
+    return cities

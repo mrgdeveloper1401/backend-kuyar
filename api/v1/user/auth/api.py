@@ -62,7 +62,7 @@ def _extract_user(request):
 @auth_router.post(
     "/user_create/",
     response={201: TokenResponseSchema},
-    throttle=AnonRateThrottle("10/h"),
+    throttle=AnonRateThrottle("5/h"),
 )
 def user_create(request, data: UserCreateSchema):
     user = user_register(
@@ -77,7 +77,7 @@ def user_create(request, data: UserCreateSchema):
 @auth_router.post(
     "/login/",
     response={200: TokenResponseSchema},
-    throttle=AnonRateThrottle("10/h"),
+    throttle=AnonRateThrottle("5/h"),
 )
 def login_user(request, data: LoginSchema):
     user = user_login(phone=data.phone, password=data.password)
@@ -87,7 +87,7 @@ def login_user(request, data: LoginSchema):
 @auth_router.post(
     "/request_otp_phone/",
     response={200: RequestOtpPhoneResponse},
-    throttle=AnonRateThrottle("10/h"),
+    throttle=AnonRateThrottle("5/h"),
 )
 def request_otp_phone(request, data: RequestOtpPhone):
     otp_time = request_otp(otp_type=data.otp_type, phone=data.phone)
@@ -97,7 +97,7 @@ def request_otp_phone(request, data: RequestOtpPhone):
 @auth_router.post(
     "/verify_otp_phone/",
     response={200: TokenResponseSchema},
-    throttle=AnonRateThrottle("10/h"),
+    throttle=AnonRateThrottle("5/h"),
 )
 def verify_otp_phone(request, data: VerifyOtpPhone):
     user = verify_otp(data.code, data.phone)
@@ -107,7 +107,7 @@ def verify_otp_phone(request, data: VerifyOtpPhone):
 @auth_router.post(
     "/verify_reset_password/",
     response={200: TokenResponseSchema},
-    throttle=AnonRateThrottle("10/h"),
+    throttle=AnonRateThrottle("5/h"),
 )
 def verify_reset_password(request, data: VerifyResetPasswordSchema):
     user = verify_reset_password_service(
@@ -119,7 +119,7 @@ def verify_reset_password(request, data: VerifyResetPasswordSchema):
 @auth_router.post(
     "/register-otp-phone/",
     response=RequestOtpPhoneResponse,
-    throttle=AnonRateThrottle("10/h"),
+    throttle=AnonRateThrottle("5/h"),
 )
 def register_otp_phone(request, data: RegisterOtpPhoneSchema):
     otp_time = register_otp_phone_service(data.phone)
@@ -129,7 +129,7 @@ def register_otp_phone(request, data: RegisterOtpPhoneSchema):
 @auth_router.post(
     "/verify-otp-phone-register/",
     response=TokenResponseSchema,
-    throttle=AnonRateThrottle("10/h"),
+    throttle=AnonRateThrottle("5/h"),
 )
 def verify_otp_register(request, data: VerifyOtpPhone):
     user = verify_register_otp_phone_service(data.phone, data.code)
@@ -139,7 +139,7 @@ def verify_otp_register(request, data: VerifyOtpPhone):
 @auth_router.post(
     "/reset-password/",
     response=MessageSchema,
-    throttle=AuthRateThrottle("10/h"),
+    throttle=AuthRateThrottle("5/h"),
     auth=AuthBearer(),
 )
 def reset_password(request: HttpRequest, data: ResetPasswordSchema):
@@ -152,8 +152,9 @@ def reset_password(request: HttpRequest, data: ResetPasswordSchema):
 @auth_router.post(
     "/user_verify/",
     response={201: UserVerifySchema, 400: MessageSchema},
-    throttle=AuthRateThrottle("10/m"),
+    throttle=AuthRateThrottle("3/h"),
     auth=AuthBearer(),
+    summary="تایید شماره ملی با شماره تلفن",
 )
 def user_verify(request, data: UserVerifyCreateSchema):
     user = _extract_user(request)
@@ -167,6 +168,7 @@ def user_verify(request, data: UserVerifyCreateSchema):
     "/user_verify",
     response={200: UserVerifySchema},
     auth=AuthBearer(),
+    summary="تایید شماره ملی با شماره تلفن",
 )
 def show_user_verify(request):
     user_id = extract_user_id(request)

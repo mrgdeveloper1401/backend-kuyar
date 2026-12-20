@@ -32,27 +32,27 @@ def create_building_service(
     user_id: int,
     name: str,
     city_id: int,
-    neighborhood_id: int,
+    neighborhood_id: int | None = None,
     address: str,
-    postal_code: Optional[str] = None,
-    latitude: Optional[str] = None,
-    longitude: Optional[str] = None,
+    postal_code: str,
     total_floors: int = 1,
     total_units: int = 1,
-    rules_text: Optional[str] = None,
+    rules_text: str | None = None,
+    latitude: str | None = None,
+    longitude: str | None = None,
 ) -> Building:
     """ایجاد ساختمان و ثبت سازنده به عنوان مدیر تاییدشده."""
     if Building.objects.filter(postal_code=postal_code).exists():
         raise ObjectAlreadyExists("کد پستی ساختمان تکراری هست")
 
     # check neighborhood
-    neighborhood = check_neighborhood_selector(neighborhood_id=neighborhood_id)
+    # neighborhood = check_neighborhood_selector(neighborhood_id=neighborhood_id)
 
     building = Building.objects.create(
         creator_user_id=user_id,
         name=name,
         city_id=city_id,
-        neighborhood_id=neighborhood.id,
+        # neighborhood_id=neighborhood.id,
         address=address,
         postal_code=postal_code,
         latitude=latitude,
@@ -87,6 +87,7 @@ def update_building_service(
 
 
 def delete_building_service(*, user_id: int, building_id: int):
+    """delete building"""
     building = detail_owner_building_selector(user_id=user_id, building_id=building_id)
     building.is_active = False
     building.save(update_fields=("is_active", "updated_at"))

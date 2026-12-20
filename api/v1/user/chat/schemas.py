@@ -1,6 +1,6 @@
 # api/v1/user/chat/schemas.py
 from datetime import datetime
-from typing import Optional, List
+from typ import Optional, List
 
 from ninja import Schema
 

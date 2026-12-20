@@ -1,5 +1,5 @@
 # api/v1/user/chat/api.py
-from typing import List, Optional
+from typ import List, Optional
 
 from ninja import Router, UploadedFile, Form, Status
 from ninja.pagination import paginate, PageNumberPagination

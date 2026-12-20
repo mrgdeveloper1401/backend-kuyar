@@ -1,4 +1,5 @@
 from django.contrib import admin
+from django.utils.translation import gettext_lazy as _
 
 from .models import State, City, Image, SiteMap, PublicNotification
 
@@ -18,6 +19,8 @@ class CityAdmin(admin.ModelAdmin):
     raw_id_fields = ("state",)
     list_display = ("id", "name", "state_id")
     list_display_links = list_display
+    search_fields = ("=id",)
+    search_help_text = _("برای جست و جو میتوانید از شناسه شهر استفاده کنید")
 
 
 @admin.register(Image)

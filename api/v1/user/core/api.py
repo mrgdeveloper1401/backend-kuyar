@@ -3,14 +3,15 @@
 from typing import List
 
 from ninja import Router, Status, UploadedFile
-from ninja.params.models import Query
 
+from api.utils.exceptions import ParamsRequired
 from .schemas import CitySchema, StateSchema, UploadImageSchema, SiteMapSchema
 from .selectors import (
     get_cities_by_state_service,
     get_states_selector,
     site_map_selector,
     get_only_city,
+    get_city_selector,
 )
 from .services import upload_image_services
 from ..auth.api import extract_user_id
@@ -41,8 +42,20 @@ def get_cities_by_state(request, state_id: int):
     response={200: CitySchema},
     summary="get city",
 )
-def get_only_cities(request, city_name: str):
-    result = get_only_city(city_name=city_name)
+def get_only_cities(request, city_name: str | None = None, city_id: int | None = None):
+    if not city_name and not city_id:
+        raise ParamsRequired()
+    result = get_only_city(city_name=city_name, city_id=city_id)
+    return Status(200, result)
+
+
+@router.get(
+    "/states/cities_list/",
+    response={200: List[CitySchema]},
+    summary="get data cities list for use for selector",
+)
+def get_cities_list(request):
+    result = get_city_selector()
     return Status(200, result)
 
 
