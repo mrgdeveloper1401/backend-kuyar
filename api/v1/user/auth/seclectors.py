@@ -50,7 +50,8 @@ def is_verify_selector(phone: str, nation_code: str) -> bool:
         response = requests.post(url=url, json=payload, headers=headers, timeout=10)
 
         if response.status_code == 200:
-            return True
+            res_json = response.json()
+            return res_json['response_body']['data']['matched']
         else:
             return False
     except requests.exceptions.ConnectionError as c:

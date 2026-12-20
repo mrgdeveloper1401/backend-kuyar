@@ -152,7 +152,7 @@ def reset_password(request: HttpRequest, data: ResetPasswordSchema):
 @auth_router.post(
     "/user_verify/",
     response={201: UserVerifySchema, 400: MessageSchema},
-    throttle=AuthRateThrottle("3/h"),
+    throttle=AuthRateThrottle("5/h"),
     auth=AuthBearer(),
     summary="تایید شماره ملی با شماره تلفن",
 )
