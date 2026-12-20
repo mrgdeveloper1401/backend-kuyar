@@ -224,7 +224,9 @@ def reset_password_service(
 
 
 def user_verify_services(*, user_id, nation_code, phone):
-    if UserVerify.objects.filter(user_id=user_id, nation_code=nation_code).exists():
+    if UserVerify.objects.filter(
+        user_id=user_id, nation_code=nation_code, is_verify_phone_and_nation_code=True
+    ).exists():
         raise ObjectAlreadyExists("از قبل درخواست دادید")
 
     is_verify = is_verify_selector(nation_code=nation_code, phone=phone)
