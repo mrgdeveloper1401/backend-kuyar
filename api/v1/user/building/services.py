@@ -4,7 +4,7 @@ from django.db.backends.postgresql.psycopg_any import DateTimeTZRange
 from django.utils import timezone
 from ninja.errors import HttpError
 
-from api.utils.exceptions import ObjectAlreadyExists, ValidationError
+from api.utils.exceptions import ObjectAlreadyExists, ValidationError, PermissionDenied
 from apps.building_app.models import (
     Building,
     BuildingMembership,
@@ -14,6 +14,7 @@ from apps.building_app.models import (
     RedFlag,
     ParkingReservation,
 )
+from apps.building_app.tasks import verify_building_postal_code
 from .schema import ParkingReservationCreateSchema
 from .selectors import (
     get_building_by_id,
@@ -75,9 +76,21 @@ def update_building_service(
     building = detail_owner_building_selector(user_id=user_id, building_id=building_id)
 
     # check neighborhood_id
-    neighborhood_id = data.get("neighborhood_id", None)
-    if neighborhood_id:
-        check_neighborhood_selector(neighborhood_id=data.get("neighborhood_id"))
+    # neighborhood_id = data.get("neighborhood_id", None)
+    # if neighborhood_id:
+    #     check_neighborhood_selector(neighborhood_id=data.get("neighborhood_id"))
+
+    # check postal code
+    if (
+        building.is_accept
+        and "postal_code" in data
+        and building.postal_code != data["postal_code"]
+    ):
+        raise PermissionDenied("ساختمان تایید شده و کد پستی قابل ویرایش نیست")
+
+    # check city
+    if building.is_accept and "city" in data and building.city_id != data["city"]:
+        raise PermissionDenied("ساختمان تایید شده و شهر قابل ویرایش نیست")
 
     for field, value in data.items():
         setattr(building, field, value)
@@ -274,3 +287,24 @@ def create_parking_reservation_services(
         note=data.note,
         is_guest=data.is_guest,
     )
+
+
+def verify_building_services(*, building_id: int, user_id: int) -> dict[str, str]:
+    building = get_building_by_id(building_id=building_id)
+
+    # check is_accept building
+    if building.is_accept:
+        raise PermissionDenied("کدپستی ساختمان قبلا تایید شده هست")
+
+    # check owner building
+    if building.creator_user_id != user_id:
+        raise PermissionDenied("شما مجوز این کار رو ندارید")
+
+    verify_building_postal_code.delay(
+        building_id=building_id,
+        postal_code=building.postal_code,
+        city_id=building.city_id,
+        user_id=user_id,
+    )
+
+    return {"message": "ok"}

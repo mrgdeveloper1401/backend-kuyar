@@ -94,7 +94,7 @@ def get_city_selector() -> list[dict]:
         City.objects.filter(is_active=True)
         .defer("is_deleted", "deleted_at")
         .values("id", "name", "state_id")
-        .order_by('name')
+        .order_by("name")
     )
     cache.set(CITY_LIST_KEY, cities, CITY_LIST_TTL)
     return cities

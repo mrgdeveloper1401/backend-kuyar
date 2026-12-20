@@ -11,8 +11,16 @@ from apps.notification_app.models import UserNotification
 logger = logging.getLogger(__name__)
 
 
-@shared_task(bind=True, autoretry_for=(Exception,), retry_backoff=True, max_retries=2, queue='celery')
-def verify_building_postal_code(self, building_id: int, postal_code: str, city_id: int, user_id: int):
+@shared_task(
+    bind=True,
+    autoretry_for=(Exception,),
+    retry_backoff=True,
+    max_retries=2,
+    queue="celery",
+)
+def verify_building_postal_code(
+    self, building_id: int, postal_code: str, city_id: int, user_id: int
+):
     res = verify_postal_code(postal_code=postal_code)
 
     if res.get("result") != 1:
@@ -39,7 +47,9 @@ def verify_building_postal_code(self, building_id: int, postal_code: str, city_i
         )
         return
 
-    updated = Building.objects.filter(pk=building_id, is_accept=False).update(is_accept=True)
+    updated = Building.objects.filter(pk=building_id, is_accept=False).update(
+        is_accept=True
+    )
     if not updated:
         return
 

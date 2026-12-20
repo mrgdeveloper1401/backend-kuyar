@@ -2,6 +2,7 @@
 from typing import List
 from ninja import Router, Status
 from ninja.pagination import paginate, PageNumberPagination
+from ninja.throttling import UserRateThrottle
 
 from api.utils.exceptions import ValidationError
 from .schema import (
@@ -39,6 +40,7 @@ from .services import (
     delete_building_service,
     create_red_flag,
     create_parking_reservation_services,
+    verify_building_services,
 )
 from ..auth.api import extract_user_id
 
@@ -265,4 +267,16 @@ def create_parking_reservation(
 def show_reservation_parking(request, unit_id: int):
     user_id = extract_user_id(request=request)
     res = parking_reservation_services(user_id=user_id, unit_id=unit_id)
+    return Status(200, res)
+
+
+@building_router.post(
+    "/verify_building/{building_id}",
+    summary="درخواست برای تایید کدپستی ساختمان",
+    response={200: dict[str, str]},
+    throttle=UserRateThrottle("5/h"),
+)
+def verify_building(request, building_id: int):
+    user_id = extract_user_id(request=request)
+    res = verify_building_services(building_id=building_id, user_id=user_id)
     return Status(200, res)
