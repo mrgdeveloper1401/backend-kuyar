@@ -4,27 +4,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="3ca307b8-8908-4450-95bb-11fd224714e9" name="Changes" comment="edit api user_notification">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/utils/exceptions.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/utils/exceptions.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/utils/paginations.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/utils/paginations.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/utils/schemas.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/utils/schemas.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/v1/user/auth/api.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/user/auth/api.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/v1/user/auth/seclectors.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/user/auth/seclectors.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/v1/user/auth/services.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/user/auth/services.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/v1/user/building/api.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/user/building/api.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/v1/user/building/schema.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/user/building/schema.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/v1/user/building/services.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/user/building/services.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/v1/user/chat/api.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/user/chat/api.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/v1/user/chat/schemas.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/user/chat/schemas.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/v1/user/chat/services.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/user/chat/services.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/v1/user/core/api.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/user/core/api.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/v1/user/core/selectors.py" beforeDir="false" afterPath="$PROJECT_DIR$/api/v1/user/core/selectors.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/building_app/signals.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/building_app/signals.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/apps/core_app/admin.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/core_app/admin.py" afterDir="false" />
+    <list default="true" id="3ca307b8-8908-4450-95bb-11fd224714e9" name="Changes" comment="update building">
       <change beforePath="$PROJECT_DIR$/base/settings.py" beforeDir="false" afterPath="$PROJECT_DIR$/base/settings.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/locustfile.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/main.py" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -159,14 +140,6 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1787515495269</updated>
-    </task>
-    <task id="LOCAL-00052" summary="add dev cors">
-      <option name="closed" value="true" />
-      <created>1791831020324</created>
-      <option name="number" value="00052" />
-      <option name="presentableId" value="LOCAL-00052" />
-      <option name="project" value="LOCAL" />
-      <updated>1791831020325</updated>
     </task>
     <task id="LOCAL-00053" summary="add api user and admin site_map">
       <option name="closed" value="true" />
@@ -552,14 +525,21 @@
       <option name="project" value="LOCAL" />
       <updated>1797066520741</updated>
     </task>
-    <option name="localTasksCounter" value="101" />
+    <task id="LOCAL-00101" summary="update building">
+      <option name="closed" value="true" />
+      <created>1797780252302</created>
+      <option name="number" value="00101" />
+      <option name="presentableId" value="LOCAL-00101" />
+      <option name="project" value="LOCAL" />
+      <updated>1797780252302</updated>
+    </task>
+    <option name="localTasksCounter" value="102" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="add post_report" />
     <MESSAGE value="add read_only_file in serializer PostReportSerializer" />
     <MESSAGE value="add scope in class PostFilter" />
     <MESSAGE value="add is_accept field in model building" />
@@ -584,6 +564,7 @@
     <MESSAGE value="bug_fix cache into api user_verify" />
     <MESSAGE value="add signal create_verify_user" />
     <MESSAGE value="edit UserRoleChoices" />
-    <option name="LAST_COMMIT_MESSAGE" value="edit UserRoleChoices" />
+    <MESSAGE value="update building" />
+    <option name="LAST_COMMIT_MESSAGE" value="update building" />
   </component>
 </project>

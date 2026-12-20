@@ -230,7 +230,7 @@ CELERY_WORKER_SEND_TASK_EVENTS = (
 CELERY_TASK_SEND_SENT_EVENT = True  # وقتی برنامه Django یک تسک را به broker ارسال می‌کند، event مربوط به ارسال شدن آن را نیز منتشر می‌کند:
 
 # صف های سلری
-CELERY_TASK_QUEUES = (Queue("otp"), Queue("notification"))
+CELERY_TASK_QUEUES = (Queue("otp"), Queue("notification"), Queue("celery"))
 
 # تنظمیات کشینگ درون جنگو
 # cache session engine
