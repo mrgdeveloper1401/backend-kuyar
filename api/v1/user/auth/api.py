@@ -1,10 +1,13 @@
 # api/v1/user/user/route.py
+from typing import List
+
 from django.http import HttpRequest
 from ninja.errors import HttpError
 from ninja.throttling import AnonRateThrottle, AuthRateThrottle
 
-from ninja import Router, Status
+from ninja import Router, Status, Query
 
+from api.utils.exceptions import ValidationError
 from api.v1.user.auth.schema import (
     TokenResponseSchema,
     UserCreateSchema,
@@ -25,7 +28,12 @@ from api.v1.user.auth.schema import (
     RefreshInputSchema,
     UpdateUserSchema,
 )
-from api.v1.user.auth.seclectors import user_token_verify_selector, get_user_verify
+from api.v1.user.auth.seclectors import (
+    user_token_verify_selector,
+    get_user_verify,
+    get_user_obj_selector,
+    get_users_by_ids_selector,
+)
 from api.v1.user.auth.services import (
     user_register,
     user_login,
@@ -220,3 +228,32 @@ def refresh_token_endpoint(request, data: RefreshInputSchema):
         return Status(200, token)
     except ValueError as e:
         raise HttpError(401, str(e))
+
+
+@auth_router.get(
+    "/deatil_user/{user_id}",
+    response={200: UserOutSchema},
+    summary="جزئیات یک کاربر",
+    auth=AuthBearer(),
+)
+def detail_user(request, user_id: int):
+    res = get_user_obj_selector(user_id=user_id)
+    return Status(200, res)
+
+
+@auth_router.get(
+    "/users_batch/",
+    response={200: List[UserOutSchema]},
+    summary="جزئیات چند کاربر به‌صورت یکجا",
+    auth=AuthBearer(),
+)
+def users_batch(
+    request, ids: str = Query(..., description="IDs جداشده با کاما، مثلاً 1,2,3")
+):
+    try:
+        user_ids = [int(x) for x in ids.split(",") if x.strip()]
+    except ValueError:
+        raise ValidationError("ids نامعتبر است")
+    user_ids = user_ids[:100]  # سقف امنیتی
+    res = get_users_by_ids_selector(user_ids=user_ids)
+    return Status(200, res)

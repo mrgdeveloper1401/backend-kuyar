@@ -10,6 +10,7 @@ from api.v1.user.ticket.schema import (
     SupportTicketCreateSchema,
     SupportTicketMessageOutSchema,
     SupportTicketMessageCreateSchema,
+    SupportTicketUpdateSchema, UpdateSubjectTicketSchema,
 )
 from api.v1.user.ticket.selector import (
     subject_ticket_list_selector,
@@ -18,6 +19,8 @@ from api.v1.user.ticket.selector import (
 from api.v1.user.ticket.services import (
     create_ticket_subject_services,
     create_ticket_message_services,
+    delete_ticket_id,
+    update_subject_ticket,
 )
 
 ticket_router = Router(tags=["ticket"])
@@ -36,6 +39,29 @@ def create_subject_ticket(request, data: SupportTicketCreateSchema):
     user_id = extract_user_id(request=request)
     res = create_ticket_subject_services(user_id=user_id, data=data)
     return Status(201, res)
+
+
+@ticket_router.delete(
+    "/remove_subject_ticket/{subject_id}",
+    summary="حذف موضوع تیکت",
+    response={204: None},
+)
+def delete_subject_ticket(request, subject_id: int):
+    user_id = extract_user_id(request=request)
+    delete_ticket_id(user_id=user_id, subject_id=subject_id)
+    return Status(204, None)
+
+
+@ticket_router.patch(
+    "/update_subject_ticket/{subject_id}",
+    response={200: UpdateSubjectTicketSchema},
+    summary="اپدیت تیکت",
+)
+def update_ticket(request, subject_id: int, data: SupportTicketUpdateSchema):
+    payload = data.model_dump()
+    user_id = extract_user_id(request=request)
+    res = update_subject_ticket(user_id=user_id, subject_id=subject_id, data=payload)
+    return Status(200, res)
 
 
 @ticket_router.get(

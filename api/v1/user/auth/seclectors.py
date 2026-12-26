@@ -51,7 +51,7 @@ def is_verify_selector(phone: str, nation_code: str) -> bool:
 
         if response.status_code == 200:
             res_json = response.json()
-            return res_json['response_body']['data']['matched']
+            return res_json["response_body"]["data"]["matched"]
         else:
             return False
     except requests.exceptions.ConnectionError as c:
@@ -108,3 +108,7 @@ def get_user_obj_selector(user_id: int) -> User:
     if not user.exists():
         raise ObjectNotFound("User Verify not found")
     return user.first()
+
+
+def get_users_by_ids_selector(*, user_ids: list[int]):
+    return User.objects.filter(id__in=user_ids, is_active=True)

@@ -14,11 +14,9 @@ def check_ticket_subject_selector(*, subject_id: int):
         raise ObjectNotFound("subject ticket_id not found")
 
 
-def subject_ticket_list_selector(*, unit_id: int, user_id: int):
+def subject_ticket_list_selector(*, user_id: int):
     """نمایش لیست تیکت ها"""
-    return SupportTicket.objects.filter(
-        unit_id=unit_id, requester_user_id=user_id, is_active=True
-    )
+    return SupportTicket.objects.filter(requester_user_id=user_id, is_active=True)
 
 
 def message_ticket_list_selector(*, ticket_id: int):
